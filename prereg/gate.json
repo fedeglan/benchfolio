@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "metric_frequency": "monthly compounded net returns",
+  "G1_min_net_sharpe": 0.30,
+  "G2_ci_level": 0.90,
+  "G2_ci_lower_bound_gt": 0.0,
+  "G2_bootstrap": {"n_boot": 5000, "mean_block_months": 4, "seed": 42},
+  "G3_min_dsr_prob": 0.50,
+  "G4_cost_multiplier": 2.0,
+  "G4_min_net_sharpe_at_2x": 0.15,
+  "G5_n_subperiods": 3,
+  "G5_min_positive_subperiods": 2,
+  "G5_min_subperiod_sharpe": -0.5,
+  "G6_placebo": {"type": "circular time-shift of the weight panel vs returns", "n": 200, "min_shift_days": 126, "seed": 42, "real_sharpe_must_exceed_quantile": 0.95},
+  "trials_registered": ["xasset_baseline", "xasset_ml", "ts_trend", "vix_carry", "st_reversal", "risk_parity", "fx_carry_value"],
+  "trials_rule": "N = number of registered sleeves, plus any additional variant ever evaluated (each logged in prereg/trial_log.csv). Variance of trial Sharpes = cross-sectional variance of the registered sleeves' monthly Sharpe ratios."
+}
