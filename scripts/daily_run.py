@@ -1,8 +1,8 @@
-"""Daily paper-trading step: fetch data, compute sleeve signals and fund targets, fill at next close.
+"""Daily paper-trading step for the observatory: every strategy and every combiner has its own ledger.
 
 Usage: python scripts/daily_run.py [--no-fetch] [--asof YYYY-MM-DD] [--root DIR]
 
-Appends to track_record/ (nav, positions, trades, sleeve_pnl, decisions). Idempotent: running twice for
+Appends to track_record/strategies/<name>/ and track_record/combiners/<name>/ (nav, positions, trades, decisions). Idempotent: running twice for
 the same date changes nothing; past rows are never modified. Then refreshes track_record/summary.json
 and the tearsheet. Paper trading proof of concept, no capital, not investment advice.
 """
@@ -14,7 +14,7 @@ from spl import config as C
 from spl.data import fetch_all
 from spl.fund import live_run as L
 from spl.fund.market import fetch_aux, load_market
-from spl.fund import reporting as RP
+from spl.fund import observatory as OB, obs_reporting as RP
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
@@ -30,8 +30,8 @@ if __name__ == "__main__":
     mkt = load_market()
     asof = pd.Timestamp(a.asof) if a.asof else L.completed_asof(mkt)
     root = Path(a.root)
-    out = L.run(mkt, cfg, asof, root=root)
-    print("processed:", out["processed"] or "nothing new (already up to date)")
+    out = OB.run_all(mkt, cfg, asof, root=root)
+    print("ledgers with new rows:", [k for k, v in out.items() if v] or "none (already up to date)")
     if not a.no_report:
         RP.write_summary(root)
         RP.write_tearsheet(root)

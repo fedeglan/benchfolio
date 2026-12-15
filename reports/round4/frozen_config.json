@@ -1,0 +1,52 @@
+{
+ "round": 4,
+ "strategies": [
+  "ts_trend_v2",
+  "sector_mom",
+  "fx_carry_value",
+  "bond_carry",
+  "cmdty_mom",
+  "low_beta",
+  "value_trend",
+  "size_trend",
+  "vix_carry",
+  "tail_hedge",
+  "risk_parity",
+  "faber_gtaa",
+  "tom_seasonality",
+  "crypto_trend",
+  "pairs_rev"
+ ],
+ "flagship": "x:ERC",
+ "combiners": [
+  "x:EW",
+  "x:IV",
+  "x:ERC",
+  "x:HRP",
+  "x:NCO",
+  "x:LW_MV",
+  "x:BL",
+  "x:CVAR",
+  "x:MDP",
+  "x:DRO",
+  "x:EG",
+  "x:ONS",
+  "x:GBM",
+  "x:E2E",
+  "x:HMM",
+  "x:MV"
+ ],
+ "n_trials": 43,
+ "limits": {
+  "vol_target": 0.1,
+  "scale_min": 0.25,
+  "scale_max": 2.0,
+  "gross_max": 3.0,
+  "net_min": -0.5,
+  "net_max": 1.5,
+  "asset_max": 0.5,
+  "class_net_max": 1.0,
+  "vol_class_net_max": 0.25,
+  "crypto_class_net_max": 0.25
+ }
+}

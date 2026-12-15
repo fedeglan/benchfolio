@@ -1,0 +1,37 @@
+"""Live multi-ledger tracking: every strategy and every combiner has its own append-only paper ledger.
+
+track_record/strategies/<name>/ and track_record/combiners/<name>/ each hold the ledger files of live_run
+(nav.csv, positions.csv, trades.csv, decisions.csv, ...). Shared inputs are computed once per run on the full market;
+each ledger row depends only on data up to its own date. Existing rows are never rewritten.
+"""
+from __future__ import annotations
+import json
+from pathlib import Path
+import pandas as pd
+from .. import config as C
+from . import live_run as L
+from . import portfolio as PF
+from . import sleeves as S
+from .book import BOOK
+from . import combiners as CB
+
+TR = C.ROOT / "track_record"
+
+
+def entities(cfg: dict) -> list[tuple[str, str, dict]]:
+    base = {"limits": cfg.get("limits", PF.LIMITS)}
+    out = [("strategies", n, {**base, "sleeves": [n], "allocator": "SOLO"}) for n in cfg["strategies"]]
+    out += [("combiners", c.split(":", 1)[1], {**base, "sleeves": cfg["strategies"], "allocator": c}) for c in cfg["combiners"]]
+    return out
+
+
+def run_all(mkt, cfg: dict, asof: pd.Timestamp, root: Path = TR, log=print, only: list[str] | None = None) -> dict:
+    targets = {n: S.by_name(n).targets(mkt) for n in cfg["strategies"]}
+    done = {}
+    for kind, name, ecfg in entities(cfg):
+        if only and name not in only:
+            continue
+        fr = PF.build_fund(mkt, ecfg["sleeves"], ecfg["allocator"], sleeve_targets={n: targets[n] for n in ecfg["sleeves"]})
+        done[f"{kind}/{name}"] = L.run(mkt, {**ecfg, "_fr": fr}, asof, root=root / kind / name, log=lambda *a: None)["processed"]
+    log(f"ledgers updated: {sum(1 for v in done.values() if v)} of {len(done)}")
+    return done

@@ -71,8 +71,11 @@ def decide(mkt: Market, cfg: dict, T: pd.Timestamp) -> tuple[pd.Series, dict]:
     for n in cfg["sleeves"]:
         if isinstance(S.by_name(n), S.FileSleeve):
             raise NotImplementedError(f"{n}: live decisions for research sleeves go through spl.live")
-    m = mkt.truncate(T)
-    fr = PF.build_fund(m, cfg["sleeves"], cfg["allocator"])
+    # "_fr": a fund built once on the full market by the observatory (causal: every row depends on data <= its date)
+    fr = cfg.get("_fr")
+    if fr is None:
+        m = mkt.truncate(T)
+        fr = PF.build_fund(m, cfg["sleeves"], cfg["allocator"])
     D = fr.decisions.loc[:T]
     if D.empty:
         return pd.Series(dtype=float), {n: pd.Series(dtype=float) for n in cfg["sleeves"]}

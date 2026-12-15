@@ -9,7 +9,26 @@ import numpy as np
 import pandas as pd
 from scipy.optimize import linprog, minimize
 from . import allocators3 as A3
-from .allocators import _cap
+
+
+def _cap(w: np.ndarray, cap: float) -> np.ndarray:
+    """Iterative water-filling cap (converges fully; the round-3 helper stops after 20 passes)."""
+    n = len(w)
+    if n * cap < 1:
+        return np.full(n, 1.0 / n)
+    w = np.asarray(w, float).copy()
+    w = w / w.sum()
+    for _ in range(500):
+        over = w > cap + 1e-12
+        if not over.any():
+            break
+        excess = (w[over] - cap).sum()
+        w[over] = cap
+        free = ~over & (w < cap - 1e-12)
+        if not free.any():
+            break
+        w[free] += excess * w[free] / w[free].sum()
+    return w / w.sum()
 
 SEED = 42
 MIN_OWN = A3.MIN_OWN
