@@ -1,0 +1,19 @@
+{
+ "sleeve": "credit_trend",
+ "start": "2008-05-02",
+ "n_months": 176,
+ "sharpe": 0.0325686617387146,
+ "ann_vol": 0.08493261033147287,
+ "alpha_sharpe": -0.6375788306383081,
+ "ann_turnover": 3.7816997319940384,
+ "placebo_alpha": {
+  "q75": -0.14849966255032587,
+  "mean": -0.31241353229351576,
+  "pct_rank_real": 0.05
+ },
+ "criteria": {
+  "F1_sharpe_pos": true,
+  "F2_alpha_placebo": false
+ },
+ "passed": false
+}

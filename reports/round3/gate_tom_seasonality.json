@@ -1,0 +1,19 @@
+{
+ "sleeve": "tom_seasonality",
+ "start": "2000-01-05",
+ "n_months": 276,
+ "sharpe": 0.32474932731554706,
+ "ann_vol": 0.07331959396160358,
+ "alpha_sharpe": 0.21043982142863382,
+ "ann_turnover": 24.04563526361279,
+ "placebo_alpha": {
+  "q75": 0.11475460373062181,
+  "mean": -0.0448522487914402,
+  "pct_rank_real": 0.895
+ },
+ "criteria": {
+  "F1_sharpe_pos": true,
+  "F2_alpha_placebo": true
+ },
+ "passed": true
+}

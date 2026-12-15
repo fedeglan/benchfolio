@@ -64,6 +64,7 @@ def fetch_aux(force: bool = True) -> None:
         _cboe(n).to_csv(C.DATA_DIR / f"cboe_{n}.csv", header=True)
     for ccy, (sid, _) in C.FRED_SPOT.items():
         D._fred(sid).to_csv(C.DATA_DIR / f"fred_{sid}.csv", header=True)
+    D._fred(C.FRED_REAL10).to_csv(C.DATA_DIR / f"fred_{C.FRED_REAL10}.csv", header=True)
 
 
 def load_market() -> Market:
@@ -72,6 +73,8 @@ def load_market() -> Market:
     adj = adj.join(aux, how="outer")
     adj = adj.loc[adj[C.TICKERS].notna().any(axis=1)]
     macro = D.load_macro(adj.index)
+    r10 = D._read_fred(C.FRED_REAL10) / 100.0
+    macro["real10"] = r10.reindex(adj.index.union(r10.index)).ffill().shift(1).reindex(adj.index)
     rd = lambda n: pd.read_csv(C.DATA_DIR / f"cboe_{n}.csv", index_col=0, parse_dates=True).iloc[:, 0].sort_index()
     spot = {}
     for ccy, (sid, inv) in C.FRED_SPOT.items():

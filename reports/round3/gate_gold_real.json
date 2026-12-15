@@ -1,0 +1,19 @@
+{
+ "sleeve": "gold_real",
+ "start": "2006-01-31",
+ "n_months": 203,
+ "sharpe": 0.21723201798230368,
+ "ann_vol": 0.08378592892438969,
+ "alpha_sharpe": 0.21747336330953063,
+ "ann_turnover": 4.6910351721460675,
+ "placebo_alpha": {
+  "q75": 0.3571693355312354,
+  "mean": 0.1956039473790309,
+  "pct_rank_real": 0.525
+ },
+ "criteria": {
+  "F1_sharpe_pos": true,
+  "F2_alpha_placebo": false
+ },
+ "passed": false
+}

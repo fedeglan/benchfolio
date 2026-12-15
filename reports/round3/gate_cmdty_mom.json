@@ -1,0 +1,19 @@
+{
+ "sleeve": "cmdty_mom",
+ "start": "2008-02-04",
+ "n_months": 179,
+ "sharpe": 0.49697795282838264,
+ "ann_vol": 0.09734106898509841,
+ "alpha_sharpe": 0.5192212188678548,
+ "ann_turnover": 3.9458705376492587,
+ "placebo_alpha": {
+  "q75": 0.20474989135014618,
+  "mean": 0.01168910875476818,
+  "pct_rank_real": 0.94
+ },
+ "criteria": {
+  "F1_sharpe_pos": true,
+  "F2_alpha_placebo": true
+ },
+ "passed": true
+}

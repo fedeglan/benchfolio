@@ -1,0 +1,19 @@
+{
+ "sleeve": "low_beta",
+ "start": "2012-11-02",
+ "n_months": 122,
+ "sharpe": 0.18890680414367364,
+ "ann_vol": 0.09321976439496381,
+ "alpha_sharpe": 0.3358541346486514,
+ "ann_turnover": 1.0376900390303279,
+ "placebo_alpha": {
+  "q75": 0.19220209496833873,
+  "mean": 0.09507226549676365,
+  "pct_rank_real": 0.995
+ },
+ "criteria": {
+  "F1_sharpe_pos": true,
+  "F2_alpha_placebo": true
+ },
+ "passed": true
+}

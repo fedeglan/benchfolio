@@ -109,11 +109,15 @@ TREND_FEATURES = ["tsm_3", "tsm_6", "tsm_12_1"]
 SECTORS = ["XLB", "XLE", "XLF", "XLI", "XLK", "XLP", "XLU", "XLV", "XLY"]
 LOWBETA = ["USMV", "SPLV", "SPHB"]
 CRYPTO = ["BTC-USD", "ETH-USD"]
-AUX_TICKERS = ["SVXY"] + SECTORS + LOWBETA + CRYPTO   # traded by specific sleeves only (not in the v1 universe)
+FACTOR_ETFS = ["IWD", "IWF", "QUAL"]
+CRYPTO3 = ["LTC-USD", "XRP-USD", "DOGE-USD", "ADA-USD", "BNB-USD"]
+AUX_TICKERS = ["SVXY"] + SECTORS + LOWBETA + CRYPTO + FACTOR_ETFS + CRYPTO3   # traded by specific sleeves only (not in the v1 universe)
 # round-2 aux metadata: ticker -> (asset class, one-way cost bps)
 AUX_META = {"SVXY": ("vol", 10.0), **{t: ("equity", 2.0) for t in SECTORS},
             "USMV": ("equity", 3.0), "SPLV": ("equity", 3.0), "SPHB": ("equity", 5.0),
-            "BTC-USD": ("crypto", 25.0), "ETH-USD": ("crypto", 25.0)}
+            "BTC-USD": ("crypto", 25.0), "ETH-USD": ("crypto", 25.0),
+            **{t: ("equity", 3.0) for t in FACTOR_ETFS}, **{t: ("crypto", 25.0) for t in CRYPTO3}}
+FRED_REAL10 = "DFII10"                      # 10y TIPS yield, used by the gold_real sleeve
 COST_BPS["vol_etp"] = 10.0                  # one-way, ETP spread + commission
 CBOE_URLS = {"VIX": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv",
              "VIX3M": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX3M_History.csv"}

@@ -1,0 +1,19 @@
+{
+ "sleeve": "size_trend",
+ "start": "2001-06-04",
+ "n_months": 259,
+ "sharpe": 0.09485957914273724,
+ "ann_vol": 0.06785787089387474,
+ "alpha_sharpe": 0.024425677455869554,
+ "ann_turnover": 5.908504600902304,
+ "placebo_alpha": {
+  "q75": 0.0117706211381143,
+  "mean": -0.10018595635915233,
+  "pct_rank_real": 0.77
+ },
+ "criteria": {
+  "F1_sharpe_pos": true,
+  "F2_alpha_placebo": true
+ },
+ "passed": true
+}

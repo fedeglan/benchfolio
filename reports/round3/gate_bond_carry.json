@@ -1,0 +1,19 @@
+{
+ "sleeve": "bond_carry",
+ "start": "2008-02-04",
+ "n_months": 179,
+ "sharpe": -0.18496840390185396,
+ "ann_vol": 0.07636539923383301,
+ "alpha_sharpe": -0.27321313117808743,
+ "ann_turnover": 6.466416925163525,
+ "placebo_alpha": {
+  "q75": -0.15686331825787425,
+  "mean": -0.4323150996176064,
+  "pct_rank_real": 0.645
+ },
+ "criteria": {
+  "F1_sharpe_pos": false,
+  "F2_alpha_placebo": false
+ },
+ "passed": false
+}

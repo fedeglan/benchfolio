@@ -1,0 +1,19 @@
+{
+ "sleeve": "pairs_rev",
+ "start": "2001-01-04",
+ "n_months": 264,
+ "sharpe": -0.22394078595198114,
+ "ann_vol": 0.07927649617068354,
+ "alpha_sharpe": -0.26243863144973906,
+ "ann_turnover": 15.779964956504806,
+ "placebo_alpha": {
+  "q75": 0.004674107121842141,
+  "mean": -0.14193796950983678,
+  "pct_rank_real": 0.295
+ },
+ "criteria": {
+  "F1_sharpe_pos": false,
+  "F2_alpha_placebo": false
+ },
+ "passed": false
+}

@@ -1,0 +1,19 @@
+{
+ "sleeve": "sector_mom",
+ "start": "2001-02-02",
+ "n_months": 263,
+ "sharpe": 0.08903229196963171,
+ "ann_vol": 0.09465549496019927,
+ "alpha_sharpe": 0.023878073750276046,
+ "ann_turnover": 9.88693278993937,
+ "placebo_alpha": {
+  "q75": 0.03536164028948493,
+  "mean": -0.1061164986845748,
+  "pct_rank_real": 0.74
+ },
+ "criteria": {
+  "F1_sharpe_pos": true,
+  "F2_alpha_placebo": false
+ },
+ "passed": false
+}

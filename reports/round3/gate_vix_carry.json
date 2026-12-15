@@ -1,0 +1,19 @@
+{
+ "sleeve": "vix_carry",
+ "start": "2011-12-20",
+ "n_months": 132,
+ "sharpe": 0.5183099857173437,
+ "ann_vol": 0.07203816059585323,
+ "alpha_sharpe": 0.1935472995708306,
+ "ann_turnover": 3.013832853025937,
+ "placebo_alpha": {
+  "q75": 0.06782231503962974,
+  "mean": -0.09098353173829135,
+  "pct_rank_real": 0.875
+ },
+ "criteria": {
+  "F1_sharpe_pos": true,
+  "F2_alpha_placebo": true
+ },
+ "passed": true
+}

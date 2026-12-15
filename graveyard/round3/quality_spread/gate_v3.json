@@ -1,0 +1,19 @@
+{
+ "sleeve": "quality_spread",
+ "start": "2014-08-04",
+ "n_months": 101,
+ "sharpe": -0.207103975505362,
+ "ann_vol": 0.02761300502416404,
+ "alpha_sharpe": -0.06998529373093834,
+ "ann_turnover": 1.9285223592872835,
+ "placebo_alpha": {
+  "q75": -0.08660884011129608,
+  "mean": -0.1422142205436044,
+  "pct_rank_real": 0.79
+ },
+ "criteria": {
+  "F1_sharpe_pos": false,
+  "F2_alpha_placebo": true
+ },
+ "passed": false
+}

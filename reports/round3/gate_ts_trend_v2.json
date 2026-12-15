@@ -1,0 +1,19 @@
+{
+ "sleeve": "ts_trend_v2",
+ "start": "2001-01-09",
+ "n_months": 264,
+ "sharpe": 0.524402895401656,
+ "ann_vol": 0.11006241163480782,
+ "alpha_sharpe": 0.5298461785489325,
+ "ann_turnover": 34.42183930703266,
+ "placebo_alpha": {
+  "q75": 0.014773973627205665,
+  "mean": -0.13023555101879233,
+  "pct_rank_real": 1.0
+ },
+ "criteria": {
+  "F1_sharpe_pos": true,
+  "F2_alpha_placebo": true
+ },
+ "passed": true
+}

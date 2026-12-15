@@ -63,7 +63,13 @@ def build_fund(mkt: Market, sleeve_names: list[str], allocator: str, lim: dict =
     mret = pd.DataFrame({n: E.monthly(E.active_window(sims[n])["net"]) for n in sleeve_names})
     # month-end decision dates
     me = S.month_ends(idx)
-    aw = alloc_override if alloc_override is not None else A.walk_forward_weights(mret, allocator, me)
+    if alloc_override is not None:
+        aw = alloc_override
+    elif allocator.startswith("r3:"):
+        from . import allocators3 as A3
+        aw = A3.walk_forward_weights3(mret, allocator[3:], me)
+    else:
+        aw = A.walk_forward_weights(mret, allocator, me)
     # decision dates = union of sleeve decision dates and allocation updates
     dd = sorted(set(me) | set().union(*[set(sleeve_targets[n].index) for n in sleeve_names]))
     dd = pd.DatetimeIndex([d for d in dd if d in idx])

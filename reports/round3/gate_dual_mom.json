@@ -1,0 +1,19 @@
+{
+ "sleeve": "dual_mom",
+ "start": "2004-10-04",
+ "n_months": 219,
+ "sharpe": 0.5890003198557281,
+ "ann_vol": 0.12368265890883248,
+ "alpha_sharpe": -0.046111511190499305,
+ "ann_turnover": 2.413582934262081,
+ "placebo_alpha": {
+  "q75": -0.007754358072110249,
+  "mean": -0.18760719643348192,
+  "pct_rank_real": 0.665
+ },
+ "criteria": {
+  "F1_sharpe_pos": true,
+  "F2_alpha_placebo": false
+ },
+ "passed": false
+}

@@ -1,0 +1,19 @@
+{
+ "sleeve": "em_dm_mom",
+ "start": "2004-05-04",
+ "n_months": 224,
+ "sharpe": 0.1484733743960352,
+ "ann_vol": 0.06445061672077554,
+ "alpha_sharpe": 0.17354335528043952,
+ "ann_turnover": 4.5100659572054145,
+ "placebo_alpha": {
+  "q75": 0.06643253357144055,
+  "mean": -0.11561495838113439,
+  "pct_rank_real": 0.84
+ },
+ "criteria": {
+  "F1_sharpe_pos": true,
+  "F2_alpha_placebo": true
+ },
+ "passed": true
+}

@@ -1,0 +1,19 @@
+{
+ "sleeve": "vix_volscaled",
+ "start": "2011-10-07",
+ "n_months": 135,
+ "sharpe": 0.5428491706417243,
+ "ann_vol": 0.0880967892091376,
+ "alpha_sharpe": -0.02439684087321654,
+ "ann_turnover": 3.989575263327194,
+ "placebo_alpha": {
+  "q75": 0.0056632995762886966,
+  "mean": -0.09489688750539445,
+  "pct_rank_real": 0.7
+ },
+ "criteria": {
+  "F1_sharpe_pos": true,
+  "F2_alpha_placebo": false
+ },
+ "passed": false
+}

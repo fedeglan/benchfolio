@@ -1,0 +1,19 @@
+{
+ "sleeve": "curve_slope",
+ "start": "2003-08-04",
+ "n_months": 233,
+ "sharpe": 0.16422557385216152,
+ "ann_vol": 0.02328291952534515,
+ "alpha_sharpe": 0.17187112736516041,
+ "ann_turnover": 13.301145662847787,
+ "placebo_alpha": {
+  "q75": -0.2040081488605207,
+  "mean": -0.3637501452334777,
+  "pct_rank_real": 0.965
+ },
+ "criteria": {
+  "F1_sharpe_pos": true,
+  "F2_alpha_placebo": true
+ },
+ "passed": true
+}

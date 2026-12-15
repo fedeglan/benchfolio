@@ -1,0 +1,19 @@
+{
+ "sleeve": "fx_carry_value",
+ "start": "2007-07-03",
+ "n_months": 186,
+ "sharpe": -0.20669965386817363,
+ "ann_vol": 0.06379919297783995,
+ "alpha_sharpe": -0.5788327532950582,
+ "ann_turnover": 4.062677772755377,
+ "placebo_alpha": {
+  "q75": -0.2472396711650847,
+  "mean": -0.38585622869033115,
+  "pct_rank_real": 0.235
+ },
+ "criteria": {
+  "F1_sharpe_pos": false,
+  "F2_alpha_placebo": false
+ },
+ "passed": false
+}

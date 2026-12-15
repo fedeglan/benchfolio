@@ -1,0 +1,19 @@
+{
+ "sleeve": "faber_gtaa",
+ "start": "2007-01-04",
+ "n_months": 192,
+ "sharpe": 0.4606477335666862,
+ "ann_vol": 0.06856933775241598,
+ "alpha_sharpe": 0.09093458940600116,
+ "ann_turnover": 1.714626272659548,
+ "placebo_alpha": {
+  "q75": 0.00230480171318818,
+  "mean": -0.13543586926808374,
+  "pct_rank_real": 0.87
+ },
+ "criteria": {
+  "F1_sharpe_pos": true,
+  "F2_alpha_placebo": true
+ },
+ "passed": true
+}

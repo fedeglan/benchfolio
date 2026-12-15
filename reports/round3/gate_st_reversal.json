@@ -1,0 +1,19 @@
+{
+ "sleeve": "st_reversal",
+ "start": "2001-01-03",
+ "n_months": 264,
+ "sharpe": -0.7347168335782414,
+ "ann_vol": 0.08647121286926217,
+ "alpha_sharpe": -0.858540310173121,
+ "ann_turnover": 169.21596140767952,
+ "placebo_alpha": {
+  "q75": -0.8069646526139992,
+  "mean": -0.9584964233335621,
+  "pct_rank_real": 0.67
+ },
+ "criteria": {
+  "F1_sharpe_pos": false,
+  "F2_alpha_placebo": false
+ },
+ "passed": false
+}

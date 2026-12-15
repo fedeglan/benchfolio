@@ -1,0 +1,19 @@
+{
+ "sleeve": "crypto_trend",
+ "start": "2015-10-20",
+ "n_months": 86,
+ "sharpe": 1.2539891786540163,
+ "ann_vol": 0.052720980514400655,
+ "alpha_sharpe": 1.1968666541489732,
+ "ann_turnover": 0.4849105024556277,
+ "placebo_alpha": {
+  "q75": 0.7812448694320442,
+  "mean": 0.5364670426161443,
+  "pct_rank_real": 0.99
+ },
+ "criteria": {
+  "F1_sharpe_pos": true,
+  "F2_alpha_placebo": true
+ },
+ "passed": true
+}
