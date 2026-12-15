@@ -45,7 +45,6 @@ _NEW: dict[str, tuple] = {
 _OLD = {  # earlier-round strategies promoted into the catalogue (family, parent)
  "dual_mom": ("tactical", None), "em_dm_mom": ("xs_momentum", None), "quality_spread": ("defensive", None), "gold_real": ("macro", None),
  "curve_slope": ("carry", None), "credit_trend": ("macro", None), "crypto_xs": ("crypto", None), "st_reversal": ("relative_value", None),
- "xasset_baseline": ("trend", None),
 }
 _OLD_FAMILY = {"ts_trend_v2": "trend", "sector_mom": "xs_momentum", "fx_carry_value": "carry", "bond_carry": "carry", "cmdty_mom": "xs_momentum",
                "low_beta": "defensive", "value_trend": "value", "size_trend": "value", "vix_carry": "volatility", "tail_hedge": "volatility",

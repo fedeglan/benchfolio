@@ -24,5 +24,5 @@ Score = net Sharpe - 0.02 x annual turnover.
 
 ## Statistics
 Sharpe with bootstrap CI, paired bootstrap p-value versus 1/N, MCS (HLN, stationary bootstrap, mean block 6, 5000 draws, alpha 0.10, seed 42),
-deflated Sharpe with N = 43 + number of new catalogue strategies + 16 combiners already counted (trial count written in the output).
+deflated Sharpe with N = 43 (rounds 1-4) + 36 new strategies + 16 combiners re-run at the catalogue size = 95 trials (conservative; 79 also reported).
 Robustness view: 5-year blocks and 2023+ as a recent-period block; descriptive only.
