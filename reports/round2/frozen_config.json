@@ -1,0 +1,24 @@
+{
+ "round": 2,
+ "sleeves": [
+  "ts_trend_v2",
+  "crypto_trend",
+  "cmdty_mom"
+ ],
+ "allocator": "IV",
+ "limits": {
+  "vol_target": 0.1,
+  "scale_min": 0.25,
+  "scale_max": 2.0,
+  "gross_max": 3.0,
+  "net_min": -0.5,
+  "net_max": 1.5,
+  "asset_max": 0.5,
+  "class_net_max": 1.0,
+  "vol_class_net_max": 0.25,
+  "crypto_class_net_max": 0.25
+ },
+ "frozen_on": "after in-sample admission",
+ "gate": "prereg/round2/gate_v2.json",
+ "n_trials": 14
+}

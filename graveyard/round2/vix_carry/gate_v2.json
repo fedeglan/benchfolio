@@ -1,0 +1,39 @@
+{
+ "sleeve": "vix_carry",
+ "start": "2011-12-20",
+ "end": "2022-12-30",
+ "n_months": 132,
+ "sharpe": 0.5183099857173437,
+ "ann_return": 0.035346183860302416,
+ "ann_vol": 0.07203816059585323,
+ "max_dd": -0.11614719271199025,
+ "tstat": 1.7190397477188952,
+ "ann_turnover": 3.013832853025937,
+ "gross_sharpe": 0.5629723098885848,
+ "sharpe_ci": [
+  0.09055855600050472,
+  0.9286837315901977
+ ],
+ "sharpe_2x_cost": 0.4740978564254516,
+ "subperiod_sharpes": [
+  1.205606607534494,
+  0.4535842729220211,
+  0.3702656860704416,
+  -0.504573161899592
+ ],
+ "placebo": {
+  "q90": 0.7341104246810809,
+  "mean": 0.374066427332624,
+  "pct_rank_real": 0.73
+ },
+ "criteria": {
+  "S1_sharpe_t_or_ci": true,
+  "S2_cost_2x": true,
+  "S3_subperiods": true,
+  "S4_placebo": false
+ },
+ "passed_S1_S4": false,
+ "in_pool_S1_S4": false,
+ "marginal_sharpe": null,
+ "admitted": false
+}

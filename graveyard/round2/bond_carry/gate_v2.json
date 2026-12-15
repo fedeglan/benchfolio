@@ -1,0 +1,39 @@
+{
+ "sleeve": "bond_carry",
+ "start": "2008-02-04",
+ "end": "2022-12-30",
+ "n_months": 179,
+ "sharpe": -0.18496840390185396,
+ "ann_return": -0.016906678758081717,
+ "ann_vol": 0.07636539923383301,
+ "max_dd": -0.39281466009354193,
+ "tstat": -0.7143868331838786,
+ "ann_turnover": 6.466416925163525,
+ "gross_sharpe": -0.07540536735401192,
+ "sharpe_ci": [
+  -0.5980429294003646,
+  0.24444639939312032
+ ],
+ "sharpe_2x_cost": -0.2934043060201568,
+ "subperiod_sharpes": [
+  -0.5598557973758936,
+  -0.5702714298190322,
+  -0.27175551868336634,
+  0.6487850554699253
+ ],
+ "placebo": {
+  "q90": 0.06979602903506028,
+  "mean": -0.23586558731771934,
+  "pct_rank_real": 0.58
+ },
+ "criteria": {
+  "S1_sharpe_t_or_ci": false,
+  "S2_cost_2x": false,
+  "S3_subperiods": false,
+  "S4_placebo": false
+ },
+ "passed_S1_S4": false,
+ "in_pool_S1_S4": false,
+ "marginal_sharpe": null,
+ "admitted": false
+}

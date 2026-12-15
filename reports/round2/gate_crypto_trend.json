@@ -1,0 +1,39 @@
+{
+ "sleeve": "crypto_trend",
+ "start": "2015-10-20",
+ "end": "2022-12-30",
+ "n_months": 86,
+ "sharpe": 1.2539891786540163,
+ "ann_return": 0.06672122442036343,
+ "ann_vol": 0.052720980514400655,
+ "max_dd": -0.05104339646473788,
+ "tstat": 3.3570081170540114,
+ "ann_turnover": 0.4849105024556277,
+ "gross_sharpe": 1.2761578687524184,
+ "sharpe_ci": [
+  0.5958294411924225,
+  1.8398879159350792
+ ],
+ "sharpe_2x_cost": 1.2317493264256303,
+ "subperiod_sharpes": [
+  2.329030637314312,
+  1.0977312350289763,
+  1.2798166215435667,
+  0.1990146768112952
+ ],
+ "placebo": {
+  "q90": 1.0656763186404632,
+  "mean": 0.570903737928933,
+  "pct_rank_real": 0.965
+ },
+ "criteria": {
+  "S1_sharpe_t_or_ci": true,
+  "S2_cost_2x": true,
+  "S3_subperiods": true,
+  "S4_placebo": true
+ },
+ "passed_S1_S4": true,
+ "in_pool_S1_S4": true,
+ "marginal_sharpe": 0.07644034798535637,
+ "admitted": true
+}

@@ -1,0 +1,45 @@
+{
+ "window_start": "2017-10-20",
+ "window_end": "2022-12-31",
+ "results": {
+  "EW": {
+   "sharpe_common_window": 0.5784659105027559
+  },
+  "IV": {
+   "sharpe_common_window": 0.6919761906354728
+  },
+  "RP": {
+   "sharpe_common_window": 0.6247128476797243
+  },
+  "HRP": {
+   "sharpe_common_window": 0.6679739188359691
+  },
+  "MV": {
+   "sharpe_common_window": 0.4482052502317693
+  }
+ },
+ "paired_vs_IV": {
+  "EW": {
+   "diff": -0.11351028013271691,
+   "p": 0.0958
+  },
+  "RP": {
+   "diff": -0.06726334295574843,
+   "p": 0.1504
+  },
+  "HRP": {
+   "diff": -0.02400227179950365,
+   "p": 0.4024
+  },
+  "MV": {
+   "diff": -0.24377094040370345,
+   "p": 0.0418
+  }
+ },
+ "chosen": "IV",
+ "admitted": [
+  "ts_trend_v2",
+  "crypto_trend",
+  "cmdty_mom"
+ ]
+}

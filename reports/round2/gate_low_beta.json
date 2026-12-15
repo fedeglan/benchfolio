@@ -1,0 +1,39 @@
+{
+ "sleeve": "low_beta",
+ "start": "2012-11-02",
+ "end": "2022-12-30",
+ "n_months": 122,
+ "sharpe": 0.18890588658880794,
+ "ann_return": 0.013402135667811121,
+ "ann_vol": 0.09321984096447168,
+ "max_dd": -0.1875367206803168,
+ "tstat": 0.6023304012004982,
+ "ann_turnover": 1.0376784605929004,
+ "gross_sharpe": 0.2246739211826001,
+ "sharpe_ci": [
+  -0.2866457911786533,
+  0.6453250852821836
+ ],
+ "sharpe_2x_cost": 0.15073684740409127,
+ "subperiod_sharpes": [
+  0.010479682240208428,
+  0.44192976039112125,
+  0.4688649931242664,
+  -0.3487009804409935
+ ],
+ "placebo": {
+  "q90": 0.11039739271948182,
+  "mean": -0.03659951058274086,
+  "pct_rank_real": 0.995
+ },
+ "criteria": {
+  "S1_sharpe_t_or_ci": false,
+  "S2_cost_2x": true,
+  "S3_subperiods": true,
+  "S4_placebo": true
+ },
+ "passed_S1_S4": false,
+ "in_pool_S1_S4": false,
+ "marginal_sharpe": null,
+ "admitted": false
+}

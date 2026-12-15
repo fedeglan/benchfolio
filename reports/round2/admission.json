@@ -1,0 +1,22 @@
+{
+ "loo": {
+  "window_start": "2003-01-31",
+  "full_sharpe": 0.6961477303878646,
+  "marginal": {
+   "ts_trend_v2": 0.18055110849845202,
+   "crypto_trend": 0.07644034798535637,
+   "cmdty_mom": 0.06387511588989703
+  }
+ },
+ "pool": [
+  "ts_trend_v2",
+  "crypto_trend",
+  "cmdty_mom"
+ ],
+ "admitted": [
+  "ts_trend_v2",
+  "crypto_trend",
+  "cmdty_mom"
+ ],
+ "n_trials": 14
+}

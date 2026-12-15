@@ -35,11 +35,11 @@ class Market:
 def cost_bps(ticker: str) -> float:
     if ticker in C.BY_TICKER:
         return C.COST_BPS[C.BY_TICKER[ticker].sub]
-    return C.COST_BPS["vol_etp"]
+    return C.AUX_META.get(ticker, ("vol", C.COST_BPS["vol_etp"]))[1]
 
 
 def asset_class(ticker: str) -> str:
-    return C.BY_TICKER[ticker].group if ticker in C.BY_TICKER else "vol"
+    return C.BY_TICKER[ticker].group if ticker in C.BY_TICKER else C.AUX_META.get(ticker, ("vol", 0))[0]
 
 
 def _cboe(name: str) -> pd.Series:

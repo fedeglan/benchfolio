@@ -106,7 +106,14 @@ FEATURES = [
 TREND_FEATURES = ["tsm_3", "tsm_6", "tsm_12_1"]
 
 # ---- multi-strategy fund extension (spl.fund) ----
-AUX_TICKERS = ["SVXY"]                      # short-VIX ETP (traded by the vix_carry sleeve only)
+SECTORS = ["XLB", "XLE", "XLF", "XLI", "XLK", "XLP", "XLU", "XLV", "XLY"]
+LOWBETA = ["USMV", "SPLV", "SPHB"]
+CRYPTO = ["BTC-USD", "ETH-USD"]
+AUX_TICKERS = ["SVXY"] + SECTORS + LOWBETA + CRYPTO   # traded by specific sleeves only (not in the v1 universe)
+# round-2 aux metadata: ticker -> (asset class, one-way cost bps)
+AUX_META = {"SVXY": ("vol", 10.0), **{t: ("equity", 2.0) for t in SECTORS},
+            "USMV": ("equity", 3.0), "SPLV": ("equity", 3.0), "SPHB": ("equity", 5.0),
+            "BTC-USD": ("crypto", 25.0), "ETH-USD": ("crypto", 25.0)}
 COST_BPS["vol_etp"] = 10.0                  # one-way, ETP spread + commission
 CBOE_URLS = {"VIX": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv",
              "VIX3M": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX3M_History.csv"}

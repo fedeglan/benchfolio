@@ -1,0 +1,39 @@
+{
+ "sleeve": "sector_mom",
+ "start": "2001-02-02",
+ "end": "2022-12-30",
+ "n_months": 263,
+ "sharpe": 0.08903321868544271,
+ "ann_return": 0.0039991515191906135,
+ "ann_vol": 0.09465553677769407,
+ "max_dd": -0.36267888117617464,
+ "tstat": 0.4168111472593468,
+ "ann_turnover": 9.88692977751616,
+ "gross_sharpe": 0.152496273006779,
+ "sharpe_ci": [
+  -0.2423428676971942,
+  0.40845716463207227
+ ],
+ "sharpe_2x_cost": 0.021634775175824166,
+ "subperiod_sharpes": [
+  0.26249595675857096,
+  -0.21292821006285584,
+  -0.1732525589255769,
+  0.40769994446933155
+ ],
+ "placebo": {
+  "q90": 0.26231137570921575,
+  "mean": -0.0904436241285728,
+  "pct_rank_real": 0.76
+ },
+ "criteria": {
+  "S1_sharpe_t_or_ci": false,
+  "S2_cost_2x": true,
+  "S3_subperiods": false,
+  "S4_placebo": false
+ },
+ "passed_S1_S4": false,
+ "in_pool_S1_S4": false,
+ "marginal_sharpe": null,
+ "admitted": false
+}

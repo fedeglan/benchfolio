@@ -10,7 +10,8 @@ from . import sleeves as S
 from .market import Market, asset_class
 
 LIMITS = {"vol_target": 0.10, "scale_min": 0.25, "scale_max": 2.0, "gross_max": 3.0,
-          "net_min": -0.5, "net_max": 1.5, "asset_max": 0.5, "class_net_max": 1.0, "vol_class_net_max": 0.25}
+          "net_min": -0.5, "net_max": 1.5, "asset_max": 0.5, "class_net_max": 1.0, "vol_class_net_max": 0.25,
+          "crypto_class_net_max": 0.25}
 
 
 def apply_limits(F: pd.Series, lim: dict = LIMITS) -> pd.Series:
@@ -24,7 +25,8 @@ def apply_limits(F: pd.Series, lim: dict = LIMITS) -> pd.Series:
         f[over] *= lim["asset_max"] / G.abs()[over]
         G = F * f
         for c, idx in cls.groupby(cls):
-            cap = lim["vol_class_net_max"] if c == "vol" else lim["class_net_max"]
+            cap = (lim["vol_class_net_max"] if c == "vol" else lim.get("crypto_class_net_max", 0.25) if c == "crypto"
+                   else lim["class_net_max"])
             net = abs(G[idx.index].sum())
             if net > cap:
                 f[idx.index] *= cap / net

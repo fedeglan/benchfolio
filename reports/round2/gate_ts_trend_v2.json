@@ -1,0 +1,39 @@
+{
+ "sleeve": "ts_trend_v2",
+ "start": "2001-01-09",
+ "end": "2022-12-30",
+ "n_months": 264,
+ "sharpe": 0.524402895401656,
+ "ann_return": 0.05295714204564583,
+ "ann_vol": 0.11006241163480782,
+ "max_dd": -0.24754251224617196,
+ "tstat": 2.4596676050889648,
+ "ann_turnover": 34.42183930703266,
+ "gross_sharpe": 0.6727441391740583,
+ "sharpe_ci": [
+  0.21797026277612208,
+  0.8316044653408328
+ ],
+ "sharpe_2x_cost": 0.376648975753256,
+ "subperiod_sharpes": [
+  0.5521657156546138,
+  0.7874529785298052,
+  0.47391935936733487,
+  0.30386188732617436
+ ],
+ "placebo": {
+  "q90": 0.31714223809939757,
+  "mean": 0.0873236712302672,
+  "pct_rank_real": 0.975
+ },
+ "criteria": {
+  "S1_sharpe_t_or_ci": true,
+  "S2_cost_2x": true,
+  "S3_subperiods": true,
+  "S4_placebo": true
+ },
+ "passed_S1_S4": true,
+ "in_pool_S1_S4": true,
+ "marginal_sharpe": 0.18055110849845202,
+ "admitted": true
+}
