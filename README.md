@@ -14,6 +14,7 @@ and verifiable from git history. It is built to be honest about a modest result,
   were admitted to the fund under a **provisional tier that I added after seeing the results** (see section 3).
 - The fund of those two sleeves has a backtest net Sharpe of 0.33 (95% CI -0.17 to 0.82) over 2013-12 to 2026-12,
   versus 0.74 for a 60/40 SPY/AGG portfolio over the same window. It does not beat 60/40.
+- **Update (rounds 2 and 3):** the live fund is now the round-3 fund (12 sleeves, ERC allocator): in-sample Sharpe 0.76, holdout 2023+ Sharpe -0.35 vs 60/40 0.92 (see 6b and 6c). The figures above are the round-1 result, kept for the record.
 - The live record starts on the first run after this repository is published and enabled. Until then it is empty by design.
 
 ## 1. Fund design
