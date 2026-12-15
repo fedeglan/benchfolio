@@ -104,3 +104,11 @@ FEATURES = [
     "mom_12_1_cls", "vol_63", "vol_trend", "carry",
 ]
 TREND_FEATURES = ["tsm_3", "tsm_6", "tsm_12_1"]
+
+# ---- multi-strategy fund extension (spl.fund) ----
+AUX_TICKERS = ["SVXY"]                      # short-VIX ETP (traded by the vix_carry sleeve only)
+COST_BPS["vol_etp"] = 10.0                  # one-way, ETP spread + commission
+CBOE_URLS = {"VIX": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv",
+             "VIX3M": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX3M_History.csv"}
+FRED_SPOT = {"EUR": ("DEXUSEU", False), "JPY": ("DEXJPUS", True), "GBP": ("DEXUSUK", False),
+             "AUD": ("DEXUSAL", False), "CAD": ("DEXCAUS", True), "CHF": ("DEXSZUS", True)}  # (series, quoted FCU per USD)

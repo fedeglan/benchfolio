@@ -1,0 +1,47 @@
+{
+ "sleeve": "xasset_baseline",
+ "start": "2009-02-03",
+ "end": "2026-12-15",
+ "n_months": 214,
+ "ann_return": 0.009462693157834767,
+ "ann_vol": 0.08712992762352939,
+ "sharpe": 0.15122519628415174,
+ "max_dd": -0.24514753336629802,
+ "skew": 0.36692656375775023,
+ "worst_day": -0.0475637646594321,
+ "ann_turnover": 15.302847902518115,
+ "avg_gross": 2.611532185139909,
+ "avg_net": 6.67492263414791e-18,
+ "cost_drag_ann": 0.01266764339104039,
+ "gross_sharpe": 0.2961461771525532,
+ "sharpe_ci": [
+  -0.2225258567267503,
+  0.5299679653736397
+ ],
+ "dsr": {
+  "n_trials": 7,
+  "sr0_monthly": 0.1804063321224046,
+  "sr0_annual": 0.6249458664862999,
+  "dsr": 0.022178423900162468
+ },
+ "sharpe_2x_cost": 0.007314191552866709,
+ "subperiod_sharpes": [
+  0.5836181368001819,
+  -0.3489130493577505,
+  0.19413398308520674
+ ],
+ "placebo": {
+  "q95": 0.5318013862598819,
+  "mean": 0.15845014133421453,
+  "pct_rank_real": 0.52
+ },
+ "criteria": {
+  "G1_sharpe": false,
+  "G2_ci_lower": false,
+  "G3_dsr": false,
+  "G4_cost_2x": false,
+  "G5_subperiods": true,
+  "G6_placebo": false
+ },
+ "passed": false
+}
