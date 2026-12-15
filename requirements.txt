@@ -1,0 +1,14 @@
+numpy
+pandas
+scipy
+scikit-learn
+lightgbm
+shap
+yfinance
+matplotlib
+pyarrow
+requests
+pytest
+nbformat
+nbconvert
+ipykernel
