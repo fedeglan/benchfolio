@@ -110,6 +110,34 @@ the file the website reads.
 `.github/workflows/daily.yml` (weekdays 22:30 UTC, after the US close) runs the same script and commits the appended rows. It is
 **not active** until the repository is pushed and Actions is enabled by its owner.
 
+## 6b. Round 2: more sleeves, a different gate, and a holdout (result: negative)
+
+Goal set after round 1: pool several low-correlation sleeves so the fund reaches a net Sharpe of roughly 0.7-0.8 *by diversification, not tuning*.
+Everything was pre-registered first (`prereg/round2/`, commit `03886d4`, before any round-2 backtest): 7 new sleeves with one frozen
+literature-default configuration each, plus `vix_carry` and `risk_parity` re-gated; N = 14 trials counted across both rounds.
+
+**Disclosed change of rule.** Gate v1 (above) and its graveyard are unchanged. Round 2 uses a *sleeve gate for a pooled fund* (gate v2, `prereg/round2/gate_v2.json`):
+Sharpe > 0 with t >= 1.5 or CI lower bound > -0.1, positive at 2x costs, positive in 3 of 4 subperiods, placebo above the 90th percentile, and positive
+leave-one-out marginal contribution to the fund Sharpe. It was written because v1 judged single sleeves too harshly for a fund; it is a rule change between rounds,
+and `vix_carry` / `risk_parity`, admitted provisionally in round 1, are rejected by it (placebo).
+
+**Split.** Admission, allocator and limits use data to 2022-12-31 only; 2023-01 onward is a holdout run once after the freeze commit (`e42d8fe`).
+It is clean for the six new sleeves' parameters, **not** for `vix_carry` and `risk_parity` (selected in round 1 on the full history).
+
+| | window | net Sharpe (95% CI) | return/yr | max DD |
+|---|---|---|---|---|
+| Round-2 fund (ts_trend_v2, crypto_trend, cmdty_mom; inverse-vol) | in-sample 2003-2022 | 0.77 (0.34 to 1.19) | 6.8% | -13.8% |
+| | **holdout 2023-2026** | **-0.13 (-1.44 to 0.89)** | -1.4% | -14.7% |
+| 60/40 | in-sample / holdout | 0.65 / 0.92 | 5.6% / 8.0% | -32.5% / -8.2% |
+
+Only 3 of 9 candidates were admitted (6 rejected, in `graveyard/round2/`), the in-sample deflated Sharpe probability is 0.43 (< 0.5), and the holdout is negative:
+`ts_trend_v2` went from 0.52 in-sample to -0.78 in 2023-2026. The diversification arithmetic needs 6-9 admitted sleeves and did not get there.
+Full tables, correlation matrix and per-sleeve numbers: `reports/round2/REPORT.md`. The live (paper-trading) fund configuration is still the round-1 one; round 2 is research only.
+
+**Not run (described only).** A second iteration would need its own pre-registration. The justified candidate is a *beta-adjusted placebo* (circular shift of the weights after
+hedging out the market exposure), because the plain shift is nearly unbeatable for long-biased sleeves and removed `risk_parity`, `vix_carry` and `tom_seasonality` for that reason alone.
+It would also be a new trial, would have to be run on a fresh holdout (2023+ is now used), and the honest expectation is a small improvement at best.
+
 ## 7. Limitations
 
 - Short history, a fixed hindsight-chosen ETF universe, and only about 15 years for the volatility sleeve.
