@@ -3,49 +3,106 @@
  "status": "paper trading, live record counts from inception_date only",
  "sleeves": [
   {
-   "name": "vix_carry",
-   "gate_tier": "provisional"
+   "name": "ts_trend",
+   "gate_tier": "admitted_v3"
   },
   {
-   "name": "risk_parity",
-   "gate_tier": "provisional"
+   "name": "vix_carry",
+   "gate_tier": "admitted_v3"
+  },
+  {
+   "name": "ts_trend_v2",
+   "gate_tier": "admitted_v3"
+  },
+  {
+   "name": "low_beta",
+   "gate_tier": "admitted_v3"
+  },
+  {
+   "name": "tom_seasonality",
+   "gate_tier": "admitted_v3"
+  },
+  {
+   "name": "crypto_trend",
+   "gate_tier": "admitted_v3"
+  },
+  {
+   "name": "cmdty_mom",
+   "gate_tier": "admitted_v3"
+  },
+  {
+   "name": "faber_gtaa",
+   "gate_tier": "admitted_v3"
+  },
+  {
+   "name": "size_trend",
+   "gate_tier": "admitted_v3"
+  },
+  {
+   "name": "value_trend",
+   "gate_tier": "admitted_v3"
+  },
+  {
+   "name": "em_dm_mom",
+   "gate_tier": "admitted_v3"
+  },
+  {
+   "name": "curve_slope",
+   "gate_tier": "admitted_v3"
   }
  ],
  "gate_summary": {
-  "xasset_baseline": "fail",
-  "xasset_ml": "fail",
-  "ts_trend": "fail",
-  "vix_carry": "provisional",
-  "st_reversal": "fail",
-  "risk_parity": "provisional",
-  "fx_carry_value": "fail"
+  "ts_trend": "admitted_v3",
+  "vix_carry": "admitted_v3",
+  "st_reversal": "rejected_v3",
+  "risk_parity": "rejected_v3",
+  "fx_carry_value": "rejected_v3",
+  "ts_trend_v2": "admitted_v3",
+  "sector_mom": "rejected_v3",
+  "low_beta": "admitted_v3",
+  "tom_seasonality": "admitted_v3",
+  "crypto_trend": "admitted_v3",
+  "bond_carry": "rejected_v3",
+  "cmdty_mom": "admitted_v3",
+  "dual_mom": "rejected_v3",
+  "faber_gtaa": "admitted_v3",
+  "quality_spread": "rejected_v3",
+  "size_trend": "admitted_v3",
+  "value_trend": "admitted_v3",
+  "em_dm_mom": "admitted_v3",
+  "gold_real": "rejected_v3",
+  "curve_slope": "admitted_v3",
+  "credit_trend": "rejected_v3",
+  "crypto_xs": "rejected_v3",
+  "vix_volscaled": "rejected_v3",
+  "pairs_rev": "rejected_v3"
  },
- "allocator": "IV",
+ "allocator": "r3:ERC",
  "backtest": {
   "label": "Backtest (in-sample for the gate; not live)",
-  "start": "2013-12-20",
+  "start": "2003-01-03",
   "end": "2026-12-15",
-  "n_months": 155,
-  "sharpe": 0.3280128323636984,
+  "n_months": 287,
+  "sharpe": 0.620750277084253,
   "sharpe_ci": [
-   -0.16606029622134794,
-   0.8195089663965164
+   0.25269135644162255,
+   0.9811251018162265
   ],
-  "ann_return_excess": 0.027006050387090363,
-  "ann_vol": 0.09506235895968992,
-  "max_dd": -0.18862972479990725,
+  "ann_return_excess": 0.03533305306815948,
+  "ann_vol": 0.05878234367627374,
+  "max_dd": -0.10315591420403858,
   "benchmark_6040": {
-   "n_months": 155,
-   "sharpe": 0.7430777088572574,
+   "n_months": 287,
+   "sharpe": 0.6927243705937763,
    "sharpe_ci": [
-    0.26880282739505057,
-    1.2767481614371914
+    0.2631977181150142,
+    1.1441719459828168
    ],
-   "ann_return_excess": 0.0675433922249582,
-   "ann_vol": 0.09413029584454836,
-   "max_dd": -0.20677787425609961
+   "ann_return_excess": 0.06019182529699885,
+   "ann_vol": 0.09050603057137364,
+   "max_dd": -0.32548636095058603
   },
-  "ann_turnover": 4.902453270266662
+  "ann_turnover": 24.048368689087564
  },
  "disclaimer": "Simulated fills at next close with assumed costs. Not investment advice. No capital is traded."
 }

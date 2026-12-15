@@ -138,6 +138,18 @@ Full tables, correlation matrix and per-sleeve numbers: `reports/round2/REPORT.m
 hedging out the market exposure), because the plain shift is nearly unbeatable for long-biased sleeves and removed `risk_parity`, `vix_carry` and `tom_seasonality` for that reason alone.
 It would also be a new trial, would have to be run on a fresh holdout (2023+ is now used), and the honest expectation is a small improvement at best.
 
+## 6c. Round 3: many sleeves plus an optimizer (result: negative on the contaminated holdout)
+
+Idea (Federico): put many strategies in, then let a good optimizer exploit low correlation. Pre-registered in `prereg/round3/` and committed before any round-3 backtest.
+
+- **Pool:** 24 sleeves (12 existing, including round-1/2 graveyard sleeves re-entered; 12 new from the literature at default parameters, no grid: dual momentum, Faber GTAA, quality spread, size and value factor trend, EM/DM momentum, gold vs real yields, curve slope, credit trend, cross-sectional crypto momentum, vol-scaled short vol, pairs reversion).
+- **Gate v3 is a rule change, declared as such:** positive in-sample net Sharpe (at least 60 months) plus an *alpha* placebo (returns residualised on SPY with a causal rolling beta; real alpha Sharpe must beat the 75th percentile of 200 time-shifts). No t-stat threshold. This fixes v2's placebo, which long-biased sleeves could not beat. 12 of 24 sleeves passed.
+- **Optimizer:** monthly walk-forward, expanding window, covariance from past data only (pairwise correlations, PSD clip, 30% shrinkage), 15% per-sleeve cap. Six allocators compared on 2008-2022 (EW, IV, ERC, HRP, shrunk MV, max-diversification). Rule fixed in advance: default ERC unless another beats it by 0.10 score and p<0.10. None did, so **ERC**.
+- **Diversification:** average pairwise sleeve correlation 0.06, effective number of bets 5.1 (of 12), diversification ratio 2.7.
+- **Results (net of costs, excess of cash):** in-sample 2003-2022 Sharpe 0.76 (95% CI 0.39 to 1.15) vs 60/40 0.65, max drawdown -9.4% vs -32.5%. Holdout 2023-2026: **-0.35** (CI -1.36 to 0.56) vs 60/40 0.92. The 0.7 target is not met out of sample. DSR in-sample 0.45 with N=26 trials counted across rounds 1-3.
+- **Caveats:** the 2023+ window was already seen in round 2, so it is only partially out of sample; the real out-of-sample is the live paper record. The in-sample result is below the DSR significance region. Shorts are assumed borrowable; crypto_xs and crypto_trend carry survivorship risk (coins chosen with hindsight). Sleeves that failed gate v3 are in `graveyard/round3/`. The live fund now runs the round-3 frozen config regardless of the holdout, as pre-registered. Not iterated further.
+- Files: `reports/round3/` (gate results, allocator comparison, frozen config, holdout result), `scripts/run_round3.py`, `scripts/run_round3_holdout.py`, `scripts/finalize_round3_live.py`.
+
 ## 7. Limitations
 
 - Short history, a fixed hindsight-chosen ETF universe, and only about 15 years for the volatility sleeve.

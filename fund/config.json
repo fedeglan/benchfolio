@@ -1,18 +1,46 @@
 {
+ "round": 3,
  "sleeves": [
+  "ts_trend",
   "vix_carry",
-  "risk_parity"
+  "ts_trend_v2",
+  "low_beta",
+  "tom_seasonality",
+  "crypto_trend",
+  "cmdty_mom",
+  "faber_gtaa",
+  "size_trend",
+  "value_trend",
+  "em_dm_mom",
+  "curve_slope"
  ],
  "gate_status": {
-  "xasset_baseline": "fail",
-  "xasset_ml": "fail",
-  "ts_trend": "fail",
-  "vix_carry": "provisional",
-  "st_reversal": "fail",
-  "risk_parity": "provisional",
-  "fx_carry_value": "fail"
+  "ts_trend": "admitted_v3",
+  "vix_carry": "admitted_v3",
+  "st_reversal": "rejected_v3",
+  "risk_parity": "rejected_v3",
+  "fx_carry_value": "rejected_v3",
+  "ts_trend_v2": "admitted_v3",
+  "sector_mom": "rejected_v3",
+  "low_beta": "admitted_v3",
+  "tom_seasonality": "admitted_v3",
+  "crypto_trend": "admitted_v3",
+  "bond_carry": "rejected_v3",
+  "cmdty_mom": "admitted_v3",
+  "dual_mom": "rejected_v3",
+  "faber_gtaa": "admitted_v3",
+  "quality_spread": "rejected_v3",
+  "size_trend": "admitted_v3",
+  "value_trend": "admitted_v3",
+  "em_dm_mom": "admitted_v3",
+  "gold_real": "rejected_v3",
+  "curve_slope": "admitted_v3",
+  "credit_trend": "rejected_v3",
+  "crypto_xs": "rejected_v3",
+  "vix_volscaled": "rejected_v3",
+  "pairs_rev": "rejected_v3"
  },
- "allocator": "IV",
+ "allocator": "r3:ERC",
  "limits": {
   "vol_target": 0.1,
   "scale_min": 0.25,
@@ -22,6 +50,7 @@
   "net_max": 1.5,
   "asset_max": 0.5,
   "class_net_max": 1.0,
-  "vol_class_net_max": 0.25
+  "vol_class_net_max": 0.25,
+  "crypto_class_net_max": 0.25
  }
 }

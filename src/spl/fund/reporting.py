@@ -105,7 +105,7 @@ def write_tearsheet(root: Path) -> Path:
     cfg = json.load(open(C.ROOT / "fund" / "config.json"))
     alloc = json.load(open(REP / "allocators.json"))
     L = [f"# Systematic Paper Lab: fund tearsheet", "", f"**{LABEL}.**", "",
-         f"Sleeves in the fund: {', '.join(cfg['sleeves'])} (tier: provisional, see README). Allocator: {cfg['allocator']}.",
+         f"Sleeves in the fund: {', '.join(cfg['sleeves'])} (round-3 gate v3, see README). Allocator: {cfg['allocator']}.",
          "Backtest and live results are shown in separate sections and must not be added together.", ""]
     # ---------------- live
     L += ["## 1. Live paper record", ""]
@@ -128,7 +128,7 @@ def write_tearsheet(root: Path) -> Path:
         L += [f"Costs charged since inception: {nav['cost'].sum():.4%} of NAV; average turnover per day "
               f"{nav['turnover'].mean():.3f}.", ""]
     # ---------------- backtest
-    L += ["## 2. Backtest (simulated history, in-sample for the gate)", ""]
+    L += ["## 2. Backtest (simulated history; 2023+ is a partially contaminated holdout, see README)", ""]
     if bt is not None:
         f, sp, b, ex = bt
         st, bs = _stats(f["net"]), _stats(b)
@@ -161,14 +161,14 @@ def write_tearsheet(root: Path) -> Path:
             avg = ex.mean().rename("avg").to_frame()
             L += ["### Average exposure by asset class (share of NAV)", "", _table(avg.T, "{:.2f}"), ""]
         L += [f"Netting: standalone sleeve cost vs fund cost after netting differ by "
-              f"{alloc['results'][cfg['allocator']]['netting_saving_ann']:.4%} per year (the sleeves trade different assets, so little overlaps).", ""]
+              f"{alloc['results'][cfg['allocator']].get('netting_saving_ann', float('nan')):.4%} per year (sleeves trade mostly different assets, so little overlaps).", ""]
     # ---------------- allocators
-    L += ["## 3. Allocator comparison (walk-forward, same window)", "",
+    L += ["## 3. Allocator comparison (walk-forward, 2008-2022)", "",
           "| Allocator | Net Sharpe | Ann. vol | Max DD | Turnover |\n|---|---|---|---|---|"]
     for k, v in alloc["results"].items():
         L.append(f"| {k} | {v['sharpe']:.2f} | {v['ann_vol']:.1%} | {v['max_dd']:.1%} | {v.get('ann_turnover', float('nan')):.1f} |")
-    L += ["", f"Chosen by the pre-registered rule: {alloc['chosen']}. With two sleeves capped at 50% each, "
-          "all allocators reduce to 50/50, so the comparison is uninformative. See `reports/allocators_all_candidates.json` for the exploratory run on all seven candidates.",
+    L += ["", f"Chosen by the pre-registered rule (default ERC, switch only on +0.10 score and paired-bootstrap p<0.10): {alloc['chosen']}. "
+          "Window 2008-2022 only (in-sample); see `reports/round3/`.",
           "", "## 4. Gate summary", "",
           "| Sleeve | Tier |\n|---|---|\n" + "\n".join(f"| {k} | {v} |" for k, v in cfg["gate_status"].items()), ""]
     path = REP / "tearsheet.md"
