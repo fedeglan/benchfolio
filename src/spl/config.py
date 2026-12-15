@@ -111,9 +111,9 @@ LOWBETA = ["USMV", "SPLV", "SPHB"]
 CRYPTO = ["BTC-USD", "ETH-USD"]
 FACTOR_ETFS = ["IWD", "IWF", "QUAL"]
 CRYPTO3 = ["LTC-USD", "XRP-USD", "DOGE-USD", "ADA-USD", "BNB-USD"]
-AUX_TICKERS = ["SVXY"] + SECTORS + LOWBETA + CRYPTO + FACTOR_ETFS + CRYPTO3   # traded by specific sleeves only (not in the v1 universe)
+AUX_TICKERS = ["SVXY", "VIXY"] + SECTORS + LOWBETA + CRYPTO + FACTOR_ETFS + CRYPTO3   # traded by specific sleeves only (not in the v1 universe)
 # round-2 aux metadata: ticker -> (asset class, one-way cost bps)
-AUX_META = {"SVXY": ("vol", 10.0), **{t: ("equity", 2.0) for t in SECTORS},
+AUX_META = {"SVXY": ("vol", 10.0), "VIXY": ("vol", 12.0), **{t: ("equity", 2.0) for t in SECTORS},
             "USMV": ("equity", 3.0), "SPLV": ("equity", 3.0), "SPHB": ("equity", 5.0),
             "BTC-USD": ("crypto", 25.0), "ETH-USD": ("crypto", 25.0),
             **{t: ("equity", 3.0) for t in FACTOR_ETFS}, **{t: ("crypto", 25.0) for t in CRYPTO3}}

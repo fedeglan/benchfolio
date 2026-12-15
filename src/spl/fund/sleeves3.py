@@ -247,3 +247,18 @@ class PairsRev(Sleeve):
 def round3_sleeves() -> list[Sleeve]:
     return [DualMom(), FaberGtaa(), QualitySpread(), SizeTrend(), ValueTrend(), EmDmMom(), GoldReal(), CurveSlope(),
             CreditTrend(), CryptoXs(), VixVolScaled(), PairsRev()]
+
+
+class TailHedge(Sleeve):
+    name, label = "tail_hedge", "Constant long volatility (VIXY at +5% of NAV, monthly): expected negative carry, crisis diversifier"
+
+    def targets(self, mkt: Market) -> pd.DataFrame:
+        if "VIXY" not in mkt.adj.columns:
+            return pd.DataFrame(columns=["VIXY"])
+        P = mkt.adj[["VIXY"]]
+        d = [x for x in month_ends(P.index) if pd.notna(P.loc[x, "VIXY"]) and P["VIXY"].loc[:x].notna().sum() >= 21]
+        return pd.DataFrame({"VIXY": 0.05}, index=pd.DatetimeIndex(d))
+
+
+def round4_sleeves() -> list[Sleeve]:
+    return [TailHedge()]

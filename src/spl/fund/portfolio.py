@@ -65,6 +65,11 @@ def build_fund(mkt: Market, sleeve_names: list[str], allocator: str, lim: dict =
     me = S.month_ends(idx)
     if alloc_override is not None:
         aw = alloc_override
+    elif allocator == "SOLO":
+        aw = pd.DataFrame(1.0, index=me, columns=sleeve_names)
+    elif allocator.startswith("x:"):
+        from . import combiners as CB
+        aw = CB.walk_forward(allocator[2:], mret, CB.macro_ctx(mkt, mret.index), me)
     elif allocator.startswith("r3:"):
         from . import allocators3 as A3
         aw = A3.walk_forward_weights3(mret, allocator[3:], me)

@@ -2,46 +2,201 @@
  "round": 4,
  "frozen_before_any_round4_backtest": true,
  "seed": 42,
- "strategy_book": ["ts_trend_v2", "sector_mom", "fx_carry_value", "bond_carry", "cmdty_mom", "low_beta", "value_trend", "size_trend",
-                   "vix_carry", "tail_hedge", "risk_parity", "faber_gtaa", "tom_seasonality", "crypto_trend", "pairs_rev"],
- "new_strategy": {"tail_hedge": "constant long volatility: VIXY (VIX short-term futures ETF) at +0.05 of NAV, re-set at month-ends; expected negative carry, diversifier"},
- "strategy_standalone_fund": "each strategy alone through the fund overlay (10% vol target, same limits, same costs); allocation fixed at 1.0 (SOLO)",
- "windows": {"walk_forward_start": "2008-01-01", "in_sample_end": "2022-12-31", "holdout_start": "2023-01-01", "holdout_status": "partially contaminated (seen in rounds 2 and 3)"},
- "common": {"frequency": "monthly decisions at month-end, expanding window, past data only", "sleeve_eligibility_months": 36,
-            "cap_per_sleeve": 0.15, "cap_rule": "max(0.15, 1/n_eligible)", "overlay": "same fund overlay as round 3 (vol target 10%, gross<=3, net -0.5..1.5, asset<=0.5, class net<=1, vol and crypto class<=0.25, netting before trading)",
-            "covariance": "round-3 estimator (own vols, pairwise-complete correlations >=24 months, PSD clip 1e-4, 30% shrink to constant correlation) unless stated",
-            "mean_prior": "mu = 0.9 * mean(Sharpe_i) * sigma_i + 0.1 * sample mean (equal-Sharpe prior, Jorion-style shrinkage)"},
- "combiners": {
-  "EW":   {"family": "baseline", "ref": "DeMiguel-Garlappi-Uppal 2009", "rule": "1/N then cap"},
-  "IV":   {"family": "baseline", "rule": "1/sigma"},
-  "ERC":  {"family": "baseline", "ref": "Maillard-Roncalli-Teiletche 2010"},
-  "HRP":  {"family": "baseline", "ref": "Lopez de Prado 2016", "linkage": "single"},
-  "NCO":  {"family": "optimization", "ref": "Lopez de Prado 2019; Marchenko-Pastur denoising", "denoise": "eigenvalues below the MP upper edge (1+sqrt(q))^2 replaced by their mean, q=n/T",
-           "clusters": "k-means on sqrt((1-rho)/2) distance, k chosen by silhouette in 2..min(6,n-1), n_init=10", "inner": "min-variance", "outer": "min-variance on cluster portfolios"},
-  "LW_MV": {"family": "optimization", "ref": "Ledoit-Wolf 2004 (sklearn LedoitWolf, linear shrinkage)", "risk_aversion": 4.0, "mean": "mean_prior", "long_only": true},
-  "BL":   {"family": "optimization", "ref": "Black-Litterman 1992 with time-series-momentum views", "prior_weights": "ERC", "delta": 2.5, "tau": 0.05,
-           "views": "absolute view on every strategy: Q_i = trailing 12-month mean monthly return; Omega = tau*diag(Sigma)", "optimizer": "long-only mean-variance with posterior mean, risk aversion 2.5"},
-  "CVAR": {"family": "optimization", "ref": "Rockafellar-Uryasev 2000", "alpha": 0.95, "scenarios": "last 120 monthly returns (all if fewer)", "objective": "CVaR95 - 1.0 * w'mu(mean_prior)", "solver": "scipy linprog (highs)"},
-  "MDP":  {"family": "optimization", "ref": "Choueifaty-Coignard 2008"},
-  "DRO":  {"family": "optimization", "ref": "Mohajerin Esfahani-Kuhn 2018; Blanchet et al.", "form": "type-1 Wasserstein-ball expected-loss form: max w'mu - (delta/2) w'Sigma w - eps*||w||_2", "delta": 4.0, "eps": "0.25 * median monthly sigma", "note": "robust-mean form, not a full distributionally robust CVaR"},
-  "EG":   {"family": "online learning", "ref": "Helmbold-Schapire-Singer-Warmuth 1998; Hedge (Freund-Schapire)", "update": "w_i <- w_i*exp(eta*r_i/sigma_i_expanding)", "eta": "sqrt(8 ln n / t)", "start": "uniform over eligible", "missing_returns": "treated as 0"},
-  "ONS":  {"family": "online learning", "ref": "Agarwal-Hazan-Kale-Schapire 2006 (Online Newton Step, universal portfolios)", "beta": 1.0, "epsilon": 1.0, "mix_with_uniform": 0.1, "projection": "A-norm projection onto the simplex (SLSQP)", "returns": "gross 1 + r_i"},
-  "GBM":  {"family": "machine learning", "ref": "Gu-Kelly-Xiu 2020 style pooled panel; Lopez de Prado 2018 purging/embargo", "model": "sklearn GradientBoostingRegressor n_estimators=100 max_depth=3 learning_rate=0.05 subsample=0.8 min_samples_leaf=40 random_state=42",
-           "target": "next-month strategy return / trailing 12m vol", "features": ["ret_1m", "ret_3m", "ret_12m", "vol_12m", "drawdown_36m", "avg_corr_12m", "vix_z", "vix_slope", "curve_10y_2y", "spy_ret_12m"],
-           "training": "pooled across strategies, expanding, refit every 12 months, rows t <= d-2 months (1-month purge + label embargo)", "min_training_rows": 120,
-           "mapping": "w = ERC * exp(0.5 * z_i) / sum, z = cross-sectional standardised forecast, then cap", "explain": "SHAP TreeExplainer on the last in-sample model, permutation importance as fallback",
-           "cv_diagnostic": "purged 5-fold CV with 1-month embargo, rank IC reported only"},
-  "E2E":  {"family": "machine learning", "ref": "Zhang-Zohren-Roberts 2020 (Deep learning for portfolio optimization), linear softmax policy", "policy": "w_i = softmax(theta . x_i), shared theta over the same 10 features, standardised with expanding stats",
-           "loss": "negative in-sample Sharpe of policy returns + 0.05*||theta||^2", "optimizer": "Adam lr 0.05, 300 steps, theta0 = 0 (= equal weight), manual gradients (numpy)", "training": "expanding, refit every 12 months, rows t <= d-2 months", "min_training_months": 48},
-  "HMM":  {"family": "regime", "ref": "Gaussian mixture on market state (standard GMM, filtered posterior, no smoothing)", "model": "sklearn GaussianMixture(2 components, full covariance, n_init=3, random_state=42), refit monthly on expanding features",
-           "features": ["log VIX", "VIX3M-VIX", "SPY 3m realised vol", "SPY 12m return", "curve 10y-2y"], "risk_off_state": "component with higher mean VIX",
-           "weights": "p_off*w_off + (1-p_off)*ERC; w_off = ERC*exp(-2*beta_i) normalised, beta_i = 36m beta of strategy to SPY excess return"}
+ "strategy_book": [
+  "ts_trend_v2",
+  "sector_mom",
+  "fx_carry_value",
+  "bond_carry",
+  "cmdty_mom",
+  "low_beta",
+  "value_trend",
+  "size_trend",
+  "vix_carry",
+  "tail_hedge",
+  "risk_parity",
+  "faber_gtaa",
+  "tom_seasonality",
+  "crypto_trend",
+  "pairs_rev"
+ ],
+ "new_strategy": {
+  "tail_hedge": "constant long volatility: VIXY (VIX short-term futures ETF) at +0.05 of NAV, re-set at month-ends; expected negative carry, diversifier"
  },
- "trial_count": {"prior_rounds": 26, "new_strategy": 1, "combiners": 16, "total_N": 43, "note": "DSR uses N=43 and the cross-trial variance of all recorded trial Sharpes"},
- "evaluation": {"leaderboard_window": "2008-01-01..2022-12-31 (walk-forward, in-sample for the selection rule) and 2023+ (partially contaminated holdout)",
-   "metrics": ["net Sharpe with stationary-bootstrap 95% CI", "paired bootstrap Sharpe difference vs 1/N and p-value", "DSR", "max drawdown", "turnover", "effective bets (time-average weights)", "Sharpe at 2x costs"],
-   "mcs": {"ref": "Hansen-Lunde-Nason 2011", "statistic": "T_R", "loss": "negative monthly net excess return", "bootstrap": "stationary, mean block 6 months, 5000 draws, seed 42", "alpha": 0.10},
-   "flagship_rule": "default ERC; switch to the combiner with the highest score (net Sharpe - 0.02*annual turnover, window 2008-2022) only if score >= ERC score + 0.10 AND paired-bootstrap p < 0.10 vs ERC. Decided before the holdout is read.",
-   "gate_label": "per strategy: gate v3 result (passed/failed) shown as a label only; no strategy is excluded"},
+ "strategy_standalone_fund": "each strategy alone through the fund overlay (10% vol target, same limits, same costs); allocation fixed at 1.0 (SOLO)",
+ "windows": {
+  "walk_forward_start": "2008-01-01",
+  "in_sample_end": "2022-12-31",
+  "holdout_start": "2023-01-01",
+  "holdout_status": "partially contaminated (seen in rounds 2 and 3)"
+ },
+ "common": {
+  "frequency": "monthly decisions at month-end, expanding window, past data only",
+  "sleeve_eligibility_months": 36,
+  "cap_per_sleeve": 0.15,
+  "cap_rule": "max(0.15, 1/n_eligible)",
+  "overlay": "same fund overlay as round 3 (vol target 10%, gross<=3, net -0.5..1.5, asset<=0.5, class net<=1, vol and crypto class<=0.25, netting before trading)",
+  "covariance": "round-3 estimator (own vols, pairwise-complete correlations >=24 months, PSD clip 1e-4, 30% shrink to constant correlation) unless stated",
+  "mean_prior": "mu = 0.9 * mean(Sharpe_i) * sigma_i + 0.1 * sample mean (equal-Sharpe prior, Jorion-style shrinkage)"
+ },
+ "combiners": {
+  "EW": {
+   "family": "baseline",
+   "ref": "DeMiguel-Garlappi-Uppal 2009",
+   "rule": "1/N then cap"
+  },
+  "IV": {
+   "family": "baseline",
+   "rule": "1/sigma"
+  },
+  "ERC": {
+   "family": "baseline",
+   "ref": "Maillard-Roncalli-Teiletche 2010"
+  },
+  "HRP": {
+   "family": "baseline",
+   "ref": "Lopez de Prado 2016",
+   "linkage": "single"
+  },
+  "NCO": {
+   "family": "optimization",
+   "ref": "Lopez de Prado 2019; Marchenko-Pastur denoising",
+   "denoise": "eigenvalues below the MP upper edge (1+sqrt(q))^2 replaced by their mean, q=n/T",
+   "clusters": "k-means on sqrt((1-rho)/2) distance, k chosen by silhouette in 2..min(6,n-1), n_init=10",
+   "inner": "min-variance",
+   "outer": "min-variance on cluster portfolios"
+  },
+  "LW_MV": {
+   "family": "optimization",
+   "ref": "Ledoit-Wolf 2004 (sklearn LedoitWolf, linear shrinkage)",
+   "risk_aversion": 4.0,
+   "mean": "mean_prior",
+   "long_only": true
+  },
+  "BL": {
+   "family": "optimization",
+   "ref": "Black-Litterman 1992 with time-series-momentum views",
+   "prior_weights": "ERC",
+   "delta": 2.5,
+   "tau": 0.05,
+   "views": "absolute view on every strategy: Q_i = trailing 12-month mean monthly return; Omega = tau*diag(Sigma)",
+   "optimizer": "long-only mean-variance with posterior mean, risk aversion 2.5"
+  },
+  "CVAR": {
+   "family": "optimization",
+   "ref": "Rockafellar-Uryasev 2000",
+   "alpha": 0.95,
+   "scenarios": "last 120 monthly returns (all if fewer)",
+   "objective": "CVaR95 - 1.0 * w'mu(mean_prior)",
+   "solver": "scipy linprog (highs)"
+  },
+  "MDP": {
+   "family": "optimization",
+   "ref": "Choueifaty-Coignard 2008"
+  },
+  "DRO": {
+   "family": "optimization",
+   "ref": "Mohajerin Esfahani-Kuhn 2018; Blanchet et al.",
+   "form": "type-1 Wasserstein-ball expected-loss form: max w'mu - (delta/2) w'Sigma w - eps*||w||_2",
+   "delta": 4.0,
+   "eps": "0.25 * median monthly sigma",
+   "note": "robust-mean form, not a full distributionally robust CVaR"
+  },
+  "EG": {
+   "family": "online learning",
+   "ref": "Helmbold-Schapire-Singer-Warmuth 1998; Hedge (Freund-Schapire)",
+   "update": "w_i <- w_i*exp(eta*r_i/sigma_i_expanding)",
+   "eta": "sqrt(8 ln n / t)",
+   "start": "uniform over eligible",
+   "missing_returns": "treated as 0"
+  },
+  "ONS": {
+   "family": "online learning",
+   "ref": "Agarwal-Hazan-Kale-Schapire 2006 (Online Newton Step, universal portfolios)",
+   "beta": 1.0,
+   "epsilon": 1.0,
+   "mix_with_uniform": 0.1,
+   "projection": "A-norm projection onto the simplex (SLSQP)",
+   "returns": "gross 1 + r_i"
+  },
+  "GBM": {
+   "family": "machine learning",
+   "ref": "Gu-Kelly-Xiu 2020 style pooled panel; Lopez de Prado 2018 purging/embargo",
+   "model": "sklearn GradientBoostingRegressor n_estimators=100 max_depth=3 learning_rate=0.05 subsample=0.8 min_samples_leaf=40 random_state=42",
+   "target": "next-month strategy return / trailing 12m vol",
+   "features": [
+    "ret_1m",
+    "ret_3m",
+    "ret_12m",
+    "vol_12m",
+    "drawdown_36m",
+    "avg_corr_12m",
+    "vix_z",
+    "vix_slope",
+    "curve_10y_2y",
+    "spy_ret_12m"
+   ],
+   "training": "pooled across strategies, expanding, refit every 12 months, rows t <= d-2 months (1-month purge + label embargo)",
+   "min_training_rows": 120,
+   "mapping": "w = ERC * exp(0.5 * z_i) / sum, z = cross-sectional standardised forecast, then cap",
+   "explain": "SHAP TreeExplainer on the last in-sample model, permutation importance as fallback",
+   "cv_diagnostic": "purged 5-fold CV with 1-month embargo, rank IC reported only"
+  },
+  "E2E": {
+   "family": "machine learning",
+   "ref": "Zhang-Zohren-Roberts 2020 (Deep learning for portfolio optimization), linear softmax policy",
+   "policy": "w_i = softmax(theta . x_i), shared theta over the same 10 features, standardised with expanding stats",
+   "loss": "negative in-sample Sharpe of policy returns + 0.05*||theta||^2",
+   "optimizer": "Adam lr 0.05, 300 steps, theta0 = 0 (= equal weight), manual gradients (numpy)",
+   "training": "expanding, refit every 12 months, rows t <= d-2 months",
+   "min_training_months": 48
+  },
+  "HMM": {
+   "family": "regime",
+   "ref": "Gaussian mixture on market state (standard GMM, filtered posterior, no smoothing)",
+   "model": "sklearn GaussianMixture(2 components, full covariance, n_init=3, random_state=42), refit monthly on expanding features",
+   "features": [
+    "log VIX",
+    "VIX3M-VIX",
+    "SPY 3m realised vol",
+    "SPY 12m return",
+    "curve 10y-2y"
+   ],
+   "risk_off_state": "component with higher mean VIX",
+   "weights": "p_off*w_off + (1-p_off)*ERC; w_off = ERC*exp(-2*beta_i) normalised, beta_i = 36m beta of strategy to SPY excess return"
+  },
+  "MV": {
+   "family": "optimization",
+   "ref": "round-3 shrunk mean-variance (allocators3.mv), kept as the sixteenth combiner for continuity",
+   "erratum": "added before any round-4 backtest: the original text said 16 combiners but listed 15"
+  }
+ },
+ "trial_count": {
+  "prior_rounds": 26,
+  "new_strategy": 1,
+  "combiners": 16,
+  "total_N": 43,
+  "note": "DSR uses N=43 and the cross-trial variance of all recorded trial Sharpes"
+ },
+ "evaluation": {
+  "leaderboard_window": "2008-01-01..2022-12-31 (walk-forward, in-sample for the selection rule) and 2023+ (partially contaminated holdout)",
+  "metrics": [
+   "net Sharpe with stationary-bootstrap 95% CI",
+   "paired bootstrap Sharpe difference vs 1/N and p-value",
+   "DSR",
+   "max drawdown",
+   "turnover",
+   "effective bets (time-average weights)",
+   "Sharpe at 2x costs"
+  ],
+  "mcs": {
+   "ref": "Hansen-Lunde-Nason 2011",
+   "statistic": "T_R",
+   "loss": "negative monthly net excess return",
+   "bootstrap": "stationary, mean block 6 months, 5000 draws, seed 42",
+   "alpha": 0.1
+  },
+  "flagship_rule": "default ERC; switch to the combiner with the highest score (net Sharpe - 0.02*annual turnover, window 2008-2022) only if score >= ERC score + 0.10 AND paired-bootstrap p < 0.10 vs ERC. Decided before the holdout is read.",
+  "gate_label": "per strategy: gate v3 result (passed/failed) shown as a label only; no strategy is excluded"
+ },
  "live": "every strategy and every combiner has its own paper ledger; flagship is the headline fund; no outcome changes the pre-registered rule"
 }

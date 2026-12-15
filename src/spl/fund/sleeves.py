@@ -234,5 +234,5 @@ def all_sleeves() -> list[Sleeve]:
 
 def by_name(name: str) -> Sleeve:
     from .sleeves2 import round2_sleeves
-    from .sleeves3 import round3_sleeves
-    return {s.name: s for s in all_sleeves() + round2_sleeves() + round3_sleeves()}[name]
+    from .sleeves3 import round3_sleeves, round4_sleeves
+    return {s.name: s for s in all_sleeves() + round2_sleeves() + round3_sleeves() + round4_sleeves()}[name]
