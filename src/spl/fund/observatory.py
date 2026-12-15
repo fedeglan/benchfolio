@@ -27,11 +27,11 @@ def entities(cfg: dict) -> list[tuple[str, str, dict]]:
 
 def run_all(mkt, cfg: dict, asof: pd.Timestamp, root: Path = TR, log=print, only: list[str] | None = None) -> dict:
     targets = {n: S.by_name(n).targets(mkt) for n in cfg["strategies"]}
-    done = {}
+    done, cache = {}, {}
     for kind, name, ecfg in entities(cfg):
         if only and name not in only:
             continue
-        fr = PF.build_fund(mkt, ecfg["sleeves"], ecfg["allocator"], sleeve_targets={n: targets[n] for n in ecfg["sleeves"]})
+        fr = PF.build_fund(mkt, ecfg["sleeves"], ecfg["allocator"], sleeve_targets={n: targets[n] for n in ecfg["sleeves"]}, sim_cache=cache)
         done[f"{kind}/{name}"] = L.run(mkt, {**ecfg, "_fr": fr}, asof, root=root / kind / name, log=lambda *a: None)["processed"]
     log(f"ledgers updated: {sum(1 for v in done.values() if v)} of {len(done)}")
     return done

@@ -92,3 +92,24 @@ def test_mcs_keeps_best_drops_clearly_worse():
     L = np.hstack([base + 0.01 * rng.standard_normal((180, 1)), base + 0.01 * rng.standard_normal((180, 1)), base + 0.05 + 0.01 * rng.standard_normal((180, 1))])
     p, keep = mcs(L, B=1000)
     assert keep[0] and keep[1] and not keep[2]
+
+
+def test_observatory_per_entity_ledgers_append_only(mk3, tmp_path):
+    from spl.fund import observatory as OB
+    cfg = {"strategies": ["faber_gtaa", "em_dm_mom", "dual_mom"], "combiners": ["x:ERC", "x:EG"], "limits": PF.LIMITS}
+    ents = OB.entities(cfg)
+    assert [(k, n) for k, n, _ in ents] == [("strategies", "faber_gtaa"), ("strategies", "em_dm_mom"), ("strategies", "dual_mom"),
+                                            ("combiners", "ERC"), ("combiners", "EG")]
+    idx = mk3.adj.index
+    t0 = idx[idx >= "2014-06-30"][0]
+    t1 = idx[idx >= "2014-07-31"][0]
+    OB.run_all(mk3, cfg, t0, root=tmp_path, log=lambda *a: None)
+    before = {k: (tmp_path / k / n / "nav.csv").read_bytes() for k, n, _ in ents}
+    assert all(len(b) > 0 for b in before.values())
+    out = OB.run_all(mk3, cfg, t1, root=tmp_path, log=lambda *a: None)
+    assert all(out[f"{k}/{n}"] for k, n, _ in ents)
+    for k, n, _ in ents:
+        after = (tmp_path / k / n / "nav.csv").read_bytes()
+        assert after.startswith(before[k]) and len(after) > len(before[k])
+    again = OB.run_all(mk3, cfg, t1, root=tmp_path, log=lambda *a: None)
+    assert not any(again.values())

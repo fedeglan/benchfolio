@@ -52,13 +52,17 @@ class FundResult:
 
 
 def build_fund(mkt: Market, sleeve_names: list[str], allocator: str, lim: dict = LIMITS,
-               sleeve_targets: dict | None = None, alloc_override: pd.DataFrame | None = None) -> FundResult:
+               sleeve_targets: dict | None = None, alloc_override: pd.DataFrame | None = None,
+               sim_cache: dict | None = None) -> FundResult:
     idx = mkt.adj.index
     sleeve_targets = sleeve_targets or {n: S.by_name(n).targets(mkt) for n in sleeve_names}
     cols = sorted(set().union(*[set(sleeve_targets[n].columns) for n in sleeve_names]))
     # standalone sleeve net returns (own costs) -> monthly, for walk-forward allocation
     Hs = {n: E.held_from_decisions(sleeve_targets[n].reindex(columns=cols).fillna(0.0), idx) for n in sleeve_names}
-    sims = {n: E.simulate_held(Hs[n], mkt) for n in sleeve_names}
+    if sim_cache is None:
+        sims = {n: E.simulate_held(Hs[n], mkt) for n in sleeve_names}
+    else:   # standalone sleeve simulations are identical across funds that share the market and the sleeve targets
+        sims = {n: sim_cache.setdefault(n, E.simulate_held(Hs[n], mkt)) if n not in sim_cache else sim_cache[n] for n in sleeve_names}
     started = {n: E.active_window(sims[n]).index[0] if len(E.active_window(sims[n])) else None for n in sleeve_names}
     mret = pd.DataFrame({n: E.monthly(E.active_window(sims[n])["net"]) for n in sleeve_names})
     # month-end decision dates

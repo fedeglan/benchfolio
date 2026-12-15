@@ -1,108 +1,1083 @@
 {
  "label": "Proof of concept: paper trading, no capital, not investment advice",
- "status": "paper trading, live record counts from inception_date only",
- "sleeves": [
-  {
-   "name": "ts_trend",
-   "gate_tier": "admitted_v3"
-  },
-  {
-   "name": "vix_carry",
-   "gate_tier": "admitted_v3"
-  },
+ "status": "paper trading; live record counts from each ledger's inception_date only",
+ "flagship": "x:ERC",
+ "n_trials_counted": 43,
+ "strategies": [
   {
    "name": "ts_trend_v2",
-   "gate_tier": "admitted_v3"
+   "title": "Time-series trend (managed futures)",
+   "gate_v3_label": "passed",
+   "backtest_in_sample": {
+    "start": "2001-01-09",
+    "sharpe": 0.5330330463231878,
+    "ci": [
+     0.16937794379905774,
+     0.9143976991838939
+    ],
+    "max_dd": -0.23502088623785533,
+    "ann_vol": 0.0887117943388007
+   },
+   "holdout_2023plus_partially_contaminated": {
+    "sharpe": -0.5916303637159585,
+    "ci": [
+     -1.5145772851203796,
+     0.3514398043367005
+    ],
+    "ann_return": -0.05187804407337138,
+    "ann_vol": 0.08393247200833881,
+    "max_dd": -0.20067855235699794,
+    "turnover": 41.5047848384821,
+    "n_months": 47
+   },
+   "live": {
+    "status": "not started"
+   }
   },
   {
-   "name": "low_beta",
-   "gate_tier": "admitted_v3"
+   "name": "sector_mom",
+   "title": "Cross-sectional momentum",
+   "gate_v3_label": "failed",
+   "backtest_in_sample": {
+    "start": "2001-02-02",
+    "sharpe": 0.14086912207166863,
+    "ci": [
+     -0.27365394479913646,
+     0.5264741055646196
+    ],
+    "max_dd": -0.349075403821134,
+    "ann_vol": 0.10309648181337569
+   },
+   "holdout_2023plus_partially_contaminated": {
+    "sharpe": -0.28309321208499694,
+    "ci": [
+     -1.1374867050709287,
+     0.6457099556099231
+    ],
+    "ann_return": -0.0335904897022139,
+    "ann_vol": 0.10219234823574952,
+    "max_dd": -0.14268108710175786,
+    "turnover": 11.925096667882867,
+    "n_months": 47
+   },
+   "live": {
+    "status": "not started"
+   }
   },
   {
-   "name": "tom_seasonality",
-   "gate_tier": "admitted_v3"
+   "name": "fx_carry_value",
+   "title": "FX carry and value",
+   "gate_v3_label": "failed",
+   "backtest_in_sample": {
+    "start": "2007-07-03",
+    "sharpe": -0.2809458390774487,
+    "ci": [
+     -0.7303664868455161,
+     0.19807526653566096
+    ],
+    "max_dd": -0.3129368320146424,
+    "ann_vol": 0.0721162216293311
+   },
+   "holdout_2023plus_partially_contaminated": {
+    "sharpe": -0.3752645616039868,
+    "ci": [
+     -1.0522258366725215,
+     0.3010283367693194
+    ],
+    "ann_return": -0.024090939069989603,
+    "ann_vol": 0.06017494096592039,
+    "max_dd": -0.12482203432053895,
+    "turnover": 3.0047770309046373,
+    "n_months": 47
+   },
+   "live": {
+    "status": "not started"
+   }
   },
   {
-   "name": "crypto_trend",
-   "gate_tier": "admitted_v3"
+   "name": "bond_carry",
+   "title": "Bond carry / curve",
+   "gate_v3_label": "failed",
+   "backtest_in_sample": {
+    "start": "2008-02-04",
+    "sharpe": -0.18105799718425156,
+    "ci": [
+     -0.6829634455057272,
+     0.33429335656485587
+    ],
+    "max_dd": -0.33614817348931547,
+    "ann_vol": 0.06204821301759695
+   },
+   "holdout_2023plus_partially_contaminated": {
+    "sharpe": -0.541733607749544,
+    "ci": [
+     -1.4071482459989908,
+     0.2672852031787605
+    ],
+    "ann_return": -0.03712396216776037,
+    "ann_vol": 0.06579834233407669,
+    "max_dd": -0.1803058836654361,
+    "turnover": 4.851026770125589,
+    "n_months": 47
+   },
+   "live": {
+    "status": "not started"
+   }
   },
   {
    "name": "cmdty_mom",
-   "gate_tier": "admitted_v3"
+   "title": "Commodity momentum",
+   "gate_v3_label": "passed",
+   "backtest_in_sample": {
+    "start": "2008-02-04",
+    "sharpe": 0.5174368234192116,
+    "ci": [
+     0.04056293577765321,
+     0.9976048177120438
+    ],
+    "max_dd": -0.21365205847306368,
+    "ann_vol": 0.0999247941233365
+   },
+   "holdout_2023plus_partially_contaminated": {
+    "sharpe": 0.1620893795998454,
+    "ci": [
+     -0.6544837411261812,
+     1.029169865969823
+    ],
+    "ann_return": 0.011549714087182084,
+    "ann_vol": 0.10269951553111299,
+    "max_dd": -0.11993095846842083,
+    "turnover": 3.3832032595271193,
+    "n_months": 47
+   },
+   "live": {
+    "status": "not started"
+   }
   },
   {
-   "name": "faber_gtaa",
-   "gate_tier": "admitted_v3"
-  },
-  {
-   "name": "size_trend",
-   "gate_tier": "admitted_v3"
+   "name": "low_beta",
+   "title": "Betting against beta (defensive equity)",
+   "gate_v3_label": "passed",
+   "backtest_in_sample": {
+    "start": "2012-11-02",
+    "sharpe": 0.2966507678260635,
+    "ci": [
+     -0.2811446846692092,
+     0.898053786872402
+    ],
+    "max_dd": -0.1996476543901302,
+    "ann_vol": 0.08571906039907536
+   },
+   "holdout_2023plus_partially_contaminated": {
+    "sharpe": -0.32514733856022776,
+    "ci": [
+     -1.2404564478096953,
+     0.5514249040853961
+    ],
+    "ann_return": -0.03667992530983388,
+    "ann_vol": 0.09974148292959362,
+    "max_dd": -0.21977970749011366,
+    "turnover": 1.4662976365037579,
+    "n_months": 47
+   },
+   "live": {
+    "status": "not started"
+   }
   },
   {
    "name": "value_trend",
-   "gate_tier": "admitted_v3"
+   "title": "Value factor spread (timed)",
+   "gate_v3_label": "passed",
+   "backtest_in_sample": {
+    "start": "2001-06-04",
+    "sharpe": 0.43125252539445574,
+    "ci": [
+     0.021859492584872665,
+     0.8645492587271159
+    ],
+    "max_dd": -0.1007424026647108,
+    "ann_vol": 0.03838193736014127
+   },
+   "holdout_2023plus_partially_contaminated": {
+    "sharpe": 0.32203758085623096,
+    "ci": [
+     -0.432332610124292,
+     1.0349329609857723
+    ],
+    "ann_return": 0.02123298346902991,
+    "ann_vol": 0.07343760720845607,
+    "max_dd": -0.0919052172589846,
+    "turnover": 2.2529127183459146,
+    "n_months": 47
+   },
+   "live": {
+    "status": "not started"
+   }
   },
   {
-   "name": "em_dm_mom",
-   "gate_tier": "admitted_v3"
+   "name": "size_trend",
+   "title": "Size factor (timed)",
+   "gate_v3_label": "passed",
+   "backtest_in_sample": {
+    "start": "2001-06-04",
+    "sharpe": 0.05713577204183744,
+    "ci": [
+     -0.32250935420993754,
+     0.4332119212384145
+    ],
+    "max_dd": -0.1941831539165304,
+    "ann_vol": 0.046488233528073755
+   },
+   "holdout_2023plus_partially_contaminated": {
+    "sharpe": -0.6418280521091645,
+    "ci": [
+     -1.4822662591498208,
+     0.22722495266123202
+    ],
+    "ann_return": -0.03765028358815392,
+    "ann_vol": 0.05718003095690217,
+    "max_dd": -0.146918569219456,
+    "turnover": 5.588709677419355,
+    "n_months": 47
+   },
+   "live": {
+    "status": "not started"
+   }
   },
   {
-   "name": "curve_slope",
-   "gate_tier": "admitted_v3"
+   "name": "vix_carry",
+   "title": "Volatility risk premium (VIX carry)",
+   "gate_v3_label": "passed",
+   "backtest_in_sample": {
+    "start": "2011-12-20",
+    "sharpe": 0.5207444792409867,
+    "ci": [
+     0.00890431268694141,
+     1.0164021166221846
+    ],
+    "max_dd": -0.12838508250438851,
+    "ann_vol": 0.08344517978060687
+   },
+   "holdout_2023plus_partially_contaminated": {
+    "sharpe": 0.1354221055516815,
+    "ci": [
+     -1.0771735449324573,
+     1.4181334375734551
+    ],
+    "ann_return": 0.005307870359457567,
+    "ann_vol": 0.04714160519608822,
+    "max_dd": -0.1273526832527737,
+    "turnover": 4.382056451612903,
+    "n_months": 47
+   },
+   "live": {
+    "status": "not started"
+   }
+  },
+  {
+   "name": "tail_hedge",
+   "title": "Tail hedge / long volatility",
+   "gate_v3_label": "failed",
+   "backtest_in_sample": {
+    "start": "2011-03-02",
+    "sharpe": -0.6178331271996685,
+    "ci": [
+     -1.3499822936415196,
+     -0.06629366980523244
+    ],
+    "max_dd": -0.4431843032994812,
+    "ann_vol": 0.06788756790960478
+   },
+   "holdout_2023plus_partially_contaminated": {
+    "sharpe": -0.8767489058687834,
+    "ci": [
+     -2.024434057475416,
+     0.05391188662478074
+    ],
+    "ann_return": -0.04214984379278219,
+    "ann_vol": 0.04775480476908962,
+    "max_dd": -0.17732607777142684,
+    "turnover": 0.019989886880604272,
+    "n_months": 47
+   },
+   "live": {
+    "status": "not started"
+   }
+  },
+  {
+   "name": "risk_parity",
+   "title": "Risk parity",
+   "gate_v3_label": "failed",
+   "backtest_in_sample": {
+    "start": "2001-01-03",
+    "sharpe": 0.5554661568236161,
+    "ci": [
+     0.07225811149815019,
+     1.0642519620069841
+    ],
+    "max_dd": -0.23144928864347147,
+    "ann_vol": 0.08775953519051057
+   },
+   "holdout_2023plus_partially_contaminated": {
+    "sharpe": 0.35671390693572386,
+    "ci": [
+     -0.4312837110449476,
+     1.2934193811425876
+    ],
+    "ann_return": 0.030252006501989337,
+    "ann_vol": 0.09645525535016725,
+    "max_dd": -0.11538355126987299,
+    "turnover": 1.6415049428355841,
+    "n_months": 47
+   },
+   "live": {
+    "status": "not started"
+   }
+  },
+  {
+   "name": "faber_gtaa",
+   "title": "Tactical asset allocation (GTAA)",
+   "gate_v3_label": "passed",
+   "backtest_in_sample": {
+    "start": "2007-01-04",
+    "sharpe": 0.45165220841668274,
+    "ci": [
+     -0.059185666906559534,
+     0.9744187250665058
+    ],
+    "max_dd": -0.20104549294388985,
+    "ann_vol": 0.08716923828338993
+   },
+   "holdout_2023plus_partially_contaminated": {
+    "sharpe": 0.10389151729269881,
+    "ci": [
+     -0.6886563248827021,
+     1.1145052185628657
+    ],
+    "ann_return": 0.005419485592173423,
+    "ann_vol": 0.09727229928548334,
+    "max_dd": -0.10387050858996194,
+    "turnover": 4.745404938334595,
+    "n_months": 47
+   },
+   "live": {
+    "status": "not started"
+   }
+  },
+  {
+   "name": "tom_seasonality",
+   "title": "Turn-of-month seasonality",
+   "gate_v3_label": "passed",
+   "backtest_in_sample": {
+    "start": "2000-03-02",
+    "sharpe": 0.2973366851598998,
+    "ci": [
+     -0.0783638841967901,
+     0.6988921981562574
+    ],
+    "max_dd": -0.0912178741657873,
+    "ann_vol": 0.036402291807993405
+   },
+   "holdout_2023plus_partially_contaminated": {
+    "sharpe": 0.36464784710781467,
+    "ci": [
+     -0.477837318526355,
+     1.5174471408613304
+    ],
+    "ann_return": 0.01224919952301562,
+    "ann_vol": 0.0350578011933884,
+    "max_dd": -0.05844404426454963,
+    "turnover": 12.066532258064516,
+    "n_months": 47
+   },
+   "live": {
+    "status": "not started"
+   }
+  },
+  {
+   "name": "crypto_trend",
+   "title": "Crypto trend",
+   "gate_v3_label": "passed",
+   "backtest_in_sample": {
+    "start": "2015-10-20",
+    "sharpe": 1.1230861266660372,
+    "ci": [
+     0.3501721858957378,
+     1.8504609533834608
+    ],
+    "max_dd": -0.09926437134060173,
+    "ann_vol": 0.0906952428159193
+   },
+   "holdout_2023plus_partially_contaminated": {
+    "sharpe": 0.5800060320585056,
+    "ci": [
+     -0.492492268235114,
+     1.3672806535184703
+    ],
+    "ann_return": 0.031191597425697992,
+    "ann_vol": 0.05557949012692469,
+    "max_dd": -0.057598352854956625,
+    "turnover": 1.3791306513011856,
+    "n_months": 47
+   },
+   "live": {
+    "status": "not started"
+   }
+  },
+  {
+   "name": "pairs_rev",
+   "title": "ETF pairs statistical arbitrage",
+   "gate_v3_label": "failed",
+   "backtest_in_sample": {
+    "start": "2001-01-04",
+    "sharpe": -0.16681119851541015,
+    "ci": [
+     -0.5648440531499186,
+     0.2256455443693737
+    ],
+    "max_dd": -0.3258821950339058,
+    "ann_vol": 0.08007741138480448
+   },
+   "holdout_2023plus_partially_contaminated": {
+    "sharpe": -0.7529113932870671,
+    "ci": [
+     -1.6738981261988468,
+     0.3969096546231628
+    ],
+    "ann_return": -0.06217619902984994,
+    "ann_vol": 0.08068706747635755,
+    "max_dd": -0.2676699276845993,
+    "turnover": 12.189878040970704,
+    "n_months": 47
+   },
+   "live": {
+    "status": "not started"
+   }
   }
  ],
- "gate_summary": {
-  "ts_trend": "admitted_v3",
-  "vix_carry": "admitted_v3",
-  "st_reversal": "rejected_v3",
-  "risk_parity": "rejected_v3",
-  "fx_carry_value": "rejected_v3",
-  "ts_trend_v2": "admitted_v3",
-  "sector_mom": "rejected_v3",
-  "low_beta": "admitted_v3",
-  "tom_seasonality": "admitted_v3",
-  "crypto_trend": "admitted_v3",
-  "bond_carry": "rejected_v3",
-  "cmdty_mom": "admitted_v3",
-  "dual_mom": "rejected_v3",
-  "faber_gtaa": "admitted_v3",
-  "quality_spread": "rejected_v3",
-  "size_trend": "admitted_v3",
-  "value_trend": "admitted_v3",
-  "em_dm_mom": "admitted_v3",
-  "gold_real": "rejected_v3",
-  "curve_slope": "admitted_v3",
-  "credit_trend": "rejected_v3",
-  "crypto_xs": "rejected_v3",
-  "vix_volscaled": "rejected_v3",
-  "pairs_rev": "rejected_v3"
- },
- "allocator": "r3:ERC",
- "backtest": {
-  "label": "Backtest (in-sample for the gate; not live)",
-  "start": "2003-01-03",
-  "end": "2026-12-15",
-  "n_months": 287,
-  "sharpe": 0.620750277084253,
-  "sharpe_ci": [
-   0.25269135644162255,
-   0.9811251018162265
-  ],
-  "ann_return_excess": 0.03533305306815948,
-  "ann_vol": 0.05878234367627374,
-  "max_dd": -0.10315591420403858,
-  "benchmark_6040": {
-   "n_months": 287,
-   "sharpe": 0.6927243705937763,
-   "sharpe_ci": [
-    0.2631977181150142,
-    1.1441719459828168
-   ],
-   "ann_return_excess": 0.06019182529699885,
-   "ann_vol": 0.09050603057137364,
-   "max_dd": -0.32548636095058603
+ "combiners": [
+  {
+   "name": "EW",
+   "backtest_in_sample": {
+    "sharpe": 0.6553742179823232,
+    "ci": [
+     0.2545511361283207,
+     1.0790870113848017
+    ],
+    "max_dd": -0.0664728624100469,
+    "turnover": 19.971445775470293,
+    "enb": 5.219586667865838,
+    "sharpe_2x_cost": 0.5240254018394437,
+    "p_vs_EW": null,
+    "dsr": 0.23059338602283325,
+    "mcs_p": 0.1804,
+    "in_mcs90": true
+   },
+   "holdout_2023plus_partially_contaminated": {
+    "sharpe": -0.34860156529019554,
+    "ci": [
+     -1.2499425446750585,
+     0.5009435244500352
+    ],
+    "ann_return": -0.018846044967960163,
+    "ann_vol": 0.05089158836413651,
+    "max_dd": -0.07898140570067902,
+    "turnover": 17.11622326750888,
+    "n_months": 47,
+    "sharpe_2x_cost": -0.468266762968911,
+    "mcs_p": 0.0604,
+    "in_mcs90": false
+   },
+   "live": {
+    "status": "not started"
+   },
+   "flagship": false
   },
-  "ann_turnover": 24.048368689087564
- },
+  {
+   "name": "IV",
+   "backtest_in_sample": {
+    "sharpe": 0.5925460311483187,
+    "ci": [
+     0.1984596584730293,
+     1.0235007453078955
+    ],
+    "max_dd": -0.07078899609827294,
+    "turnover": 17.835551280399386,
+    "enb": 6.479825193138955,
+    "sharpe_2x_cost": 0.46541889547957965,
+    "p_vs_EW": 0.2164,
+    "dsr": 0.16376624063691186,
+    "mcs_p": 0.1804,
+    "in_mcs90": true
+   },
+   "holdout_2023plus_partially_contaminated": {
+    "sharpe": -0.36927620016615625,
+    "ci": [
+     -1.3151315341457448,
+     0.496914876306424
+    ],
+    "ann_return": -0.01604391631491786,
+    "ann_vol": 0.04148816386336326,
+    "max_dd": -0.07377738595705463,
+    "turnover": 13.955157521959782,
+    "n_months": 47,
+    "sharpe_2x_cost": -0.4904206485866825,
+    "diff_vs_EW": -0.020674634875960718,
+    "p_vs_EW": 0.7624,
+    "mcs_p": 0.0604,
+    "in_mcs90": false
+   },
+   "live": {
+    "status": "not started"
+   },
+   "flagship": false
+  },
+  {
+   "name": "ERC",
+   "backtest_in_sample": {
+    "sharpe": 0.5830089176080506,
+    "ci": [
+     0.1869573189445211,
+     1.0135747683418825
+    ],
+    "max_dd": -0.06962061812199194,
+    "turnover": 17.883822959868546,
+    "enb": 6.88912144794656,
+    "sharpe_2x_cost": 0.4453798475513893,
+    "p_vs_EW": 0.2764,
+    "dsr": 0.15488152264238558,
+    "mcs_p": 0.1804,
+    "in_mcs90": true
+   },
+   "holdout_2023plus_partially_contaminated": {
+    "sharpe": -0.42527667142596465,
+    "ci": [
+     -1.4030058228767037,
+     0.4809005982748582
+    ],
+    "ann_return": -0.01708204789772616,
+    "ann_vol": 0.03875630461214831,
+    "max_dd": -0.08628497993567885,
+    "turnover": 13.163899937529953,
+    "n_months": 47,
+    "sharpe_2x_cost": -0.5539482543643731,
+    "diff_vs_EW": -0.07667510613576911,
+    "p_vs_EW": 0.584,
+    "mcs_p": 0.0604,
+    "in_mcs90": false
+   },
+   "live": {
+    "status": "not started"
+   },
+   "flagship": true
+  },
+  {
+   "name": "HRP",
+   "backtest_in_sample": {
+    "sharpe": 0.4625813410898553,
+    "ci": [
+     0.06733575527982406,
+     0.9027355680072587
+    ],
+    "max_dd": -0.07452041213032756,
+    "turnover": 18.18301129812308,
+    "enb": 7.527495645190071,
+    "sharpe_2x_cost": 0.33039947401475783,
+    "p_vs_EW": 0.0538,
+    "dsr": 0.069969073549962,
+    "mcs_p": 0.084,
+    "in_mcs90": false
+   },
+   "holdout_2023plus_partially_contaminated": {
+    "sharpe": -0.2760299792752053,
+    "ci": [
+     -1.1970056011356034,
+     0.5524519323751251
+    ],
+    "ann_return": -0.010805268986478156,
+    "ann_vol": 0.03692547382893663,
+    "max_dd": -0.07310633252201815,
+    "turnover": 12.73551357590709,
+    "n_months": 47,
+    "sharpe_2x_cost": -0.40407860261098016,
+    "diff_vs_EW": 0.07257158601499025,
+    "p_vs_EW": 0.611,
+    "mcs_p": 0.1008,
+    "in_mcs90": true
+   },
+   "live": {
+    "status": "not started"
+   },
+   "flagship": false
+  },
+  {
+   "name": "NCO",
+   "backtest_in_sample": {
+    "sharpe": 0.5750862648076448,
+    "ci": [
+     0.18074935285943253,
+     0.986663214066901
+    ],
+    "max_dd": -0.07950667393977506,
+    "turnover": 20.44231508400611,
+    "enb": 5.749817257890434,
+    "sharpe_2x_cost": 0.43792578208253363,
+    "p_vs_EW": 0.1154,
+    "dsr": 0.1466057007208446,
+    "mcs_p": 0.1804,
+    "in_mcs90": true
+   },
+   "holdout_2023plus_partially_contaminated": {
+    "sharpe": -0.40138677247985677,
+    "ci": [
+     -1.3247946824463732,
+     0.4497976148185773
+    ],
+    "ann_return": -0.021045363489313407,
+    "ann_vol": 0.0499047145274414,
+    "max_dd": -0.08113583174342287,
+    "turnover": 17.83774673455289,
+    "n_months": 47,
+    "sharpe_2x_cost": -0.528088660731067,
+    "diff_vs_EW": -0.05278520718966123,
+    "p_vs_EW": 0.1522,
+    "mcs_p": 0.0604,
+    "in_mcs90": false
+   },
+   "live": {
+    "status": "not started"
+   },
+   "flagship": false
+  },
+  {
+   "name": "LW_MV",
+   "backtest_in_sample": {
+    "sharpe": 0.6167604459385239,
+    "ci": [
+     0.1890374587233727,
+     1.0418259190644237
+    ],
+    "max_dd": -0.11301650877852643,
+    "turnover": 25.367805103533282,
+    "enb": 3.7344991955469236,
+    "sharpe_2x_cost": 0.48312097967926415,
+    "p_vs_EW": 0.6692,
+    "dsr": 0.19084847675935807,
+    "mcs_p": 0.1804,
+    "in_mcs90": true
+   },
+   "holdout_2023plus_partially_contaminated": {
+    "sharpe": -0.2870340071394056,
+    "ci": [
+     -1.2229639246359758,
+     0.5993248402009523
+    ],
+    "ann_return": -0.022244870530499727,
+    "ann_vol": 0.06992848551919739,
+    "max_dd": -0.09812591117011071,
+    "turnover": 24.62765418323194,
+    "n_months": 47,
+    "sharpe_2x_cost": -0.41595359659548004,
+    "diff_vs_EW": 0.06156755815078996,
+    "p_vs_EW": 0.7304,
+    "mcs_p": 0.0604,
+    "in_mcs90": false
+   },
+   "live": {
+    "status": "not started"
+   },
+   "flagship": false
+  },
+  {
+   "name": "BL",
+   "backtest_in_sample": {
+    "sharpe": 0.40040936269377014,
+    "ci": [
+     -0.053943117211146197,
+     0.8497703397224354
+    ],
+    "max_dd": -0.16316187351461098,
+    "turnover": 25.919613391816974,
+    "enb": 4.535628908775416,
+    "sharpe_2x_cost": 0.2820512534216895,
+    "p_vs_EW": 0.0474,
+    "dsr": 0.04281908320191841,
+    "mcs_p": 0.1804,
+    "in_mcs90": true
+   },
+   "holdout_2023plus_partially_contaminated": {
+    "sharpe": -0.5248692433639136,
+    "ci": [
+     -1.5567122231019106,
+     0.32577223312733034
+    ],
+    "ann_return": -0.04336245881642442,
+    "ann_vol": 0.07854801554159335,
+    "max_dd": -0.15939095064800446,
+    "turnover": 20.95380747120845,
+    "n_months": 47,
+    "sharpe_2x_cost": -0.6210529183819439,
+    "diff_vs_EW": -0.17626767807371807,
+    "p_vs_EW": 0.4858,
+    "mcs_p": 0.0604,
+    "in_mcs90": false
+   },
+   "live": {
+    "status": "not started"
+   },
+   "flagship": false
+  },
+  {
+   "name": "CVAR",
+   "backtest_in_sample": {
+    "sharpe": 0.5178816874990348,
+    "ci": [
+     0.1361993935747213,
+     0.9378119894772398
+    ],
+    "max_dd": -0.0797479021723726,
+    "turnover": 19.151011493057027,
+    "enb": 8.577593793552708,
+    "sharpe_2x_cost": 0.371070719259245,
+    "p_vs_EW": 0.2274,
+    "dsr": 0.10309038882017268,
+    "mcs_p": 0.1804,
+    "in_mcs90": true
+   },
+   "holdout_2023plus_partially_contaminated": {
+    "sharpe": -0.1582506074390557,
+    "ci": [
+     -1.0570296049573213,
+     0.6789918555852609
+    ],
+    "ann_return": -0.007703276609253296,
+    "ann_vol": 0.043105464026746705,
+    "max_dd": -0.0925142279275073,
+    "turnover": 13.0032009517366,
+    "n_months": 47,
+    "sharpe_2x_cost": -0.26897677913954,
+    "diff_vs_EW": 0.19035095785113984,
+    "p_vs_EW": 0.5714,
+    "mcs_p": 0.1008,
+    "in_mcs90": true
+   },
+   "live": {
+    "status": "not started"
+   },
+   "flagship": false
+  },
+  {
+   "name": "MDP",
+   "backtest_in_sample": {
+    "sharpe": 0.6108506787663501,
+    "ci": [
+     0.2090003456855202,
+     1.0460265748970963
+    ],
+    "max_dd": -0.07167804017211099,
+    "turnover": 18.501593144507428,
+    "enb": 7.408481865092955,
+    "sharpe_2x_cost": 0.4651662668729906,
+    "p_vs_EW": 0.613,
+    "dsr": 0.17979469866571218,
+    "mcs_p": 0.1804,
+    "in_mcs90": true
+   },
+   "holdout_2023plus_partially_contaminated": {
+    "sharpe": -0.5215045900343296,
+    "ci": [
+     -1.5858453123686769,
+     0.44788032944373957
+    ],
+    "ann_return": -0.01971178725540257,
+    "ann_vol": 0.03686898673110143,
+    "max_dd": -0.099323136145828,
+    "turnover": 12.62613066724507,
+    "n_months": 47,
+    "sharpe_2x_cost": -0.6568586478430648,
+    "diff_vs_EW": -0.17290302474413405,
+    "p_vs_EW": 0.487,
+    "mcs_p": 0.0604,
+    "in_mcs90": false
+   },
+   "live": {
+    "status": "not started"
+   },
+   "flagship": false
+  },
+  {
+   "name": "DRO",
+   "backtest_in_sample": {
+    "sharpe": 0.6460771449032777,
+    "ci": [
+     0.2428359886679993,
+     1.075081370074367
+    ],
+    "max_dd": -0.07981326771676756,
+    "turnover": 21.55466849226885,
+    "enb": 4.429361978414528,
+    "sharpe_2x_cost": 0.5145357186617766,
+    "p_vs_EW": 0.7938,
+    "dsr": 0.22095778002017014,
+    "mcs_p": 0.1804,
+    "in_mcs90": true
+   },
+   "holdout_2023plus_partially_contaminated": {
+    "sharpe": -0.31383180002555644,
+    "ci": [
+     -1.216745385717395,
+     0.5393109259320602
+    ],
+    "ann_return": -0.019392880477261176,
+    "ann_vol": 0.05722792590177564,
+    "max_dd": -0.08499856300729836,
+    "turnover": 18.982724773367824,
+    "n_months": 47,
+    "sharpe_2x_cost": -0.4345966912633198,
+    "diff_vs_EW": 0.034769765264639096,
+    "p_vs_EW": 0.5254,
+    "mcs_p": 0.0604,
+    "in_mcs90": false
+   },
+   "live": {
+    "status": "not started"
+   },
+   "flagship": false
+  },
+  {
+   "name": "EG",
+   "backtest_in_sample": {
+    "sharpe": 0.6710252068586892,
+    "ci": [
+     0.23855935627889946,
+     1.121925908237639
+    ],
+    "max_dd": -0.12101377416875969,
+    "turnover": 26.005930065939246,
+    "enb": 3.714536382384281,
+    "sharpe_2x_cost": 0.5550391795920446,
+    "p_vs_EW": 0.8938,
+    "dsr": 0.25291678466476464,
+    "mcs_p": 0.1804,
+    "in_mcs90": true
+   },
+   "holdout_2023plus_partially_contaminated": {
+    "sharpe": 0.1389962281846032,
+    "ci": [
+     -0.7814589916252234,
+     1.0423358014878406
+    ],
+    "ann_return": 0.007868835133513663,
+    "ann_vol": 0.07768903200865693,
+    "max_dd": -0.10518596291938853,
+    "turnover": 24.139455648892536,
+    "n_months": 47,
+    "sharpe_2x_cost": 0.026352067816604395,
+    "diff_vs_EW": 0.4875977934747987,
+    "p_vs_EW": 0.0438,
+    "mcs_p": 0.1008,
+    "in_mcs90": true
+   },
+   "live": {
+    "status": "not started"
+   },
+   "flagship": false
+  },
+  {
+   "name": "ONS",
+   "backtest_in_sample": {
+    "sharpe": 0.6618087072700497,
+    "ci": [
+     0.22191532982251067,
+     1.1176744061758304
+    ],
+    "max_dd": -0.1176206239499411,
+    "turnover": 24.2809564925194,
+    "enb": 3.8637176708073984,
+    "sharpe_2x_cost": 0.533481468691091,
+    "p_vs_EW": 0.9392,
+    "dsr": 0.24102193506601655,
+    "mcs_p": 0.1804,
+    "in_mcs90": true
+   },
+   "holdout_2023plus_partially_contaminated": {
+    "sharpe": -0.1657258220525044,
+    "ci": [
+     -1.1499754535406954,
+     0.7369727628054572
+    ],
+    "ann_return": -0.014400880698226759,
+    "ann_vol": 0.07210802459406852,
+    "max_dd": -0.1047180835379139,
+    "turnover": 21.88364686452863,
+    "n_months": 47,
+    "sharpe_2x_cost": -0.2799144027486953,
+    "diff_vs_EW": 0.18287574323769112,
+    "p_vs_EW": 0.2962,
+    "mcs_p": 0.1008,
+    "in_mcs90": true
+   },
+   "live": {
+    "status": "not started"
+   },
+   "flagship": false
+  },
+  {
+   "name": "GBM",
+   "backtest_in_sample": {
+    "sharpe": 0.5344034569858918,
+    "ci": [
+     0.1268248169588505,
+     0.9518531601820895
+    ],
+    "max_dd": -0.063799177245349,
+    "turnover": 25.082512396350825,
+    "enb": 6.7000310379355295,
+    "sharpe_2x_cost": 0.3727177067757867,
+    "p_vs_EW": 0.1692,
+    "dsr": 0.11476302467929894,
+    "mcs_p": 0.1804,
+    "in_mcs90": true
+   },
+   "holdout_2023plus_partially_contaminated": {
+    "sharpe": -0.24146315592163178,
+    "ci": [
+     -1.1630403690524187,
+     0.722848155595637
+    ],
+    "ann_return": -0.01316051138100327,
+    "ann_vol": 0.04979802890464354,
+    "max_dd": -0.09495894887367418,
+    "turnover": 21.45275434932471,
+    "n_months": 47,
+    "sharpe_2x_cost": -0.39230977064420103,
+    "diff_vs_EW": 0.10713840936856375,
+    "p_vs_EW": 0.54,
+    "mcs_p": 0.1008,
+    "in_mcs90": true
+   },
+   "live": {
+    "status": "not started"
+   },
+   "flagship": false
+  },
+  {
+   "name": "E2E",
+   "backtest_in_sample": {
+    "sharpe": 0.7139745729563239,
+    "ci": [
+     0.32389922761629414,
+     1.1301268130744035
+    ],
+    "max_dd": -0.06189147614809565,
+    "turnover": 26.703011959454823,
+    "enb": 4.732623144352492,
+    "sharpe_2x_cost": 0.5485017862362485,
+    "p_vs_EW": 0.5368,
+    "dsr": 0.3028599814086899,
+    "mcs_p": 0.1804,
+    "in_mcs90": true
+   },
+   "holdout_2023plus_partially_contaminated": {
+    "sharpe": -0.292136118624697,
+    "ci": [
+     -1.0913830465606735,
+     0.48474651113966705
+    ],
+    "ann_return": -0.01860774830190326,
+    "ann_vol": 0.058497446986711325,
+    "max_dd": -0.09398407225589456,
+    "turnover": 28.07312964663621,
+    "n_months": 47,
+    "sharpe_2x_cost": -0.46018145014562273,
+    "diff_vs_EW": 0.05646544666549852,
+    "p_vs_EW": 0.7958,
+    "mcs_p": 0.1008,
+    "in_mcs90": true
+   },
+   "live": {
+    "status": "not started"
+   },
+   "flagship": false
+  },
+  {
+   "name": "HMM",
+   "backtest_in_sample": {
+    "sharpe": 0.5644741647461607,
+    "ci": [
+     0.1850965999241991,
+     0.9575839386943845
+    ],
+    "max_dd": -0.06962061812199194,
+    "turnover": 18.3653107691519,
+    "enb": 6.624099900689258,
+    "sharpe_2x_cost": 0.4323422771981142,
+    "p_vs_EW": 0.1914,
+    "dsr": 0.13233378585220468,
+    "mcs_p": 0.1804,
+    "in_mcs90": true
+   },
+   "holdout_2023plus_partially_contaminated": {
+    "sharpe": -0.49018678273861777,
+    "ci": [
+     -1.4971506545800741,
+     0.4449826593667059
+    ],
+    "ann_return": -0.019893123010202074,
+    "ann_vol": 0.03940682661196246,
+    "max_dd": -0.09228451795329129,
+    "turnover": 13.55946341031279,
+    "n_months": 47,
+    "sharpe_2x_cost": -0.6194443691202693,
+    "diff_vs_EW": -0.14158521744842223,
+    "p_vs_EW": 0.3444,
+    "mcs_p": 0.0604,
+    "in_mcs90": false
+   },
+   "live": {
+    "status": "not started"
+   },
+   "flagship": false
+  },
+  {
+   "name": "MV",
+   "backtest_in_sample": {
+    "sharpe": 0.6055415361115601,
+    "ci": [
+     0.18761262346445376,
+     1.02890143400001
+    ],
+    "max_dd": -0.09802785148485726,
+    "turnover": 23.99698448302873,
+    "enb": 3.516392642490874,
+    "sharpe_2x_cost": 0.47530403449996617,
+    "p_vs_EW": 0.5758,
+    "dsr": 0.1776401776730433,
+    "mcs_p": 0.1804,
+    "in_mcs90": true
+   },
+   "holdout_2023plus_partially_contaminated": {
+    "sharpe": -0.30849467947263626,
+    "ci": [
+     -1.2032251804321668,
+     0.5518468444087857
+    ],
+    "ann_return": -0.023600693504266412,
+    "ann_vol": 0.06961227114188805,
+    "max_dd": -0.09899141205906536,
+    "turnover": 22.58601350365264,
+    "n_months": 47,
+    "sharpe_2x_cost": -0.43079341069573907,
+    "diff_vs_EW": 0.04010688581755928,
+    "p_vs_EW": 0.7324,
+    "mcs_p": 0.0604,
+    "in_mcs90": false
+   },
+   "live": {
+    "status": "not started"
+   },
+   "flagship": false
+  }
+ ],
  "disclaimer": "Simulated fills at next close with assumed costs. Not investment advice. No capital is traded."
 }

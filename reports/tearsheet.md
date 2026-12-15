@@ -1,155 +1,61 @@
-# Systematic Paper Lab: fund tearsheet
+# Systematic strategies observatory: tearsheet
 
 **Proof of concept: paper trading, no capital, not investment advice.**
 
-Sleeves in the fund: ts_trend, vix_carry, ts_trend_v2, low_beta, tom_seasonality, crypto_trend, cmdty_mom, faber_gtaa, size_trend, value_trend, em_dm_mom, curve_slope (round-3 gate v3, see README). Allocator: r3:ERC.
-Backtest and live results are shown in separate sections and must not be added together.
+Flagship combiner (chosen by a rule fixed before the holdout): **x:ERC**. 43 trials counted in every Deflated Sharpe.
+Backtest, holdout and live columns are separate evidence and are never added together. The 2023+ holdout is partially contaminated (seen in rounds 2 and 3).
 
-## 1. Live paper record
+## 1. Strategy cards
 
-The live record starts at the first daily run. No live returns yet.
+| Strategy | Backtest Sharpe (95% CI) | Holdout 2023+ | Live | Gate v3 label | Reference |
+|---|---|---|---|---|---|
+| **Time-series trend (managed futures)** (`ts_trend_v2`) | 0.53 (0.17 to 0.91) | -0.59 | n/a (0d) | passed | Moskowitz-Ooi-Pedersen 2012; Hurst-Ooi-Pedersen 2017 |
+| **Cross-sectional momentum** (`sector_mom`) | 0.14 (-0.27 to 0.53) | -0.28 | n/a (0d) | failed | Jegadeesh-Titman 1993; Asness-Moskowitz-Pedersen 2013 |
+| **FX carry and value** (`fx_carry_value`) | -0.28 (-0.73 to 0.20) | -0.38 | n/a (0d) | failed | Lustig-Roussanov-Verdelhan 2011; Asness-Moskowitz-Pedersen 2013 |
+| **Bond carry / curve** (`bond_carry`) | -0.18 (-0.68 to 0.33) | -0.54 | n/a (0d) | failed | Koijen-Moskowitz-Pedersen-Vrugt 2018 |
+| **Commodity momentum** (`cmdty_mom`) | 0.52 (0.04 to 1.00) | 0.16 | n/a (0d) | passed | Miffre-Rallis 2007; Gorton-Rouwenhorst 2006 |
+| **Betting against beta (defensive equity)** (`low_beta`) | 0.30 (-0.28 to 0.90) | -0.33 | n/a (0d) | passed | Frazzini-Pedersen 2014; Baker-Bradley-Wurgler 2011 |
+| **Value factor spread (timed)** (`value_trend`) | 0.43 (0.02 to 0.86) | 0.32 | n/a (0d) | passed | Fama-French 1992; Asness-Moskowitz-Pedersen 2013 |
+| **Size factor (timed)** (`size_trend`) | 0.06 (-0.32 to 0.43) | -0.64 | n/a (0d) | passed | Banz 1981; Fama-French 1993 |
+| **Volatility risk premium (VIX carry)** (`vix_carry`) | 0.52 (0.01 to 1.02) | 0.14 | n/a (0d) | passed | Carr-Wu 2009; Bollerslev-Tauchen-Zhou 2009 |
+| **Tail hedge / long volatility** (`tail_hedge`) | -0.62 (-1.35 to -0.07) | -0.88 | n/a (0d) | failed | Bhansali 2014; Taleb 2012 |
+| **Risk parity** (`risk_parity`) | 0.56 (0.07 to 1.06) | 0.36 | n/a (0d) | failed | Qian 2005; Asness-Frazzini-Pedersen 2012 |
+| **Tactical asset allocation (GTAA)** (`faber_gtaa`) | 0.45 (-0.06 to 0.97) | 0.10 | n/a (0d) | passed | Faber 2007 |
+| **Turn-of-month seasonality** (`tom_seasonality`) | 0.30 (-0.08 to 0.70) | 0.36 | n/a (0d) | passed | Ariel 1987; Lakonishok-Smidt 1988 |
+| **Crypto trend** (`crypto_trend`) | 1.12 (0.35 to 1.85) | 0.58 | n/a (0d) | passed | Liu-Tsyvinski 2021; Hurst-Ooi-Pedersen-style rules |
+| **ETF pairs statistical arbitrage** (`pairs_rev`) | -0.17 (-0.56 to 0.23) | -0.75 | n/a (0d) | failed | Gatev-Goetzmann-Rouwenhorst 2006 |
 
-## 2. Backtest (simulated history; 2023+ is a partially contaminated holdout, see README)
+Each strategy is run alone through the same fund overlay (10% volatility target, same limits and costs). Rationale, data and failure modes are in the README cards.
 
-Window 2003-01-03 to 2026-12-15; fills at next close; costs 2 to 10 bps per side by asset bucket plus 50 bps/yr on shorts, charged on netted trades. Returns are in excess of cash.
+## 2. Combiner leaderboard (walk-forward, 2008-2022 in-sample | 2023+ holdout | live)
 
-| | Fund | 60/40 (SPY/AGG) |
-|---|---|---|
-| Net Sharpe | 0.62 (95% CI 0.25 to 0.98) | 0.69 |
-| Ann. excess return | 3.53% | 6.02% |
-| Ann. volatility | 5.88% | 9.05% |
-| Max drawdown | -10.3% | -32.5% |
+| Combiner | Sharpe (95% CI) | vs 1/N (p) | DSR | MCS 90% | Max DD | Turnover | Eff. bets | Sharpe at 2x cost | Holdout Sharpe | Live |
+|---|---|---|---|---|---|---|---|---|---|---|
+| E2E | 0.71 (0.32 to 1.13) | +0.06 (0.54) | 0.30 | yes | -6.2% | 26.7 | 4.7 | 0.55 | -0.29 | n/a (0d) |
+| EG | 0.67 (0.24 to 1.12) | +0.02 (0.89) | 0.25 | yes | -12.1% | 26.0 | 3.7 | 0.56 | 0.14 | n/a (0d) |
+| ONS | 0.66 (0.22 to 1.12) | +0.01 (0.94) | 0.24 | yes | -11.8% | 24.3 | 3.9 | 0.53 | -0.17 | n/a (0d) |
+| EW | 0.66 (0.25 to 1.08) | - | 0.23 | yes | -6.6% | 20.0 | 5.2 | 0.52 | -0.35 | n/a (0d) |
+| DRO | 0.65 (0.24 to 1.08) | -0.01 (0.79) | 0.22 | yes | -8.0% | 21.6 | 4.4 | 0.51 | -0.31 | n/a (0d) |
+| LW_MV | 0.62 (0.19 to 1.04) | -0.04 (0.67) | 0.19 | yes | -11.3% | 25.4 | 3.7 | 0.48 | -0.29 | n/a (0d) |
+| MDP | 0.61 (0.21 to 1.05) | -0.04 (0.61) | 0.18 | yes | -7.2% | 18.5 | 7.4 | 0.47 | -0.52 | n/a (0d) |
+| MV | 0.61 (0.19 to 1.03) | -0.05 (0.58) | 0.18 | yes | -9.8% | 24.0 | 3.5 | 0.48 | -0.31 | n/a (0d) |
+| IV | 0.59 (0.20 to 1.02) | -0.06 (0.22) | 0.16 | yes | -7.1% | 17.8 | 6.5 | 0.47 | -0.37 | n/a (0d) |
+| ERC (flagship) | 0.58 (0.19 to 1.01) | -0.07 (0.28) | 0.15 | yes | -7.0% | 17.9 | 6.9 | 0.45 | -0.43 | n/a (0d) |
+| NCO | 0.58 (0.18 to 0.99) | -0.08 (0.12) | 0.15 | yes | -8.0% | 20.4 | 5.7 | 0.44 | -0.40 | n/a (0d) |
+| HMM | 0.56 (0.19 to 0.96) | -0.09 (0.19) | 0.13 | yes | -7.0% | 18.4 | 6.6 | 0.43 | -0.49 | n/a (0d) |
+| GBM | 0.53 (0.13 to 0.95) | -0.12 (0.17) | 0.11 | yes | -6.4% | 25.1 | 6.7 | 0.37 | -0.24 | n/a (0d) |
+| CVAR | 0.52 (0.14 to 0.94) | -0.14 (0.23) | 0.10 | yes | -8.0% | 19.2 | 8.6 | 0.37 | -0.16 | n/a (0d) |
+| HRP | 0.46 (0.07 to 0.90) | -0.19 (0.05) | 0.07 | no | -7.5% | 18.2 | 7.5 | 0.33 | -0.28 | n/a (0d) |
+| BL | 0.40 (-0.05 to 0.85) | -0.25 (0.05) | 0.04 | yes | -16.3% | 25.9 | 4.5 | 0.28 | -0.52 | n/a (0d) |
 
-Annual turnover 24.0x NAV; cost + borrow drag 1.24% per year; average gross 2.21, net 0.38.
+60/40 (SPY/AGG) Sharpe: 0.64 in 2008-2022, 0.92 in 2023+.
 
-![backtest nav](figures/backtest_nav.png)
+GBM purged-CV rank IC by fold: 0.075, 0.006, -0.082, -0.020, 0.006. Top GBM features by mean |SHAP| (TreeExplainer): vol_12m (0.054), spy_ret_12m (0.052), ret_1m (0.046), vix_slope (0.042), ret_3m (0.037).
 
-### Monthly returns (fund, net of costs)
+## 3. Correlation heatmap
 
-| Year | Jan | Feb | Mar | Apr | May | Jun | Jul | Aug | Sep | Oct | Nov | Dec | Year |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2003 | 1.1% | -0.4% | -2.0% | 1.6% | 1.4% | 1.1% | 0.7% | -1.2% | 0.4% | 1.6% | 0.2% | 0.4% | 4.9% |
-| 2004 | 1.1% | 2.9% | -0.4% | -4.5% | -2.1% | 2.2% | -2.0% | 2.0% | 0.2% | 2.4% | 5.7% | 3.1% | 10.9% |
-| 2005 | -1.8% | 3.3% | -3.3% | -2.1% | -1.5% | 0.4% | 1.0% | 0.3% | 1.4% | -5.8% | 3.0% | 1.3% | -4.1% |
-| 2006 | 4.9% | -1.1% | 1.8% | 3.5% | -4.1% | -5.0% | -0.1% | 0.2% | 0.3% | 0.5% | 1.7% | 1.7% | 3.9% |
-| 2007 | -0.5% | -0.0% | -1.1% | 0.6% | 0.0% | 0.1% | 3.1% | -1.9% | 5.2% | 4.8% | -1.6% | -1.6% | 7.1% |
-| 2008 | 1.6% | 1.7% | -1.2% | 0.2% | 1.3% | 1.3% | -1.3% | 0.1% | 3.1% | 3.2% | -0.0% | -1.4% | 8.7% |
-| 2009 | -1.0% | 0.4% | -1.8% | 1.6% | 3.2% | -0.4% | -1.1% | -0.6% | 1.8% | -2.8% | 3.0% | -1.0% | 1.2% |
-| 2010 | -3.2% | 1.3% | 3.3% | 2.2% | -1.7% | -1.0% | -0.2% | 1.5% | 2.1% | 2.4% | 0.3% | 3.3% | 10.4% |
-| 2011 | -0.5% | 2.4% | 1.6% | 3.3% | -1.3% | -2.0% | 1.6% | -0.5% | -0.7% | -3.2% | 1.2% | 1.0% | 2.7% |
-| 2012 | 0.9% | 1.1% | -0.2% | -0.1% | -0.6% | -1.6% | 1.2% | -0.0% | -1.6% | -0.1% | -1.1% | 0.4% | -1.7% |
-| 2013 | 2.9% | -0.3% | 1.2% | 1.7% | -1.4% | 1.2% | 1.2% | -2.1% | 1.2% | -0.4% | 0.8% | 1.7% | 7.9% |
-| 2014 | -1.0% | 0.7% | -2.6% | 3.4% | 0.4% | -1.0% | -1.2% | 0.4% | -0.2% | 0.4% | 2.8% | 0.1% | 2.1% |
-| 2015 | 2.3% | -0.2% | 1.2% | -0.8% | -0.2% | -0.5% | 2.1% | -0.8% | 1.4% | 1.8% | -0.2% | 0.7% | 6.9% |
-| 2016 | 2.5% | 0.4% | -0.2% | -1.5% | -0.0% | 1.1% | 1.0% | -0.3% | 0.4% | -1.9% | 0.9% | 0.2% | 2.5% |
-| 2017 | 1.2% | 0.4% | 0.1% | 0.5% | 0.8% | -0.8% | 2.4% | 1.9% | -1.7% | 2.3% | -0.1% | 0.8% | 8.0% |
-| 2018 | 3.3% | -2.6% | -1.6% | -0.9% | 0.4% | 0.6% | -0.6% | 1.9% | -1.0% | -0.7% | -0.0% | -0.7% | -2.1% |
-| 2019 | -1.9% | 0.0% | 1.4% | 0.3% | 0.4% | 0.9% | 0.1% | 2.3% | -1.5% | -1.0% | -0.2% | 0.1% | 1.0% |
-| 2020 | 1.8% | -1.0% | 5.6% | -0.0% | -0.3% | 0.3% | 2.1% | 0.8% | -1.0% | -0.0% | 2.6% | 3.4% | 14.9% |
-| 2021 | 1.5% | 0.7% | 1.8% | 0.9% | 0.0% | -0.5% | -0.9% | 0.8% | -1.4% | 3.0% | -0.9% | 0.3% | 5.4% |
-| 2022 | -1.3% | -0.1% | 2.2% | 1.2% | 1.2% | -0.0% | 0.6% | -0.4% | -0.0% | 2.1% | -1.9% | -1.1% | 2.4% |
-| 2023 | -1.2% | -1.2% | -1.1% | 1.6% | -0.0% | 0.8% | -1.0% | -0.4% | -1.4% | 1.5% | 1.3% | -0.1% | -1.3% |
-| 2024 | -0.2% | 2.2% | 1.0% | -2.2% | 1.5% | 1.0% | -0.5% | 0.0% | -1.3% | -1.4% | -0.1% | -1.5% | -1.6% |
-| 2025 | -0.4% | -0.2% | 0.6% | -3.1% | -1.1% | -0.5% | -0.1% | -0.0% | 1.7% | -0.7% | -1.0% | 0.2% | -4.6% |
-| 2026 | 0.7% | 2.6% | -1.5% | 0.6% | -0.4% | 0.5% | 0.6% | 0.5% | -1.5% | 0.2% | -0.6% |  | 1.8% |
+![corr](figures/strategy_corr.png)
 
+## 4. Flagship vs 1/N vs 60/40
 
-### Sleeve attribution (sum of daily P&L per year, net of allocated costs)
-
-| Year | ts_trend | vix_carry | ts_trend_v2 | low_beta | tom_seasonality | crypto_trend | cmdty_mom | faber_gtaa | size_trend | value_trend | em_dm_mom | curve_slope | Fund |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2003 | 0.0% | 0.0% | 0.0% | 0.0% | 4.9% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 4.9% |
-| 2004 | 4.3% | 0.0% | 2.8% | 0.0% | 2.1% | 0.0% | 0.0% | 0.0% | -0.6% | 2.3% | 0.0% | 0.0% | 10.8% |
-| 2005 | 0.2% | 0.0% | 1.5% | 0.0% | 0.5% | 0.0% | 0.0% | 0.0% | -4.7% | -1.2% | 0.0% | 0.0% | -3.7% |
-| 2006 | 0.7% | 0.0% | 1.1% | 0.0% | -0.0% | 0.0% | 0.0% | 0.0% | -0.5% | 2.7% | 0.0% | 0.1% | 4.2% |
-| 2007 | 2.0% | 0.0% | 1.2% | 0.0% | -0.3% | 0.0% | 0.0% | 0.0% | 0.1% | 1.9% | 2.4% | 0.0% | 7.3% |
-| 2008 | 6.2% | 0.0% | 6.2% | 0.0% | -1.4% | 0.0% | 0.0% | 0.0% | -0.7% | -0.9% | -0.7% | 0.2% | 8.7% |
-| 2009 | 1.6% | 0.0% | 0.9% | 0.0% | 0.3% | 0.0% | 0.0% | 0.0% | -1.8% | -0.4% | -0.0% | 0.8% | 1.4% |
-| 2010 | 1.3% | 0.0% | 1.9% | 0.0% | 4.4% | 0.0% | 0.0% | 1.0% | 0.8% | -1.0% | 1.0% | 0.7% | 10.2% |
-| 2011 | -0.8% | 0.0% | -0.4% | 0.0% | -0.5% | 0.0% | 2.0% | -0.1% | 0.4% | 0.9% | 0.8% | 0.6% | 3.0% |
-| 2012 | 0.2% | 0.0% | 0.5% | 0.0% | 1.1% | 0.0% | -0.6% | 0.2% | -0.5% | -0.6% | -1.9% | -0.1% | -1.7% |
-| 2013 | 0.1% | 0.0% | 0.4% | 0.0% | 0.7% | 0.0% | -0.6% | 1.4% | 0.9% | 0.8% | 4.4% | -0.4% | 7.8% |
-| 2014 | 0.4% | 0.0% | 0.6% | 0.0% | -0.3% | 0.0% | 0.8% | 1.0% | 1.7% | -1.0% | -1.0% | -0.0% | 2.2% |
-| 2015 | 0.8% | -0.3% | 1.0% | 0.5% | -0.1% | 0.0% | 1.3% | -0.6% | 1.0% | 3.0% | 0.7% | -0.2% | 6.8% |
-| 2016 | -0.2% | 2.1% | -0.1% | -0.5% | 0.0% | 0.0% | -0.3% | 0.6% | 1.3% | 0.9% | -2.0% | 0.8% | 2.6% |
-| 2017 | 1.0% | 2.7% | 1.2% | 0.4% | 0.7% | 0.0% | 1.3% | 1.1% | -3.5% | 1.0% | 1.7% | 0.3% | 7.9% |
-| 2018 | -0.9% | -0.4% | -0.8% | 1.0% | -0.5% | 0.0% | -1.1% | -0.5% | 0.3% | 2.2% | -1.0% | -0.3% | -1.9% |
-| 2019 | -0.5% | -0.1% | -0.2% | 0.2% | -0.3% | 0.4% | 0.3% | 0.7% | 0.6% | 1.0% | -0.6% | -0.4% | 1.1% |
-| 2020 | 0.5% | -0.3% | 0.4% | -0.4% | 2.4% | 3.0% | 1.5% | 0.2% | 3.0% | 4.0% | 0.2% | -0.5% | 14.0% |
-| 2021 | 0.4% | 0.4% | 0.3% | -0.2% | 0.1% | 2.9% | -0.7% | 2.6% | 0.5% | -0.6% | -0.4% | 0.1% | 5.4% |
-| 2022 | 1.3% | -1.0% | 0.9% | 0.3% | -0.4% | -0.3% | 1.4% | -0.9% | 0.2% | 0.9% | 0.7% | -0.6% | 2.5% |
-| 2023 | -0.9% | 1.8% | -0.6% | -1.3% | 1.1% | 0.6% | -0.2% | -0.4% | -1.1% | 0.2% | 0.8% | -1.4% | -1.3% |
-| 2024 | -0.4% | -1.9% | -0.5% | 0.8% | -1.0% | 1.5% | 0.3% | 0.0% | -2.1% | 2.1% | -0.9% | 0.6% | -1.5% |
-| 2025 | -0.5% | 0.0% | -0.3% | -0.7% | -0.3% | -0.1% | 1.0% | 0.6% | 0.4% | -1.6% | -2.4% | -0.8% | -4.6% |
-| 2026 | -0.4% | 0.3% | -0.5% | -0.4% | 1.8% | -0.0% | -0.9% | 0.4% | -0.2% | 1.2% | 0.6% | -0.8% | 1.1% |
-
-
-### Correlations (daily)
-
-|  | ts_trend | vix_carry | ts_trend_v2 | low_beta | tom_seasonality | crypto_trend | cmdty_mom | faber_gtaa | size_trend | value_trend | em_dm_mom | curve_slope | 60/40 |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| ts_trend | 1.00 | 0.06 | 0.97 | -0.00 | 0.03 | 0.01 | 0.10 | 0.11 | 0.14 | 0.09 | 0.03 | 0.05 | -0.06 |
-| vix_carry | 0.06 | 1.00 | 0.07 | -0.19 | 0.06 | 0.08 | 0.02 | 0.22 | -0.00 | 0.06 | 0.02 | 0.00 | 0.22 |
-| ts_trend_v2 | 0.97 | 0.07 | 1.00 | -0.01 | 0.04 | 0.02 | 0.10 | 0.13 | 0.13 | 0.09 | 0.03 | 0.06 | -0.02 |
-| low_beta | -0.00 | -0.19 | -0.01 | 1.00 | -0.06 | -0.05 | 0.03 | -0.12 | 0.07 | 0.01 | -0.01 | 0.04 | -0.21 |
-| tom_seasonality | 0.03 | 0.06 | 0.04 | -0.06 | 1.00 | 0.02 | -0.01 | 0.18 | 0.01 | -0.01 | 0.03 | -0.03 | 0.37 |
-| crypto_trend | 0.01 | 0.08 | 0.02 | -0.05 | 0.02 | 1.00 | 0.03 | 0.07 | -0.03 | 0.00 | -0.00 | 0.02 | 0.12 |
-| cmdty_mom | 0.10 | 0.02 | 0.10 | 0.03 | -0.01 | 0.03 | 1.00 | 0.01 | 0.03 | 0.03 | 0.05 | 0.02 | -0.02 |
-| faber_gtaa | 0.11 | 0.22 | 0.13 | -0.12 | 0.18 | 0.07 | 0.01 | 1.00 | 0.04 | 0.04 | 0.03 | -0.07 | 0.49 |
-| size_trend | 0.14 | -0.00 | 0.13 | 0.07 | 0.01 | -0.03 | 0.03 | 0.04 | 1.00 | 0.12 | -0.00 | 0.05 | -0.05 |
-| value_trend | 0.09 | 0.06 | 0.09 | 0.01 | -0.01 | 0.00 | 0.03 | 0.04 | 0.12 | 1.00 | -0.05 | 0.00 | -0.03 |
-| em_dm_mom | 0.03 | 0.02 | 0.03 | -0.01 | 0.03 | -0.00 | 0.05 | 0.03 | -0.00 | -0.05 | 1.00 | 0.02 | 0.11 |
-| curve_slope | 0.05 | 0.00 | 0.06 | 0.04 | -0.03 | 0.02 | 0.02 | -0.07 | 0.05 | 0.00 | 0.02 | 1.00 | -0.03 |
-| 60/40 | -0.06 | 0.22 | -0.02 | -0.21 | 0.37 | 0.12 | -0.02 | 0.49 | -0.05 | -0.03 | 0.11 | -0.03 | 1.00 |
-
-
-### Average exposure by asset class (share of NAV)
-
-|  | net_bond | net_commodity | net_crypto | net_equity | net_fx | net_vol | gross_bond | gross_commodity | gross_crypto | gross_equity | gross_fx | gross_vol |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| avg | 0.13 | 0.02 | 0.00 | 0.22 | 0.01 | 0.01 | 0.78 | 0.10 | 0.00 | 1.23 | 0.08 | 0.01 |
-
-
-Netting: standalone sleeve cost vs fund cost after netting differ by 0.0944% per year (sleeves trade mostly different assets, so little overlaps).
-
-## 3. Allocator comparison (walk-forward, 2008-2022)
-
-| Allocator | Net Sharpe | Ann. vol | Max DD | Turnover |
-|---|---|---|---|---|
-| r3:EW | 0.76 | 6.3% | -10.6% | 29.8 |
-| r3:IV | 0.83 | 5.4% | -8.4% | 24.9 |
-| r3:ERC | 0.88 | 5.2% | -7.1% | 23.0 |
-| r3:HRP | 0.90 | 5.1% | -5.8% | 20.9 |
-| r3:MV | 0.65 | 7.8% | -14.0% | 34.1 |
-| r3:MDP | 0.89 | 5.0% | -5.6% | 21.3 |
-
-Chosen by the pre-registered rule (default ERC, switch only on +0.10 score and paired-bootstrap p<0.10): r3:ERC. Window 2008-2022 only (in-sample); see `reports/round3/`.
-
-## 4. Gate summary
-
-| Sleeve | Tier |
-|---|---|
-| ts_trend | admitted_v3 |
-| vix_carry | admitted_v3 |
-| st_reversal | rejected_v3 |
-| risk_parity | rejected_v3 |
-| fx_carry_value | rejected_v3 |
-| ts_trend_v2 | admitted_v3 |
-| sector_mom | rejected_v3 |
-| low_beta | admitted_v3 |
-| tom_seasonality | admitted_v3 |
-| crypto_trend | admitted_v3 |
-| bond_carry | rejected_v3 |
-| cmdty_mom | admitted_v3 |
-| dual_mom | rejected_v3 |
-| faber_gtaa | admitted_v3 |
-| quality_spread | rejected_v3 |
-| size_trend | admitted_v3 |
-| value_trend | admitted_v3 |
-| em_dm_mom | admitted_v3 |
-| gold_real | rejected_v3 |
-| curve_slope | admitted_v3 |
-| credit_trend | rejected_v3 |
-| crypto_xs | rejected_v3 |
-| vix_volscaled | rejected_v3 |
-| pairs_rev | rejected_v3 |
+![nav](figures/backtest_nav.png)
