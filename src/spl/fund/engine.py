@@ -8,8 +8,10 @@ Returns are in excess of cash (financing at the 3m T-bill), costs are one-way bp
 borrow is a flat 50 bps/yr on short notional.
 """
 from __future__ import annotations
+
 import numpy as np
 import pandas as pd
+
 from .. import config as C
 from .market import Market, cost_bps
 

@@ -3,14 +3,17 @@
 Everything written to results/ comes from this function; seeds are fixed in config.SEED.
 """
 from __future__ import annotations
+
 import json
+
 import numpy as np
 import pandas as pd
-from . import config as C
-from . import panel as P
-from . import models as MD
+
 from . import backtest as B
+from . import config as C
 from . import metrics as M
+from . import models as MD
+from . import panel as P
 
 NOISE = ["noise_1", "noise_2", "noise_3"]
 SIGNAL_ONLY = C.TREND_FEATURES + ["mom_3", "mom_6", "mom_12_1", "mom_12_1_cls", "carry"]

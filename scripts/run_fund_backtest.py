@@ -2,10 +2,15 @@
 rule fixed in prereg/ALLOCATOR.md. Writes reports/allocators.json and fund/config.json."""
 import json
 import sys
-import numpy as np
+
 import pandas as pd
-from spl import config as C, metrics as M
-from spl.fund import engine as E, portfolio as PF, sleeves as S, allocators as A
+
+from spl import config as C
+from spl import metrics as M
+from spl.fund import allocators as A
+from spl.fund import engine as E
+from spl.fund import portfolio as PF
+from spl.fund import sleeves as S
 from spl.fund.market import load_market
 
 if __name__ == "__main__":

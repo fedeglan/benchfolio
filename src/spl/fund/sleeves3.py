@@ -1,10 +1,12 @@
 """Round-3 sleeves (prereg/round3/README.md). One frozen literature-default configuration each."""
 from __future__ import annotations
+
 import numpy as np
 import pandas as pd
+
 from .. import config as C
-from .sleeves import Sleeve, ANN, weekly_dates, month_ends, eligible, vol_ann, cov_scale
 from .market import Market
+from .sleeves import Sleeve, cov_scale, eligible, month_ends, vol_ann, weekly_dates
 
 SMA = 210
 

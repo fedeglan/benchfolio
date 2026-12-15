@@ -1,8 +1,11 @@
 """Fund construction: allocate across sleeves, vol-target, apply limits, net positions across sleeves."""
 from __future__ import annotations
+
 from dataclasses import dataclass, field
+
 import numpy as np
 import pandas as pd
+
 from .. import config as C
 from . import allocators as A
 from . import engine as E

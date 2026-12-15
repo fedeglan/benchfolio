@@ -1,0 +1,86 @@
+"""Strategy and Combiner base classes and registries.
+
+A Strategy turns market data into target weights (one row per decision date, computed only from data up to that date).
+A Combiner turns the history of strategy returns into portfolio weights across strategies (past data only).
+Both are registered by name and then flow through Backtest, Leaderboard and Tracker like the built-in ones.
+"""
+from __future__ import annotations
+
+from typing import Callable
+
+import numpy as np
+import pandas as pd
+
+from spl.fund import combiners as _cb
+from spl.fund import sleeves as _sl
+from spl.fund.book import BOOK, CARDS
+from spl.fund.market import Market
+
+BUILTIN_STRATEGIES: list[str] = list(BOOK)
+BUILTIN_COMBINERS: list[str] = list(_cb.ALL_COMBINERS)
+
+
+class Strategy(_sl.Sleeve):
+    """Subclass, set ``name`` (and optionally ``label``/``reference``), implement ``targets``.
+
+    ``targets(mkt)`` returns a DataFrame: index = decision dates, columns = tickers, values = target weights
+    as a fraction of the strategy's own risk budget. Row d may use only data dated <= d (tests check this by truncation).
+    """
+
+    reference: str = ""
+
+    def targets(self, mkt: Market) -> pd.DataFrame:  # pragma: no cover - interface
+        raise NotImplementedError
+
+
+class Combiner:
+    """Subclass, set ``name``, implement ``weights``. Stateless: it sees the full history every call.
+
+    ``weights(R)``: R = DataFrame of monthly net strategy returns (rows <= decision date, columns = eligible strategies).
+    Return non-negative weights, one per column; they are normalised and capped by the engine.
+    """
+
+    name: str = ""
+    reference: str = ""
+
+    def weights(self, R: pd.DataFrame) -> np.ndarray:  # pragma: no cover - interface
+        raise NotImplementedError
+
+
+def register_strategy(obj: type[Strategy] | Strategy) -> type[Strategy] | Strategy:
+    """Register a Strategy class or instance. Usable as a decorator."""
+    inst = obj() if isinstance(obj, type) else obj
+    if not inst.name:
+        raise ValueError("a strategy needs a non-empty name")
+    if inst.name in BUILTIN_STRATEGIES:
+        raise ValueError(f"{inst.name!r} is a built-in strategy")
+    _sl.EXTRA[inst.name] = inst
+    return obj
+
+
+def register_combiner(obj: type[Combiner] | Combiner | Callable[[pd.DataFrame], np.ndarray], name: str | None = None):
+    """Register a Combiner class/instance, or a plain function ``f(R) -> weights`` (give ``name``). Usable as a decorator."""
+    if isinstance(obj, type):
+        obj = obj()
+    if isinstance(obj, Combiner):
+        nm, fn = obj.name, obj.weights
+    else:
+        nm, fn = name or getattr(obj, "__name__", ""), obj
+    if not nm:
+        raise ValueError("a combiner needs a non-empty name")
+    if nm in BUILTIN_COMBINERS:
+        raise ValueError(f"{nm!r} is a built-in combiner")
+    _cb.STATIC[nm] = lambda R, _fn=fn: np.asarray(_fn(R), float)
+    return obj
+
+
+def list_strategies() -> list[str]:
+    return BUILTIN_STRATEGIES + sorted(_sl.EXTRA)
+
+
+def list_combiners() -> list[str]:
+    return BUILTIN_COMBINERS + sorted(k for k in _cb.STATIC if k not in BUILTIN_COMBINERS)
+
+
+def strategy_card(name: str) -> tuple | None:
+    return CARDS.get(name)

@@ -9,12 +9,15 @@ and the tearsheet. Paper trading proof of concept, no capital, not investment ad
 import argparse
 import json
 from pathlib import Path
+
 import pandas as pd
+
 from spl import config as C
 from spl.data import fetch_all
 from spl.fund import live_run as L
+from spl.fund import obs_reporting as RP
+from spl.fund import observatory as OB
 from spl.fund.market import fetch_aux, load_market
-from spl.fund import observatory as OB, obs_reporting as RP
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()

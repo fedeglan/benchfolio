@@ -1,10 +1,17 @@
 """Round 3, in-sample only: gate v3 filter -> six walk-forward allocators -> selection rule -> frozen config.
 The holdout (2023+) is read only by scripts/run_round3_holdout.py after the freeze commit."""
 import json
+
 import numpy as np
 import pandas as pd
-from spl import config as C, metrics as M
-from spl.fund import engine as E, sleeves as S, gate3 as G, allocators3 as A3, portfolio as PF
+
+from spl import config as C
+from spl import metrics as M
+from spl.fund import allocators3 as A3
+from spl.fund import engine as E
+from spl.fund import gate3 as G
+from spl.fund import portfolio as PF
+from spl.fund import sleeves as S
 from spl.fund.market import load_market
 
 OUT = C.ROOT / "reports" / "round3"

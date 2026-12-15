@@ -3,8 +3,12 @@ crypto/limit constraints, leave-one-out marginal test, in-sample/holdout separat
 import numpy as np
 import pandas as pd
 import pytest
+
 from spl import config as C
-from spl.fund import engine as E, gate2 as G, portfolio as PF, sleeves2 as S2
+from spl.fund import engine as E
+from spl.fund import gate2 as G
+from spl.fund import portfolio as PF
+from spl.fund import sleeves2 as S2
 from spl.fund.market import Market, asset_class, cost_bps
 
 

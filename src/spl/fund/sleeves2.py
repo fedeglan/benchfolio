@@ -1,11 +1,13 @@
 """Round-2 sleeves (prereg/round2/README.md). One frozen configuration each; literature defaults."""
 from __future__ import annotations
+
 import numpy as np
 import pandas as pd
+
 from .. import config as C
 from .. import features as F
-from .sleeves import (Sleeve, ANN, weekly_dates, month_ends, eligible, vol_ann, cov_scale, _universe)
 from .market import Market
+from .sleeves import ANN, Sleeve, _universe, cov_scale, eligible, month_ends, vol_ann, weekly_dates
 
 HORIZONS = (21, 63, 126, 252)
 

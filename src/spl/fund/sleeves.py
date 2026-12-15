@@ -7,11 +7,11 @@
 Parameters are fixed in prereg/<sleeve>.md and are not tuned.
 """
 from __future__ import annotations
-from dataclasses import dataclass
+
 import numpy as np
 import pandas as pd
+
 from .. import config as C
-from .. import features as F
 from .market import Market
 
 ANN = 252
@@ -232,7 +232,12 @@ def all_sleeves() -> list[Sleeve]:
             TsTrend(), VixCarry(), StReversal(), RiskParity(), FxCarryValue()]
 
 
+EXTRA: dict[str, Sleeve] = {}   # user strategies registered through benchfolio.register_strategy
+
+
 def by_name(name: str) -> Sleeve:
+    if name in EXTRA:
+        return EXTRA[name]
     from .sleeves2 import round2_sleeves
     from .sleeves3 import round3_sleeves, round4_sleeves
     return {s.name: s for s in all_sleeves() + round2_sleeves() + round3_sleeves() + round4_sleeves()}[name]

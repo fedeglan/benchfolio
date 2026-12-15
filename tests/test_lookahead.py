@@ -1,9 +1,9 @@
 """Features at date t must depend only on data dated <= t."""
-import numpy as np
 import pandas as pd
+
+from spl import config as C
 from spl import features as F
 from spl import panel as P
-from spl import config as C
 
 
 def _trunc(adj, close, divs, macro, t):

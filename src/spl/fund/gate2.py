@@ -1,12 +1,15 @@
 """Gate v2 (prereg/round2): sleeve-level evaluation on the in-sample window only, leave-one-out marginal test."""
 from __future__ import annotations
+
 import json
+
 import numpy as np
 import pandas as pd
+
 from .. import config as C
 from .. import metrics as M
-from . import engine as E
 from . import allocators as A
+from . import engine as E
 from .market import Market
 
 G2 = json.load(open(C.ROOT / "prereg" / "round2" / "gate_v2.json"))

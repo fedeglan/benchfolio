@@ -6,6 +6,7 @@ With an expanding window the test set is always after the train set, so purging 
 last training label(s) that straddle the test start and the embargo removes the gap after.
 """
 from __future__ import annotations
+
 import numpy as np
 import pandas as pd
 

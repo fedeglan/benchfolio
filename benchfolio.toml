@@ -1,0 +1,18 @@
+# benchFolio configuration. Every key is optional; these are the defaults behind the published results.
+[run]
+start = "2008-01-01"        # first month of the evaluation window
+end = ""                    # empty = all available data
+seed = 42
+
+[risk]
+vol_target = 0.10           # annualised portfolio volatility target
+gross_max = 3.0
+net_min = -0.5
+net_max = 1.5
+asset_max = 0.5
+
+[costs]
+borrow_bps_per_year = 50.0  # short financing; one-way bps by bucket can be set too, e.g. eq_us = 2.0
+
+[universe]
+modules = []                # python modules imported first, to register your own strategies and combiners

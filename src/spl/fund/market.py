@@ -1,10 +1,12 @@
 """Market container (prices, macro, VIX, FX spot) with an explicit causal truncation, plus aux data fetch."""
 from __future__ import annotations
+
 import io
 from dataclasses import dataclass
-import numpy as np
+
 import pandas as pd
 import requests
+
 from .. import config as C
 from .. import data as D
 

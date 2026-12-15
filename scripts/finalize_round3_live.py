@@ -1,10 +1,14 @@
 """Point the live fund at the frozen round-3 fund (regardless of the holdout outcome, as pre-registered),
 and write the backtest series used by the tearsheet. Deterministic re-run of the frozen config."""
 import json
+
 import pandas as pd
+
 from spl import config as C
-from spl.fund import engine as E, sleeves as S, portfolio as PF
-from spl.fund.market import load_market, asset_class
+from spl.fund import engine as E
+from spl.fund import portfolio as PF
+from spl.fund import sleeves as S
+from spl.fund.market import asset_class, load_market
 
 R3 = C.ROOT / "reports" / "round3"
 if __name__ == "__main__":

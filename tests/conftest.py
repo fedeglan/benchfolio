@@ -1,6 +1,7 @@
 import numpy as np
 import pandas as pd
 import pytest
+
 from spl import config as C
 
 SYN_TICKERS = ["SPY", "QQQ", "EFA", "EEM", "EWJ", "EWG", "IEF", "TLT", "SHY", "LQD",

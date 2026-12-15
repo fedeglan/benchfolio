@@ -1,13 +1,20 @@
 """One-shot evaluation of the frozen round-4 book and combiners on the 2023+ window (PARTIALLY CONTAMINATED: seen in rounds 2-3).
 Also writes the daily backtest series used by the tearsheet."""
 import json
+
 import numpy as np
 import pandas as pd
-from spl import config as C, metrics as M
-from spl.fund import engine as E, sleeves as S, gate3 as G, combiners as CB, portfolio as PF
+
+from spl import config as C
+from spl import metrics as M
+from spl.fund import combiners as CB
+from spl.fund import engine as E
+from spl.fund import gate3 as G
+from spl.fund import portfolio as PF
+from spl.fund import sleeves as S
 from spl.fund.book import BOOK
-from spl.fund.mcs import mcs
 from spl.fund.market import load_market
+from spl.fund.mcs import mcs
 
 OUT = C.ROOT / "reports" / "round4"
 START = pd.Timestamp("2008-01-01")

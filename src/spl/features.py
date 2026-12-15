@@ -11,8 +11,10 @@ Literature:
 - Volatility and its trend: realised vol (63d) and log(vol_21d / vol_126d).
 """
 from __future__ import annotations
+
 import numpy as np
 import pandas as pd
+
 from . import config as C
 
 ANN = 252

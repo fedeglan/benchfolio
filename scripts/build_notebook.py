@@ -1,6 +1,7 @@
 """Build notebooks/research.ipynb from results/ (run scripts/run_backtest.py first), then execute it."""
 import nbformat as nbf
 from nbconvert.preprocessors import ExecutePreprocessor
+
 from spl import config as C
 
 md, code = nbf.v4.new_markdown_cell, nbf.v4.new_code_cell

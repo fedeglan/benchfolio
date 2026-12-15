@@ -1,12 +1,16 @@
 """Round 2: gate v2 on the in-sample window (<= 2022-12-31) -> admitted sleeves -> allocator rule -> fund.
 Holdout (2023+) is NOT touched here; scripts/run_round2_holdout.py reads the frozen config once."""
 import json
-import shutil
-import numpy as np
+
 import pandas as pd
-from spl import config as C, metrics as M
-from spl.fund import engine as E, sleeves as S, gate2 as G, allocators as A, portfolio as PF
-from spl.fund.sleeves2 import round2_sleeves
+
+from spl import config as C
+from spl import metrics as M
+from spl.fund import allocators as A
+from spl.fund import engine as E
+from spl.fund import gate2 as G
+from spl.fund import portfolio as PF
+from spl.fund import sleeves as S
 from spl.fund.market import load_market
 
 OUT = C.ROOT / "reports" / "round2"

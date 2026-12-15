@@ -1,9 +1,13 @@
-import json
 import numpy as np
 import pandas as pd
 import pytest
+
 from spl import config as C
-from spl.fund import engine as E, sleeves as S, allocators as A, portfolio as PF, live_run as L
+from spl.fund import allocators as A
+from spl.fund import engine as E
+from spl.fund import live_run as L
+from spl.fund import portfolio as PF
+from spl.fund import sleeves as S
 
 NEW_SLEEVES = ["ts_trend", "st_reversal", "risk_parity", "fx_carry_value", "vix_carry"]
 

@@ -1,10 +1,16 @@
 """One-shot evaluation of the FROZEN round-2 fund (reports/round2/frozen_config.json) on in-sample vs holdout.
 Run once, after the freeze commit. Everything written here is reported whatever it says."""
 import json
+
 import numpy as np
 import pandas as pd
-from spl import config as C, metrics as M
-from spl.fund import engine as E, sleeves as S, gate2 as G, portfolio as PF
+
+from spl import config as C
+from spl import metrics as M
+from spl.fund import engine as E
+from spl.fund import gate2 as G
+from spl.fund import portfolio as PF
+from spl.fund import sleeves as S
 from spl.fund.market import load_market
 
 OUT = C.ROOT / "reports" / "round2"

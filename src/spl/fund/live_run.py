@@ -8,12 +8,13 @@ For each trading day T not yet in track_record/nav.csv (in order):
 Rows already written are never modified: files are only appended to, and a date already present is skipped.
 """
 from __future__ import annotations
+
 import json
 from pathlib import Path
-import numpy as np
+
 import pandas as pd
+
 from .. import config as C
-from . import engine as E
 from . import portfolio as PF
 from . import sleeves as S
 from .market import Market, cost_bps
@@ -42,9 +43,9 @@ def append_rows(name: str, rows: pd.DataFrame, key: str, root: Path = TR) -> int
     """Append rows whose key date is not already stored. Existing bytes are never rewritten."""
     root.mkdir(parents=True, exist_ok=True)
     p = _path(name, root)
-    rows = rows[FILES[name]].copy()
     if rows.empty:
         return 0
+    rows = rows[FILES[name]].copy()
     if p.exists():
         have = set(pd.read_csv(p, usecols=[key])[key].astype(str))
         rows = rows[~rows[key].astype(str).isin(have)]

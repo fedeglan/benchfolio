@@ -1,8 +1,9 @@
 import numpy as np
 import pandas as pd
-from spl import metrics as M
+
 from spl import backtest as B
 from spl import config as C
+from spl import metrics as M
 
 
 def test_sharpe_and_returns():

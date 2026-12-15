@@ -1,9 +1,10 @@
 """Purging / embargo: training labels must not overlap or touch the test window."""
 import numpy as np
 import pandas as pd
+
+from spl import config as C
 from spl import models as MD
 from spl import validation as V
-from spl import config as C
 
 
 def test_purged_mask_basic():

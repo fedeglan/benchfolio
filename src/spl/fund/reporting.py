@@ -1,12 +1,16 @@
 """Auto-generated tearsheet (reports/tearsheet.md) and JSON summary for the website."""
 from __future__ import annotations
+
 import json
 from pathlib import Path
+
+import matplotlib
 import numpy as np
 import pandas as pd
-import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+
 from .. import config as C
 from .. import metrics as M
 from . import engine as E
@@ -104,7 +108,7 @@ def write_tearsheet(root: Path) -> Path:
     bt = _bt()
     cfg = json.load(open(C.ROOT / "fund" / "config.json"))
     alloc = json.load(open(REP / "allocators.json"))
-    L = [f"# Systematic Paper Lab: fund tearsheet", "", f"**{LABEL}.**", "",
+    L = ["# Systematic Paper Lab: fund tearsheet", "", f"**{LABEL}.**", "",
          f"Sleeves in the fund: {', '.join(cfg['sleeves'])} (round-3 gate v3, see README). Allocator: {cfg['allocator']}.",
          "Backtest and live results are shown in separate sections and must not be added together.", ""]
     # ---------------- live

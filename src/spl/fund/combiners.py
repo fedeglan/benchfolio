@@ -5,9 +5,11 @@ strategies with label <= d and the market-state context with label <= d. Hyperpa
 prereg/round4/combiners.json. See that file for the references.
 """
 from __future__ import annotations
+
 import numpy as np
 import pandas as pd
 from scipy.optimize import linprog, minimize
+
 from . import allocators3 as A3
 
 

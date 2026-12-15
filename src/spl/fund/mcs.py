@@ -1,5 +1,6 @@
 """Model Confidence Set (Hansen, Lunde, Nason 2011), T_R statistic, stationary bootstrap (Politis-Romano)."""
 from __future__ import annotations
+
 import numpy as np
 
 

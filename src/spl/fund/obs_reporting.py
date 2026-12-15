@@ -1,15 +1,18 @@
 """summary.json and tearsheet for the observatory (strategies and combiners, backtest | holdout | live)."""
 from __future__ import annotations
+
 import json
 from pathlib import Path
+
+import matplotlib
 import numpy as np
 import pandas as pd
-import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+
 from .. import config as C
 from .book import BOOK, CARDS
-from . import observatory as OB
 
 REP = C.ROOT / "reports"
 R4 = REP / "round4"

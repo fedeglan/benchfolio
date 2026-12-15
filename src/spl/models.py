@@ -1,12 +1,16 @@
 """Signals and models: (a) fit-free equal-weight baseline, (b) LightGBM cross-sectional ranker."""
 from __future__ import annotations
+
 import itertools
+
+import lightgbm as lgb
 import numpy as np
 import pandas as pd
-import lightgbm as lgb
+
 from . import config as C
 from . import metrics as M
 from . import validation as V
+
 
 # ----------------------------------------------------------------------------- baseline
 def baseline_score(X: pd.DataFrame) -> pd.Series:

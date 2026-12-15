@@ -5,9 +5,10 @@ Literature: Maillard-Roncalli-Teiletche 2010 (ERC); Lopez de Prado 2016 (HRP); L
 All weights are long-only, sum to one, capped at MAX_W per sleeve.
 """
 from __future__ import annotations
+
 import numpy as np
 import pandas as pd
-from scipy.cluster.hierarchy import linkage, leaves_list
+from scipy.cluster.hierarchy import leaves_list, linkage
 from scipy.optimize import minimize
 from sklearn.covariance import LedoitWolf
 

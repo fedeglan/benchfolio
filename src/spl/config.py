@@ -1,5 +1,6 @@
 """Universe, cost assumptions and global constants. Single source of truth."""
 from __future__ import annotations
+
 from dataclasses import dataclass
 from pathlib import Path
 

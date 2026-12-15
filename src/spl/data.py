@@ -3,11 +3,13 @@
 No backfilling: an ETF's series starts on its first quoted day. Inception dates are recorded.
 """
 from __future__ import annotations
+
 import io
 import time
-import numpy as np
+
 import pandas as pd
 import requests
+
 from . import config as C
 
 FRED_URL = "https://fred.stlouisfed.org/graph/fredgraph.csv"

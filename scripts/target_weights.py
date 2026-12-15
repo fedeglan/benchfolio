@@ -9,7 +9,9 @@ Proof of concept, paper trading only, not investment advice.
 """
 import argparse
 import json
+
 import pandas as pd
+
 from spl import config as C
 from spl.data import fetch_all
 from spl.live import target_weights

@@ -3,14 +3,31 @@ requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "spl"
+name = "benchfolio"
 version = "0.1.0"
-description = "Cross-asset trend + carry long-short with a tree-based ML layer (research, paper trading only)"
-requires-python = ">=3.10"
+description = "benchFolio: classic systematic strategies tracked live on paper, and 16 ways to combine them"
+readme = "README.md"
+requires-python = ">=3.11"
 license = {text = "MIT"}
+dependencies = ["numpy", "pandas", "scipy", "scikit-learn", "matplotlib", "yfinance", "shap", "lightgbm", "pyarrow", "requests"]
+
+[project.scripts]
+benchfolio = "benchfolio.cli:main"
+
+[tool.ruff]
+line-length = 140
+src = ["src", "tests", "scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+ignore = ["E701", "E702", "E741", "E731", "E501"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["F811", "F841"]
+"src/spl/*" = ["F841"]   # legacy research code, kept byte-for-byte to keep published numbers reproducible

@@ -2,7 +2,11 @@
 import numpy as np
 import pandas as pd
 import pytest
-from spl.fund import combiners as CB, allocators3 as A3, portfolio as PF, sleeves as S
+
+from spl.fund import allocators3 as A3
+from spl.fund import combiners as CB
+from spl.fund import portfolio as PF
+from spl.fund import sleeves as S
 from test_round2 import mk2  # noqa: F401
 from test_round3 import mk3  # noqa: F401
 

@@ -6,10 +6,12 @@ Literature: Maillard-Roncalli-Teiletche 2010 (ERC); Lopez de Prado 2016 (HRP); C
 Ledoit-Wolf 2004 / Elton-Gruber constant-correlation shrinkage; Jorion 1986 (shrink means); Meucci 2009 (effective bets).
 """
 from __future__ import annotations
+
 import numpy as np
 import pandas as pd
-from scipy.cluster.hierarchy import linkage, leaves_list
+from scipy.cluster.hierarchy import leaves_list, linkage
 from scipy.optimize import minimize
+
 from .allocators import _cap
 
 CAP, MIN_OWN, MIN_PAIR, SHRINK_COV, SHRINK_MU, RISK_AVERSION = 0.15, 36, 24, 0.30, 0.90, 4.0

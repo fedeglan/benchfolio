@@ -5,14 +5,17 @@ copied to graveyard/<sleeve>/ with their report. Re-running overwrites the same 
 """
 import json
 import shutil
-import numpy as np
-import pandas as pd
+
 import matplotlib
+import numpy as np
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+
 from spl import config as C
 from spl import metrics as M
-from spl.fund import engine as E, gate as G, sleeves as S
+from spl.fund import gate as G
+from spl.fund import sleeves as S
 from spl.fund.market import load_market
 
 OUT = C.ROOT / "reports" / "gate"

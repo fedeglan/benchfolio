@@ -5,8 +5,10 @@ the month; execution is at the NEXT trading day's close (e_t). The label for sam
 return from e_t to e_{t+1}. No information after t is used by the features.
 """
 from __future__ import annotations
+
 import numpy as np
 import pandas as pd
+
 from . import config as C
 from . import data as D
 from . import features as F

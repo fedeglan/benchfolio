@@ -1,6 +1,8 @@
 """Render reports/round2/REPORT.md from the JSON/CSV outputs of run_round2.py and run_round2_holdout.py."""
 import json
+
 import pandas as pd
+
 O = "reports/round2/"
 h = json.load(open(O + "holdout_result.json"))
 rows = []

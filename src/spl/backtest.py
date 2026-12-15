@@ -1,8 +1,10 @@
 """Portfolio construction (top/bottom tercile, risk-parity legs, vol target) and backtest with costs."""
 from __future__ import annotations
+
 import numpy as np
 import pandas as pd
 from sklearn.covariance import LedoitWolf
+
 from . import config as C
 
 

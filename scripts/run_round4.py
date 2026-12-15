@@ -1,13 +1,21 @@
 """Round 4, in-sample only (<= 2022-12-31): strategy book standalone funds, 16 combiners, leaderboard, MCS, flagship rule.
 The holdout is read only by scripts/run_round4_holdout.py after the freeze commit."""
 import json
+
 import numpy as np
 import pandas as pd
-from spl import config as C, metrics as M
-from spl.fund import engine as E, sleeves as S, gate3 as G, allocators3 as A3, combiners as CB, portfolio as PF
+
+from spl import config as C
+from spl import metrics as M
+from spl.fund import allocators3 as A3
+from spl.fund import combiners as CB
+from spl.fund import engine as E
+from spl.fund import gate3 as G
+from spl.fund import portfolio as PF
+from spl.fund import sleeves as S
 from spl.fund.book import BOOK
-from spl.fund.mcs import mcs
 from spl.fund.market import load_market
+from spl.fund.mcs import mcs
 
 OUT = C.ROOT / "reports" / "round4"
 START = pd.Timestamp("2008-01-01")

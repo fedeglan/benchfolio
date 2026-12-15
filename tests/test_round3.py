@@ -2,8 +2,12 @@
 import numpy as np
 import pandas as pd
 import pytest
+
 from spl import config as C
-from spl.fund import allocators3 as A3, gate3 as G3, sleeves3 as S3, portfolio as PF
+from spl.fund import allocators3 as A3
+from spl.fund import gate3 as G3
+from spl.fund import portfolio as PF
+from spl.fund import sleeves3 as S3
 from spl.fund.market import Market
 from test_round2 import mk2 as _mk2  # noqa: F401  (fixture reuse)
 
