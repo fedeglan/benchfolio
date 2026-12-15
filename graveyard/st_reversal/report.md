@@ -1,4 +1,4 @@
-# st_reversal: FAILED the gate
+# st_reversal: gate v1 FAILED; tier: fail
 
 Short-term cross-asset reversal (weekly, within class). Pre-registration: `prereg/st_reversal.md` (written before the backtest).
 Window 2001-01-03 to 2026-12-15 (311 months), net of costs, excess of cash.

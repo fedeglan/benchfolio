@@ -1,4 +1,4 @@
-# fx_carry_value: FX carry and value, long-short, G6 ETFs vs USD
+# fx_carry_value: FX carry and value, long-short, six ETFs vs USD (typo fixed after commit 95b1c50, no other change)
 Written and committed before the backtest was run.
 Hypothesis: long currencies with high short rates and cheap valuation versus low-rate, expensive ones earns a
 premium. Literature: Lustig-Roussanov-Verdelhan 2011; Menkhoff-Sarno-Schmeling-Schrimpf 2012; Asness-Moskowitz-Pedersen 2013

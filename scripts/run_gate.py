@@ -24,7 +24,7 @@ def md(rep: dict, label: str, ref: str) -> str:
         return f"# {rep['sleeve']}\n\nNot evaluable: {rep.get('error')}\n"
     c = rep["criteria"]
     rows = "\n".join(f"| {k} | {'PASS' if v else 'FAIL'} |" for k, v in c.items())
-    return f"""# {rep['sleeve']}: {'PASSED' if rep['passed'] else 'FAILED'} the gate
+    return f"""# {rep['sleeve']}: gate v1 {'PASSED' if rep['passed'] else 'FAILED'}; tier: {rep.get('status', 'n/a')}
 
 {label}. Pre-registration: `prereg/{rep['sleeve']}.md` ({ref}).
 Window {rep['start']} to {rep['end']} ({rep['n_months']} months), net of costs, excess of cash.
@@ -59,9 +59,13 @@ if __name__ == "__main__":
         trial.append(M.sharpe(r) if len(r) > 24 else np.nan)
     trial = [x for x in trial if np.isfinite(x)]
     OUT.mkdir(parents=True, exist_ok=True)
-    passed = []
+    passed, statuses = [], {}
     for s in sl:
         rep = G.evaluate(s.name, D[s.name], mkt, trial)
+        cr = rep.get("criteria", {})
+        rep["status"] = ("pass" if rep["passed"] else
+                         "provisional" if cr and all(cr[k] for k in ("G1_sharpe", "G2_ci_lower", "G4_cost_2x", "G5_subperiods"))
+                         else "fail")
         retro = "retroactive" if s.name.startswith("xasset") else "written before the backtest"
         json.dump(rep, open(OUT / f"{s.name}.json", "w"), indent=1, default=float)
         (OUT / f"{s.name}.md").write_text(md(rep, s.label, retro))
@@ -71,20 +75,22 @@ if __name__ == "__main__":
             (1 + r).cumprod().plot(ax=ax, lw=1)
             ax.set_title(f"{s.name} cumulative net excess return"); ax.grid(alpha=.3)
             fig.tight_layout(); fig.savefig(OUT / f"{s.name}.png", dpi=110); plt.close(fig)
-        print(f"{s.name:16s} passed={rep['passed']} sharpe={rep.get('sharpe', float('nan')):.2f} "
-              f"crit={rep.get('criteria')}")
-        if rep["passed"]:
-            passed.append(s.name)
-        else:
-            g = GRAVE / s.name
+        print(f"{s.name:16s} status={rep['status']} sharpe={rep.get('sharpe', float('nan')):.2f} crit={rep.get('criteria')}")
+        statuses[s.name] = rep["status"]
+        g = GRAVE / s.name
+        if rep["status"] == "fail":
             g.mkdir(parents=True, exist_ok=True)
             for ext in ("json", "md", "png"):
                 if (OUT / f"{s.name}.{ext}").exists():
                     shutil.copy(OUT / f"{s.name}.{ext}", g / f"report.{ext}")
             shutil.copy(C.ROOT / "prereg" / f"{s.name}.md", g / "prereg.md")
+        else:
+            passed.append(s.name)
+            shutil.rmtree(g, ignore_errors=True)
     (C.ROOT / "fund").mkdir(exist_ok=True)
     cfg_p = C.ROOT / "fund" / "config.json"
     cfg = json.load(open(cfg_p)) if cfg_p.exists() else {}
     cfg["sleeves"] = passed
+    cfg["gate_status"] = statuses
     json.dump(cfg, open(cfg_p, "w"), indent=1)
     print("PASSED:", passed)

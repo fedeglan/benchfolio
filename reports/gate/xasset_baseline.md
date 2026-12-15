@@ -1,4 +1,4 @@
-# xasset_baseline: FAILED the gate
+# xasset_baseline: gate v1 FAILED; tier: fail
 
 Trend + carry equal-weight long-short (research). Pre-registration: `prereg/xasset_baseline.md` (retroactive).
 Window 2009-02-03 to 2026-12-15 (214 months), net of costs, excess of cash.

@@ -1,4 +1,4 @@
-# fx_carry_value: FAILED the gate
+# fx_carry_value: gate v1 FAILED; tier: fail
 
 FX carry + value (5y reversal proxy) on six USD crosses. Pre-registration: `prereg/fx_carry_value.md` (written before the backtest).
 Window 2007-07-03 to 2026-12-15 (233 months), net of costs, excess of cash.

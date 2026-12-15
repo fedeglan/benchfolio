@@ -43,5 +43,6 @@
   "G5_subperiods": true,
   "G6_placebo": false
  },
- "passed": false
+ "passed": false,
+ "status": "fail"
 }

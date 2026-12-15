@@ -1,4 +1,4 @@
-# vix_carry: FAILED the gate
+# vix_carry: gate v1 FAILED; tier: provisional
 
 VIX term-structure short-vol (SVXY) with regime filters. Pre-registration: `prereg/vix_carry.md` (written before the backtest).
 Window 2011-12-20 to 2026-12-15 (179 months), net of costs, excess of cash.

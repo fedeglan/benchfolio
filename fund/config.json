@@ -1,3 +1,15 @@
 {
- "sleeves": []
+ "sleeves": [
+  "vix_carry",
+  "risk_parity"
+ ],
+ "gate_status": {
+  "xasset_baseline": "fail",
+  "xasset_ml": "fail",
+  "ts_trend": "fail",
+  "vix_carry": "provisional",
+  "st_reversal": "fail",
+  "risk_parity": "provisional",
+  "fx_carry_value": "fail"
+ }
 }

@@ -1,4 +1,4 @@
-# ts_trend: FAILED the gate
+# ts_trend: gate v1 FAILED; tier: fail
 
 Multi-horizon vol-scaled time-series trend. Pre-registration: `prereg/ts_trend.md` (written before the backtest).
 Window 2001-01-09 to 2026-12-15 (311 months), net of costs, excess of cash.
