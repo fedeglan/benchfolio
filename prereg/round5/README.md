@@ -1,0 +1,28 @@
+# Round 5 pre-registration (written before any round-5 backtest)
+
+Only row-count smoke tests of the new strategies had been run (no returns, no Sharpe) when this file was committed.
+
+## Evaluation design
+- One walk-forward over the full available history. No holdout, no train/test split. Strategies have no fitted parameters; every learning combiner
+  (EG, ONS, GBM, E2E, HMM, BL, NCO, shrinkage, DRO) estimates only from data available at each rebalance (expanding window, GBM/E2E refit every 12
+  months with a 2-month purge).
+- Window start: the first month-end at which at least 20 catalogue strategies have 36 months of history. End: last available bar.
+- Costs, overlay and limits: unchanged from round 4 (`benchfolio.toml`). Seed 42.
+
+## Catalogue (frozen)
+`src/spl/fund/catalogue.py` lists the strategies, family, and variant parent. Parameters are the literature defaults written in `sleeves5.py`.
+No parameter is tuned after seeing any result. A strategy is not removed or changed after the backtest; failures are reported.
+Not built, and disclosed: overnight drift and FOMC drift (need open prices / a verified FOMC calendar), country CAPE and PPP (no free point-in-time
+data), equity dividend-yield carry (no point-in-time yields), FX forward carry from futures.
+
+## Combiners
+The same 16 as round 4, run at the catalogue size. Eligibility 36 months; cap max(15%, 1/n_eligible).
+
+## Flagship rule (unchanged, applied to the full window)
+Default ERC. Switch to the highest-score combiner only if score >= ERC score + 0.10 and the paired-bootstrap p-value versus ERC is < 0.10.
+Score = net Sharpe - 0.02 x annual turnover.
+
+## Statistics
+Sharpe with bootstrap CI, paired bootstrap p-value versus 1/N, MCS (HLN, stationary bootstrap, mean block 6, 5000 draws, alpha 0.10, seed 42),
+deflated Sharpe with N = 43 + number of new catalogue strategies + 16 combiners already counted (trial count written in the output).
+Robustness view: 5-year blocks and 2023+ as a recent-period block; descriptive only.

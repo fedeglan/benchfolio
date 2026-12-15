@@ -118,6 +118,13 @@ AUX_META = {"SVXY": ("vol", 10.0), "VIXY": ("vol", 12.0), **{t: ("equity", 2.0) 
             "USMV": ("equity", 3.0), "SPLV": ("equity", 3.0), "SPHB": ("equity", 5.0),
             "BTC-USD": ("crypto", 25.0), "ETH-USD": ("crypto", 25.0),
             **{t: ("equity", 3.0) for t in FACTOR_ETFS}, **{t: ("crypto", 25.0) for t in CRYPTO3}}
+# round-5 catalogue universe: no backfill, each ETF enters on its own inception date (docs/universe.md)
+COUNTRIES5 = ["EWI", "EWP", "EWQ", "EWS", "EWL", "EWD", "EWN", "EZA", "EWM", "THD"]
+STYLES5 = ["MTUM", "VLUE", "IWN", "IWO", "IWS", "IWP", "VYM"]
+OTHER5 = ["XLRE", "GDX", "MBB", "SHV"]
+AUX_TICKERS += COUNTRIES5 + STYLES5 + OTHER5
+AUX_META.update({**{t: ("equity", 4.0) for t in COUNTRIES5}, **{t: ("equity", 3.0) for t in STYLES5},
+                 "XLRE": ("equity", 2.0), "GDX": ("commodity", 8.0), "MBB": ("bond", 3.0), "SHV": ("bond", 1.0)})
 FRED_REAL10 = "DFII10"                      # 10y TIPS yield, used by the gold_real sleeve
 COST_BPS["vol_etp"] = 10.0                  # one-way, ETP spread + commission
 CBOE_URLS = {"VIX": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv",
