@@ -1,10 +1,24 @@
-# Systematic strategies observatory: classic hedge-fund strategies tracked live, and 16 ways to combine them
+# benchFolio: classic systematic strategies, tracked live, and 16 ways to combine them
 
-**Proof of concept. Paper trading only, no capital, not investment advice.** Open data only (Yahoo Finance daily adjusted prices, FRED-style public series), clean-room, every number comes from code with seed 42.
+**benchFolio** (Benchmark Portfolio) tracks 15 canonical hedge-fund strategies on open data, each as its own paper NAV, and benchmarks 16 portfolio-construction methods (1/N, ERC, HRP, Ledoit-Wolf MV, Black-Litterman, CVaR, Wasserstein-robust, online learners, gradient boosting, an end-to-end Sharpe policy, a regime model) against each other, walk-forward, with honest statistics (bootstrap CIs, Deflated Sharpe, Model Confidence Set).
 
-## What this is
+> **Proof of concept: paper trading, no capital, not investment advice.** Open data only, clean-room, every number from code with seed 42.
 
-A repository that (1) tracks 15 canonical systematic strategies, each reported separately, and (2) combines them with 16 portfolio-construction methods, from 1/N to a gradient-boosting meta-allocator and an end-to-end Sharpe-trained policy. Every strategy and every combiner has its own append-only paper NAV in `track_record/strategies/<name>/` and `track_record/combiners/<name>/`. One flagship combiner, chosen by a rule fixed before the holdout was read, is the headline fund.
+![leaderboard](docs/img/leaderboard.png)
+
+## Quickstart
+
+```bash
+pip install -e .            # Python >= 3.11 (package name: benchfolio)
+benchfolio fetch            # prices (Yahoo Finance) and macro series (FRED)
+benchfolio leaderboard      # published round-4 results; `benchfolio backtest` recomputes them
+```
+
+Other commands: `benchfolio list`, `benchfolio backtest [--strategies ...] [--combiners ...]`, `benchfolio daily` (append one paper day to every ledger, idempotent), `benchfolio report` (tearsheet and `track_record/summary.json`). Settings (vol target, caps, costs, window, your own modules) live in [benchfolio.toml](benchfolio.toml).
+
+Python API: `Strategy`, `Combiner`, `register_strategy`, `register_combiner`, `Backtest`, `Leaderboard`, `Tracker`. Adding your own strategy or combiner takes about 20 lines: see [docs/extending.md](docs/extending.md).
+
+## Result, stated plainly
 
 **Honest headline.** On 2008-2022 no combiner beats 1/N with statistical significance (smallest paired-bootstrap p-value is 0.05, against the worst model HRP, in the wrong direction; the best, E2E at Sharpe 0.71 vs 0.66, has p=0.54). The Deflated Sharpe with 43 trials is at most 0.30 for any combiner. The ML methods do not earn their complexity on this data. The flagship rule therefore left the default, ERC, in place. On the 2023+ holdout (partially contaminated: seen in rounds 2 and 3) ERC has Sharpe -0.43 against 0.92 for 60/40, so the fund did not work there. The only real out-of-sample evidence is the live record, which starts at the first run after publication.
 
@@ -19,41 +33,48 @@ A repository that (1) tracks 15 canonical systematic strategies, each reported s
 
 ## Strategy book (15)
 
-**Time-series trend (managed futures)** (`ts_trend_v2`). Moskowitz-Ooi-Pedersen 2012; Hurst-Ooi-Pedersen 2017. Own-asset past returns predict own future returns: under-reaction, herding and hedging demand create trends. Data: Liquid ETFs across equities, bonds, commodities, FX, blended 1/3/12-month signals, volatility-scaled. Failure modes: Whipsaw in range-bound markets and at sharp reversals (2023 rate-regime flips).
+Cards with rationale, data and failure modes: [docs/strategies.md](docs/strategies.md).
 
-**Cross-sectional momentum** (`sector_mom`). Jegadeesh-Titman 1993; Asness-Moskowitz-Pedersen 2013. Winners keep winning relative to losers over 3-12 months: slow information diffusion and behavioural under-reaction. Data: US sector ETFs, 12-1 month rank, long top / short bottom. Failure modes: Momentum crashes at market rebounds; crowding.
-
-**FX carry and value** (`fx_carry_value`). Lustig-Roussanov-Verdelhan 2011; Asness-Moskowitz-Pedersen 2013. High-yield currencies earn a premium for crash risk; PPP-style value mean-reverts over years. Data: G10 spot FX with rate differentials from FRED, plus long-run real-rate value proxy. Failure modes: Carry unwinds in risk-off episodes (2008, 2015).
-
-**Bond carry / curve** (`bond_carry`). Koijen-Moskowitz-Pedersen-Vrugt 2018. Steep curves earn roll-down and term premium unless yields rise. Data: Treasury ETFs (SHY/IEF/TLT) with FRED curve. Failure modes: Rate shocks erase carry (2022).
-
-**Commodity momentum** (`cmdty_mom`). Miffre-Rallis 2007; Gorton-Rouwenhorst 2006. Commodity futures trend because inventories and supply adjust slowly. Data: Commodity ETFs, 12-1 rank with implied-volatility filter. Failure modes: Sharp reversals; ETF roll costs are not the futures roll.
-
-**Betting against beta (defensive equity)** (`low_beta`). Frazzini-Pedersen 2014; Baker-Bradley-Wurgler 2011. Leverage-constrained investors overpay for high-beta stocks, so low-beta earns higher risk-adjusted returns. Data: Low-vol ETF versus SPY, beta-neutral. Failure modes: Long rate sensitivity; lags strong junk rallies.
-
-**Value factor spread (timed)** (`value_trend`). Fama-French 1992; Asness-Moskowitz-Pedersen 2013. Cheap stocks outperform expensive ones; here timed by the factor's own 10-month trend. Data: IWD vs IWF ETF ratio against its 210-day average. Failure modes: Value droughts last a decade (2010s).
-
-**Size factor (timed)** (`size_trend`). Banz 1981; Fama-French 1993. Small caps carry a premium for illiquidity and risk; timed by relative trend. Data: IWM vs SPY ratio against its 210-day average. Failure modes: Premium largely absent since the 1980s.
-
-**Volatility risk premium (VIX carry)** (`vix_carry`). Carr-Wu 2009; Bollerslev-Tauchen-Zhou 2009. Implied variance exceeds realised: selling insurance earns a premium with crash risk. Data: Short-vol ETF (SVXY) in contango with drawdown exit. Failure modes: Volmageddon-type losses in days (Feb 2018).
-
-**Tail hedge / long volatility** (`tail_hedge`). Bhansali 2014; Taleb 2012. Long volatility pays in crises. Expected carry is negative; the value is the diversification. Data: VIXY at 5% of NAV, constant. Failure modes: Steady decay (roll yield) in calm markets.
-
-**Risk parity** (`risk_parity`). Qian 2005; Asness-Frazzini-Pedersen 2012. Balance risk, not capital, across asset classes; lever the low-vol assets. Data: Equity/bond/commodity ETFs weighted by inverse volatility. Failure modes: Stock-bond correlation turning positive (2022).
-
-**Tactical asset allocation (GTAA)** (`faber_gtaa`). Faber 2007. Own 10-month moving-average filter cuts exposure in prolonged bear markets. Data: SPY, EFA, IEF, DBC, VNQ at 20% each, in cash when below the SMA. Failure modes: Whipsaw; late re-entry.
-
-**Turn-of-month seasonality** (`tom_seasonality`). Ariel 1987; Lakonishok-Smidt 1988. Flows (pay, pensions) concentrate at month-end, lifting equities around the turn. Data: SPY held in the last 2 and first business days of the month. Failure modes: Anomaly decays once known.
-
-**Crypto trend** (`crypto_trend`). Liu-Tsyvinski 2021; Hurst-Ooi-Pedersen-style rules. Retail-driven markets show strong time-series momentum. Data: BTC and ETH, 252-day trend, volatility-scaled. Failure modes: Short, extreme history; survivorship in the choice of coins.
-
-**ETF pairs statistical arbitrage** (`pairs_rev`). Gatev-Goetzmann-Rouwenhorst 2006. Economically linked assets mean-revert in relative price. Data: EWA/EWC, EWG/EWU, GLD/SLV, 126-day z-score of the log ratio. Failure modes: Structural breaks; spreads that never revert.
+| Strategy | Reference |
+|---|---|
+| `ts_trend_v2` Time-series trend (managed futures) | Moskowitz-Ooi-Pedersen 2012; Hurst-Ooi-Pedersen 2017 |
+| `sector_mom` Cross-sectional momentum | Jegadeesh-Titman 1993; Asness-Moskowitz-Pedersen 2013 |
+| `fx_carry_value` FX carry and value | Lustig-Roussanov-Verdelhan 2011; Asness-Moskowitz-Pedersen 2013 |
+| `bond_carry` Bond carry / curve | Koijen-Moskowitz-Pedersen-Vrugt 2018 |
+| `cmdty_mom` Commodity momentum | Miffre-Rallis 2007; Gorton-Rouwenhorst 2006 |
+| `low_beta` Betting against beta (defensive equity) | Frazzini-Pedersen 2014; Baker-Bradley-Wurgler 2011 |
+| `value_trend` Value factor spread (timed) | Fama-French 1992; Asness-Moskowitz-Pedersen 2013 |
+| `size_trend` Size factor (timed) | Banz 1981; Fama-French 1993 |
+| `vix_carry` Volatility risk premium (VIX carry) | Carr-Wu 2009; Bollerslev-Tauchen-Zhou 2009 |
+| `tail_hedge` Tail hedge / long volatility | Bhansali 2014; Taleb 2012 |
+| `risk_parity` Risk parity | Qian 2005; Asness-Frazzini-Pedersen 2012 |
+| `faber_gtaa` Tactical asset allocation (GTAA) | Faber 2007 |
+| `tom_seasonality` Turn-of-month seasonality | Ariel 1987; Lakonishok-Smidt 1988 |
+| `crypto_trend` Crypto trend | Liu-Tsyvinski 2021; Hurst-Ooi-Pedersen-style rules |
+| `pairs_rev` ETF pairs statistical arbitrage | Gatev-Goetzmann-Rouwenhorst 2006 |
 
 ## Combiners (16)
 
-Baselines: EW (1/N), IV (inverse volatility), ERC (equal risk contribution), HRP (Lopez de Prado 2016).
-Advanced optimisation: NCO (Lopez de Prado 2019) with Marchenko-Pastur denoising; LW_MV (Ledoit-Wolf shrunk mean-variance) and MV (the round-3 shrunk MV, the 16th entry added by a pre-backtest erratum); BL (Black-Litterman 1992 with trailing-12m momentum views); CVAR (Rockafellar-Uryasev 2000 on 120 monthly scenarios, LP via scipy); MDP (maximum diversification, Choueifaty-Coignard 2008); DRO (type-1 Wasserstein robust expected-loss form, Esfahani-Kuhn 2018 style; not the full DRO-CVaR).
-Online and ML: EG (exponentiated gradient, Helmbold et al. 1998), ONS (online Newton step, Agarwal et al. 2006), GBM (sklearn gradient boosting meta-allocator with purged and embargoed refit every 12 months, tilting ERC), E2E (linear softmax policy trained directly on a Sharpe objective, Adam in numpy), HMM (two-component Gaussian mixture regime model with filtered posteriors, blends ERC and a defensive tilt).
+Cards: [docs/combiners.md](docs/combiners.md).
+
+| Name | Method | Reference |
+|---|---|---|
+| EW | 1/N equal weight | DeMiguel-Garlappi-Uppal 2009 |
+| IV | Inverse volatility | Standard risk-based baseline |
+| ERC | Equal risk contribution | Maillard-Roncalli-Teiletche 2010 |
+| HRP | Hierarchical risk parity | Lopez de Prado 2016 |
+| NCO | Nested clustered optimisation, Marchenko-Pastur denoising | Lopez de Prado 2019; Marchenko-Pastur 1967 |
+| LW_MV | Mean-variance with Ledoit-Wolf shrinkage | Ledoit-Wolf 2004 |
+| MV | Round-3 shrunk mean-variance | Markowitz 1952, shrinkage as in LW_MV |
+| BL | Black-Litterman with trailing-12m momentum views | Black-Litterman 1992 |
+| CVAR | CVaR(95%) minimisation, LP over 120 monthly scenarios | Rockafellar-Uryasev 2000 |
+| MDP | Maximum diversification | Choueifaty-Coignard 2008 |
+| DRO | Wasserstein-robust expected-loss form (not full DRO-CVaR) | Mohajerin Esfahani-Kuhn 2018 |
+| EG | Exponentiated gradient (online learning) | Helmbold-Schapire-Singer-Warmuth 1998 |
+| ONS | Online Newton step | Agarwal-Hazan-Kale-Schapire 2006 |
+| GBM | Gradient-boosting meta-allocator, purged/embargoed refit, tilts ERC | Lopez de Prado 2018 (purged CV); Friedman 2001 |
+| E2E | End-to-end Sharpe-trained linear softmax policy (numpy Adam) | Zhang-Zohren-Roberts 2020 |
+| HMM | Two-component Gaussian-mixture regime allocator | Hamilton 1989; Ang-Bekaert 2002 |
 
 ## Leaderboard
 
@@ -235,7 +256,8 @@ Idea (Federico): put many strategies in, then let a good optimizer exploit low c
 ## Reproduce
 
 ```bash
-make venv data test
+pip install -e .
+benchfolio fetch
 PYTHONPATH=src .venv/bin/python scripts/run_round4.py          # in-sample leaderboard, freezes the flagship
 PYTHONPATH=src .venv/bin/python scripts/run_round4_holdout.py  # 2023+ holdout, run once
 PYTHONPATH=src .venv/bin/python scripts/daily_run.py           # appends one day per ledger, idempotent
