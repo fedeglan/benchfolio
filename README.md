@@ -1,178 +1,135 @@
-# Systematic Paper Lab: cross-asset trend + carry, and whether ML adds anything
+# Systematic Paper Lab: a simulated multi-strategy systematic fund on open data
 
-**Proof of concept: research and paper trading only, not investment advice.**
+**Proof of concept — paper trading, no capital, not investment advice.**
 
-A monthly-rebalanced, dollar-neutral, volatility-targeted long-short strategy across 43 liquid ETFs
-(equity countries, government and credit bonds, commodities, FX), built from public data and public
-literature only. The question is narrow: does a LightGBM layer beat a transparent, fit-free
-equal-weight blend of trend and carry once validation, costs and multiple testing are handled properly?
+This repository simulates how a small systematic fund is run, using only public data and public
+literature: several strategy sleeves, a pre-registration gate that rejects most of them, a portfolio
+constructor that nets positions across sleeves, and a daily paper-trading record that is append-only
+and verifiable from git history. It is built to be honest about a modest result, not to look impressive.
 
-**Short answer: no, not in a way the data can distinguish from zero.** Both strategies have a low net
-Sharpe, both are statistically indistinguishable from zero and from each other, and both are clearly
-worse than a 60/40 portfolio over the same out-of-sample window. That is the result; it is reported
-as run.
+## Headline, as run
 
-## 1. Hypothesis
+- Seven candidate sleeves were pre-registered. **None passed the strict six-criterion gate.** Five are in
+  `graveyard/`. Two (`risk_parity`, `vix_carry`) fail only the multiple-testing and placebo criteria and
+  were admitted to the fund under a **provisional tier that I added after seeing the results** (see section 3).
+- The fund of those two sleeves has a backtest net Sharpe of 0.33 (95% CI -0.17 to 0.82) over 2013-12 to 2026-12,
+  versus 0.74 for a 60/40 SPY/AGG portfolio over the same window. It does not beat 60/40.
+- The live record starts on the first run after this repository is published and enabled. Until then it is empty by design.
 
-H0: a gradient-boosted model fed the same trend, reversal, volatility and carry features as the
-baseline produces no better out-of-sample risk-adjusted return than the baseline.
-H1: non-linear interactions (for example trend conditioned on volatility regime) add Sharpe.
-Priors were sceptical: the signals are well known, the sample is short (about 18 years of monthly data),
-and a tree model on a few thousand monthly rows has little to learn from.
+## 1. Fund design
 
-## 2. Data (public only; `python scripts/fetch_data.py`, cached in `data/`, gitignored)
+Data (all public, `python scripts/fetch_data.py`): yfinance prices for 43 ETFs plus SVXY; FRED rates, OECD 3-month
+interbank rates and daily USD crosses; CBOE VIX and VIX3M histories. The cross-asset research that predates this
+extension is documented in [docs/xasset_research.md](docs/xasset_research.md).
 
-- Prices: yfinance, adjusted close (total return) and unadjusted close and dividends for carry.
-- Rates: FRED public CSV endpoint (no key): US constant-maturity Treasury curve (3m to 30y), Moody's Baa-10y
-  spread, OECD 3-month interbank rates for EUR, JPY, GBP, AUD, CAD, CHF.
-- Universe (43 ETFs): 19 equity (US, REITs, EAFE, Eurozone, Japan, Germany, UK, Australia, Canada, Hong Kong,
-  EM and Brazil, Korea, Taiwan, China, India, Mexico), 10 bond (UST 1-3y, 3-7y, 7-10y, 20y+, TIPS, aggregate,
-  international government, IG, high yield, EM USD sovereign), 7 commodity (gold, silver, WTI, natural gas,
-  agriculture, base metals, broad), 7 FX vs USD (USD index, EUR, JPY, GBP, AUD, CAD, CHF).
-- Inception dates are recorded in `data/inception.csv` (the oldest ETFs are left-censored at the 2000-01 download
-  start). An ETF enters the tradable set only after 252 trading days of its own history. There is no backfill.
-  INDA (2012) is the latest starter; 9 assets are eligible at the first panel date and 43 by 2012.
-- Survivorship: the universe is a fixed list of large, liquid, still-trading ETFs, chosen with hindsight. Bias exists but is
-  small here: these are broad index or currency vehicles whose returns are mostly their underlying
-  market, not a selection of winners. ETFs that closed (some country and commodity funds) are missing.
-- Why not single stocks: free data has no point-in-time index constituents or fundamentals, so any
-  stock-level study would carry large survivorship and look-ahead bias. A cross-asset ETF universe avoids that.
+Every sleeve is a module in `src/spl/fund/sleeves.py` with one interface: `targets(market)` returns decision rows,
+each computed from data dated at or before the decision date. A decision at close `d` is filled at close `d+1`
+and earns returns after that. Returns are in excess of cash; costs are one-way basis points by asset bucket
+(2 to 10 bps) plus 50 bps per year on short notional; weights are held constant between decisions (no
+drift-rebalancing, a stated simplification).
 
-## 3. Method
-
-**Features** (all computed from data dated at or before the signal date; cross-sectionally z-scored at each rebalance, clipped at 3):
-
-| Feature | Definition | Source |
+| Sleeve | Idea | Main references |
 |---|---|---|
-| mom_3, mom_6, mom_12_1 | raw return over 3 and 6 months, 12 months skipping the last month | Jegadeesh-Titman 1993; MOP 2012 |
-| tsm_3, tsm_6, tsm_12_1 | the same returns divided by trailing volatility times sqrt(horizon) (time-series momentum, vol-normalised) | Moskowitz, Ooi, Pedersen 2012 |
-| mom_12_1_cls | 12-1 momentum z-scored within asset class | |
-| rev_1w, rev_1m | 1-week and 1-month returns (short-term reversal) | Jegadeesh 1990; Lehmann 1990 |
-| vol_63, vol_trend | 63-day realised volatility; log of 21-day over 126-day volatility | |
-| carry | z-scored within asset class: FX = foreign minus US 3m rate; bonds = yield minus cash plus one-year roll-down (assumed duration times curve slope), plus Baa spread for IG credit; equities = trailing 12m dividend yield minus cash | Koijen, Moskowitz, Pedersen, Vrugt 2018 |
+| `xasset_baseline`, `xasset_ml` | trend + carry long-short on 43 ETFs; with and without a LightGBM layer | Moskowitz-Ooi-Pedersen 2012; Koijen et al. 2018 |
+| `ts_trend` | multi-horizon (1/3/6/12m) sign trend, vol-scaled, weekly | Moskowitz-Ooi-Pedersen 2012; Hurst-Ooi-Pedersen 2017 |
+| `vix_carry` | long SVXY (short-VIX ETP) when VIX/VIX3M < 0.92, VIX < 25, no 5-day drawdown; flat otherwise | Carr-Wu 2009; Simon-Campasano 2014; Whaley 2013 |
+| `st_reversal` | weekly within-class reversal | Jegadeesh 1990; Lehmann 1990; Nagel 2012 |
+| `risk_parity` | equal risk across equities, nominal bonds and real assets, levered to 8% vol | Qian 2005; Asness-Frazzini-Pedersen 2012 |
+| `fx_carry_value` | carry plus 5-year-reversal value on six USD crosses | Lustig-Roussanov-Verdelhan 2011; Asness-Moskowitz-Pedersen 2013 |
 
-Carry availability: **commodity carry is unavailable** (it needs futures curves, which are not free) and is left missing, not
-approximated. HYG, EMB and BWX carry are also unavailable (ICE BofA spread series on FRED now cover only about 3 years; no free
-international yield). Missing carry is NaN for LightGBM and is ignored (trend only) by the baseline.
-Macro series are lagged: daily FRED by one business day, OECD monthly rates by two months.
+Risks of the short-vol sleeve, stated plainly: the ETP carries roll decay and fees inside its price; it changed from
+-1x to -0.5x after the February 2018 collapse; gap risk (February 2018, March 2020) cannot be filtered with daily
+closes; and there is only about 15 years of history, so tails are under-sampled. In the backtest its daily regime
+filter happened to be flat before the February 2018 gap (worst day -3.7%); that is luck of timing, not protection.
+`fx_carry_value` uses a 5-year spot reversal as the value proxy because CPI-based PPP vintages are not
+point-in-time on FRED.
 
-**Timing.** Signal at the close of the last trading day of the month. Execution at the next trading day's close. The label of a sample is
-the return from that execution close to the next month's execution close. This is also the convention a daily runner can use.
+Portfolio constructor (`allocators.py`, `portfolio.py`): sleeve weights from one of EW, IV, risk parity, HRP or shrunk
+mean-variance, re-estimated each month-end from trailing 36 months of sleeve returns; sleeve targets are multiplied by
+allocation weights and summed (overlapping positions net before trading); fund volatility target 10%; limits on gross
+(3.0), net (-0.5 to 1.5), per asset (0.5) and per asset class (1.0, volatility ETPs 0.25). Costs are charged on the netted trades
+and allocated back to sleeves pro rata to their standalone trading. With the two admitted sleeves there is no overlapping
+asset, so netting saves nothing in this fund; it is implemented and unit-tested, and matters only when sleeves overlap.
 
-**Models.**
-- (a) Baseline, no fitting: score = average of the available components of {mean z of tsm_3, tsm_6, tsm_12_1; carry z}.
-- (b) LightGBM regressor of the next-month cross-sectional rank of the vol-adjusted excess return, on the 12 features. Refit every January
-  on an expanding window. Grid of 8 configurations (leaves 4/8, trees 100/300, min leaf 50/150; learning rate 0.03,
-  subsample 0.7, colsample 0.7, L2 5, single thread, fixed seed), chosen by mean monthly rank IC on three
-  inner purged expanding folds inside the training window only. Every configuration and inner score is logged to
-  `results/hyperparameter_log.csv`.
+## 2. The pre-registration gate
 
-**Portfolio (identical for both).** Long the top tercile and short the bottom tercile of the eligible assets; inverse-volatility weights in each
-leg (volatility floored at 4%); scaled to a 10% annual volatility target using a Ledoit-Wolf covariance of the last 252 daily returns
-(data up to the signal date); gross leverage capped at 3x.
+`prereg/` holds each sleeve's hypothesis and pass criteria, committed before that sleeve's backtest existed (git
+history shows the order: commit `95b1c50`, then the sleeve code and results). The two cross-asset sleeves were backtested before the
+gate existed and are marked retroactive. Criteria (`prereg/gate.json`, read by the code), on net monthly returns:
 
-**Costs.** One-way, in basis points of traded notional: US equity 2, developed-market country equity 4, EM equity 8, government bonds 2, credit
-5, commodities 8, FX 3; plus 50 bp a year on short notional as a financing assumption. Turnover is measured against the drifted prior book. Strategy
-returns do not include interest on collateral (they are excess-of-cash style). 60/40 is 60% SPY and 40% AGG, rebalanced monthly, as excess of the 3m bill.
+1. net Sharpe >= 0.30; 2. 90% stationary-bootstrap CI lower bound > 0; 3. deflated Sharpe probability >= 0.50 counting all
+7 registered trials; 4. Sharpe >= 0.15 with all costs doubled; 5. Sharpe > 0 in at least 2 of 3 equal subperiods and none below
+-0.5; 6. real Sharpe above the 95th percentile of 200 circular time-shift placebos.
 
-## 4. Validation design
+| Sleeve | Start | Net Sharpe | 90% CI | DSR prob. | Sharpe at 2x cost | Failed | Tier |
+|---|---|---|---|---|---|---|---|
+| xasset_baseline | 2009 | 0.15 | -0.22 to 0.53 | 0.02 | 0.01 | G1 G2 G3 G4 G6 | graveyard |
+| xasset_ml | 2009 | 0.20 | -0.23 to 0.70 | 0.04 | -0.01 | G1 G2 G3 G4 G5 G6 | graveyard |
+| ts_trend | 2001 | 0.32 | 0.01 to 0.62 | 0.06 | 0.12 | G3 G4 | graveyard |
+| vix_carry | 2011 | 0.45 | 0.04 to 0.81 | 0.23 | 0.40 | G3 G6 | provisional |
+| st_reversal | 2001 | -0.81 | -1.13 to -0.52 | 0.00 | -1.78 | all | graveyard |
+| risk_parity | 2001 | 0.47 | 0.12 to 0.82 | 0.22 | 0.45 | G3 G6 | provisional |
+| fx_carry_value | 2007 | -0.21 | -0.53 to 0.12 | 0.00 | -0.31 | all | graveyard |
 
-- Walk-forward, expanding window, annual refit, test blocks are calendar years. First test year with at least 84 monthly training dates after
-  purging is 2009 (out-of-sample 2009-01 to 2026-10, 214 months).
-- Purging and embargo (Lopez de Prado): a training sample is removed if its label window comes within 30 calendar days of the test window.
-  Tuning repeats the same purge inside the training window.
-- Tests (`pytest`, 20 pass): features at t are identical when all data after t is deleted or wildly perturbed; labels start after the signal date;
-  no backfill before inception; purge/embargo masks; OOS predictions are unchanged when all labels from the test year onward are rewritten (a direct
-  leakage check); tuning only sees the training window; Sharpe, drawdown, bootstrap, PSR/DSR unit tests; portfolio neutrality and volatility target.
-- Design was fixed before looking at results. The one change after the first run was the handling of the final partial month, not any modelling choice.
+Full reports: `reports/gate/`.
 
-## 5. Results (out-of-sample, net of costs, 214 months; every number from `results/summary.json`)
+## 3. The provisional tier, and why it is a weakness
 
-| | Baseline | LightGBM | 60/40 | SPY |
-|---|---|---|---|---|
-| Sharpe | 0.15 | 0.20 | 0.88 | 0.87 |
-| 95% bootstrap CI | [-0.30, 0.60] | [-0.27, 0.78] | [0.49, 1.35] | [0.49, 1.32] |
-| Annual return | 1.0% | 1.4% | 8.7% | 13.4% |
-| Annual vol | 9.0% | 9.4% | 10.1% | 16.1% |
-| Max drawdown | -23.3% | -38.7% | -19.3% | -24.1% |
-| Correlation to SPY | -0.12 | 0.33 | 0.98 | 1 |
-| Correlation to 60/40 | -0.12 | 0.33 | 1 | |
-| Turnover (x NAV per year) | 15.3 | 32.5 | | |
-| Cost drag per year | 1.3% | 1.9% | | |
-| Gross (pre-cost) Sharpe | 0.29 | 0.40 | | |
-| Return skew | 0.26 | -1.83 | | |
+Under the strict gate the fund would have zero sleeves. Instead of loosening the thresholds I added a second tier
+(`prereg/GATE_PROVISIONAL.md`): a sleeve that passes criteria 1, 2, 4 and 5 and fails only 3 and 6 is admitted and labelled
+"provisional". This was decided after seeing the gate results, so it is not pre-registered in the strict sense; it is committed and
+disclosed before any fund-level number existed. The argument for waiving 3 and 6 (the DSR bar is 0.62 annual Sharpe with N=7 and one
+clearly broken trial; the shift placebo cannot separate static risk premia from timing) is reasonable but is exactly the kind of argument
+one makes after the fact. Read the fund as: "two sleeves with weak, uncorrected evidence", not "two validated sleeves".
 
-Confidence intervals are Politis-Romano stationary bootstrap (mean block 4 months, 5,000 resamples, seed 42).
+## 4. Graveyard
 
-**Significance.**
-- Paired bootstrap of Sharpe(ML) minus Sharpe(baseline): +0.05, 95% CI [-0.52, +0.69], two-sided p = 0.87. The monthly returns of the two are only 0.19 correlated, so this is
-  not a case of the two being near-copies; the difference is simply noise-sized.
-- Versus 60/40: ML minus 60/40 = -0.68 (CI [-1.18, -0.12], p = 0.01); baseline minus 60/40 = -0.73 (CI [-1.40, -0.10], p = 0.03).
-- Deflated Sharpe (probability the true Sharpe is positive after selection bias), trial set = 8 fixed grid configurations plus the baseline (9 trials, variance of their Sharpes used):
-  baseline 0.57, ML 0.64. Sensitivity in the number of trials: N=1 (probabilistic Sharpe) 0.74 / 0.79; N=25 0.51 / 0.59; N=100 0.45 / 0.53. Neither clears 0.95.
-- Cost sensitivity (ML Sharpe, baseline Sharpe): 0.5x costs 0.30, 0.22; 1x 0.20, 0.15; 2x 0.00, 0.01.
-- Subperiod Sharpe (baseline / ML / 60/40): 2009-13 0.26 / 0.61 / 1.22; 2014-18 -0.11 / 0.10 / 0.99; 2019-23 0.56 / -0.28 / 0.60; 2024-26 -0.50 / 1.24 / 0.87. The ranking of
-  the two strategies flips in three of four blocks; there is no stable edge.
+`graveyard/<sleeve>/` keeps the prereg text and the gate report (markdown, JSON, equity curve) of every sleeve that fails the provisional
+tier as well: `xasset_baseline`, `xasset_ml`, `ts_trend`, `st_reversal`, `fx_carry_value`. They are not re-tuned. `ts_trend` fails
+narrowly (Sharpe at 2x cost 0.12 against a 0.15 bar, DSR 0.06).
 
-![Equity curves, drawdown and rolling Sharpe](results/figures/equity_curves.png)
+## 5. Allocator choice
 
-## 6. What ML added, and what it did not
+Rule fixed before evaluation (`prereg/ALLOCATOR.md`): default inverse volatility; switch only if another allocator beats it by at least
+0.10 Sharpe with a paired-bootstrap p-value below 0.10; default kept with fewer than three sleeves. Result: **IV**. With two sleeves and a 50%
+cap, all five allocators produce the same 50/50 book, so the comparison says nothing about allocator quality. For information only,
+`reports/allocators_all_candidates.json` runs the five allocators on all seven candidates (net Sharpe: EW 0.11, IV 0.10, RP 0.09, HRP 0.13,
+MV -0.03; none differs significantly from IV). Fund-level backtest figures are in-sample for the gate and optimistically biased;
+`reports/tearsheet.md` shows them with the 60/40 comparison.
 
-- It did **not** add a statistically significant Sharpe. A +0.05 point estimate with a CI of roughly plus or minus 0.6 means we cannot even tell the sign.
-- What it did change: roughly double the turnover (32.5 vs 15.3 times NAV per year), a negative skew (-1.8) and a deeper drawdown (-38.7%). Most of the
-  drawdown is one month: the March 2020 holding period lost about 20%, when the baseline gained about 9%.
-- Feature importance (mean |SHAP| and permutation drop in out-of-sample rank IC, `results/importance_real.csv`) puts the 1-week reversal first, followed by
-  12-1 momentum (raw and vol-normalised) and 3-month momentum; carry is mid-table. The model does learn trend, but also leans on a high-turnover reversal
-  effect that costs money to harvest.
-- Sanity checks: a model trained on pure noise features has mean OOS rank IC -0.001 (Sharpe -0.15), so the pipeline does not manufacture skill. In the canary run (three
-  noise columns added, `results/importance_canary.csv`) the top five features by SHAP (1-week reversal, 12-1 momentum raw and vol-normalised, volatility trend, 3-month
-  momentum) clearly exceed every noise column, but the remaining seven real features (including carry, 6-month momentum, 1-month reversal) are at or below the noise level. So
-  the model reliably uses reversal and momentum, and carry is weak or noisy in this sample. A model restricted to momentum and carry features has OOS IC 0.028 vs 0.044 for
-  the full model, so reversal and volatility features carry part of the signal. Mean OOS rank IC: baseline 0.047 (t 2.6), ML 0.044 (t 2.3): a real but small cross-sectional
-  predictive power that does not become a strong strategy after costs and volatility targeting.
-- In-fold tuning did not help: the 8 fixed configurations run end-to-end have annual Sharpes 0.26 to 0.41, better than the tuned path (0.20). With so little data, picking
-  a configuration each year adds selection noise.
+## 6. Backtest versus live
 
-![Feature importance](results/figures/feature_importance.png)
+Backtest and live are never mixed. The backtest (`reports/backtest/`, `reports/tearsheet.md` section 2) ends on the day the repository is initialised.
+The live record (`track_record/`) begins at the first `scripts/daily_run.py` run: NAV = 100, then each later trading day
+appends NAV, positions, netted trades, sleeve P&L attribution and the decisions made for the next close. A decision is logged
+at close `d` and filled at close `d+1`, so each day's fills use targets that were written down the day before. Rows already
+written are never modified; running twice on the same date is a no-op (tested). Volatility and Sharpe are not reported
+before 60 live trading days. `track_record/summary.json` (backtest summary, plus live fields once they exist) is
+the file the website reads.
+
+`.github/workflows/daily.yml` (weekdays 22:30 UTC, after the US close) runs the same script and commits the appended rows. It is
+**not active** until the repository is pushed and Actions is enabled by its owner.
 
 ## 7. Limitations
 
-- One sample path, 214 months, wide confidence intervals. Statements about "no difference" are limited by power: a true Sharpe gap of about 0.5 would not be reliably detected.
-- The deflated Sharpe counts only the hyperparameter grid and the baseline as trials. Feature, universe, horizon and portfolio-rule choices made before the run are not counted, so it is optimistic.
-- The 2009-2026 window is hostile for cross-asset trend and carry (zero rates, central-bank regimes, fast reversals such as 2020). Results are not evidence about earlier decades.
-- Carry is partial: commodity, HY, EM-debt and international-bond carry are missing; bond carry uses assumed ETF durations and the US curve; equity carry is the trailing ETF distribution yield; FX carry
-  uses OECD interbank rates with a publication lag and, for some currencies, stale values (capped at 12 months). ETF total returns already embed internal roll yield (commodities) and deposit interest (FX).
-- Execution is at the close, with flat bp costs and no market impact, no borrow fees by name, no collateral interest. Leverage of up to 3x in low-volatility ETFs (for example SHY) makes the portfolio sensitive to those costs.
-- ETF survivorship is small but non-zero; yfinance adjusted closes are a third-party feed and unaudited.
-- Not investment advice. Nothing here has been traded.
+- Short history, a fixed hindsight-chosen ETF universe, and only about 15 years for the volatility sleeve.
+- The gate and the allocator are evaluated on the same history; fund-level backtest numbers are optimistic.
+- The provisional tier is a post-hoc decision (section 3). The cross-asset sleeves were gated retroactively.
+- Fills are simulated at the close with assumed costs; no market impact, no capacity analysis, no intraday risk, weights held constant between decisions.
+- The fund underperforms 60/40 in the backtest; nothing here is evidence of a tradable edge.
+- The live hook for the cross-asset research sleeves (`spl.live`) is not wired into the daily run; they are in the graveyard.
+- Public data can be revised or fail to update; the daily run uses the latest complete bar present in all sources.
 
 ## 8. Reproduce
 
 ```bash
-make venv        # uv venv (python 3.12), installs requirements and the package
-make data        # download and cache public data in data/
-make test        # 20 tests
-make backtest    # walk-forward + inference, writes results/ (about 3 minutes)
-make notebook    # executes notebooks/research.ipynb from results/
-make weights     # today's target weights (data up to the last completed trading day)
+make venv                      # uv venv + dependencies
+python scripts/fetch_data.py   # public data into data/ (gitignored)
+make test                      # unit tests (look-ahead, netting, idempotent append, allocator limits)
+python scripts/run_gate.py     # gate verdicts -> reports/gate, graveyard/, fund/config.json
+python scripts/run_fund_backtest.py   # allocator comparison and fund backtest (seed 42)
+python scripts/daily_run.py    # one paper-trading step; appends to track_record/
 ```
 
-Seeds are fixed (`spl.config.SEED = 42`); LightGBM runs single-threaded and deterministic. Re-downloading later data will change the numbers: the headline table
-corresponds to the data cached on 2026-12-15 (last complete bar 2026-12-14).
-
-**Daily runner hook.** `scripts/target_weights.py` truncates all inputs at the last completed trading day, retrains on purged history (tuning inside that window), and prints
-target weights for ML and the baseline (`--asof` and `--json` available). The strategy is monthly; between month-ends the output is the current target, and the book is
-held unchanged. A paper-trading track record would log these outputs daily.
-
-## 9. Layout
-
-```
-src/spl/   config (universe, costs) | data | features | panel | validation (purging) | models | backtest | metrics | pipeline | live
-tests/     look-ahead, purging, metrics and portfolio tests
-scripts/   fetch_data, run_backtest, build_notebook, target_weights
-notebooks/ research.ipynb (executed)      results/ csv, json and figures from the run
-```
-
-## Author
-
-Federico M. Glancszpigel, quantitative researcher. MIT licence.
+All numbers in this README come from these scripts with seed 42; outputs are committed. The earlier cross-asset notebook and
+results are in `notebooks/` and `results/`.

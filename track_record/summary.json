@@ -1,0 +1,51 @@
+{
+ "label": "Proof of concept: paper trading, no capital, not investment advice",
+ "status": "paper trading, live record counts from inception_date only",
+ "sleeves": [
+  {
+   "name": "vix_carry",
+   "gate_tier": "provisional"
+  },
+  {
+   "name": "risk_parity",
+   "gate_tier": "provisional"
+  }
+ ],
+ "gate_summary": {
+  "xasset_baseline": "fail",
+  "xasset_ml": "fail",
+  "ts_trend": "fail",
+  "vix_carry": "provisional",
+  "st_reversal": "fail",
+  "risk_parity": "provisional",
+  "fx_carry_value": "fail"
+ },
+ "allocator": "IV",
+ "backtest": {
+  "label": "Backtest (in-sample for the gate; not live)",
+  "start": "2013-12-20",
+  "end": "2026-12-15",
+  "n_months": 155,
+  "sharpe": 0.3280128323636984,
+  "sharpe_ci": [
+   -0.16606029622134794,
+   0.8195089663965164
+  ],
+  "ann_return_excess": 0.027006050387090363,
+  "ann_vol": 0.09506235895968992,
+  "max_dd": -0.18862972479990725,
+  "benchmark_6040": {
+   "n_months": 155,
+   "sharpe": 0.7430777088572574,
+   "sharpe_ci": [
+    0.26880282739505057,
+    1.2767481614371914
+   ],
+   "ann_return_excess": 0.0675433922249582,
+   "ann_vol": 0.09413029584454836,
+   "max_dd": -0.20677787425609961
+  },
+  "ann_turnover": 4.902453270266662
+ },
+ "disclaimer": "Simulated fills at next close with assumed costs. Not investment advice. No capital is traded."
+}

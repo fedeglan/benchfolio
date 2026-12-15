@@ -19,9 +19,17 @@ ANN = 252
 
 # ---------------------------------------------------------------- helpers
 def weekly_dates(index: pd.DatetimeIndex) -> pd.DatetimeIndex:
-    iso = index.isocalendar()
-    s = pd.Series(index, index=index)
-    return pd.DatetimeIndex(s.groupby([iso.year.values, iso.week.values]).max().values)
+    """Fridays present in the index. Calendar rule, so it is identical on truncated (live) and full data."""
+    return index[index.day_of_week == 4]
+
+
+def month_ends(index: pd.DatetimeIndex) -> pd.DatetimeIndex:
+    """Last trading day of each month by calendar rule: the next business day falls in another month.
+    A data-driven 'last date of the month in the index' would wrongly flag any mid-month date as a
+    month-end when the data are truncated there (live), so it is not used."""
+    nxt = index + pd.offsets.BDay(1)
+    d = index[nxt.month != index.month]
+    return pd.DatetimeIndex(d)
 
 
 def eligible(adj: pd.DataFrame) -> pd.DataFrame:
@@ -142,7 +150,7 @@ class RiskParity(Sleeve):
         P, R = mkt.adj[u], mkt.rets[u]
         E = eligible(P)
         vol = vol_ann(R, 126)
-        dates = F.month_end_dates(P.index)
+        dates = month_ends(P.index)
         rows = {}
         for d in dates:
             w = pd.Series(0.0, index=u)
@@ -175,7 +183,7 @@ class FxCarryValue(Sleeve):
         rf = mkt.macro["rf"]
         carry = pd.DataFrame({c: mkt.macro["fx"][c] - rf for c in ccys})
         value = pd.DataFrame({c: -np.log(mkt.spot[c] / mkt.spot[c].shift(1260)) for c in ccys})
-        dates = F.month_end_dates(P.index)
+        dates = month_ends(P.index)
         z = lambda x: (x - x.mean()) / x.std() if x.notna().sum() >= 4 and x.std() > 0 else x * np.nan
         rows = {}
         for d in dates:

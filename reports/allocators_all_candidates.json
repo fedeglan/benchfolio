@@ -1,0 +1,113 @@
+{
+ "eval_start": "2013-12-20",
+ "eval_end": "2026-12-15",
+ "n_sleeves": 7,
+ "sleeves": [
+  "xasset_baseline",
+  "xasset_ml",
+  "ts_trend",
+  "vix_carry",
+  "st_reversal",
+  "risk_parity",
+  "fx_carry_value"
+ ],
+ "chosen": "IV",
+ "rule": "default IV; switch only if net Sharpe >= IV+0.10 and paired bootstrap p<0.10; default kept if <3 sleeves",
+ "results": {
+  "EW": {
+   "sharpe": 0.11000005824297203,
+   "sharpe_ci": [
+    -0.42528538658671555,
+    0.6500121589421741
+   ],
+   "ann_return": 0.005507895540500574,
+   "ann_vol": 0.0766068155125539,
+   "max_dd": -0.23798837673431628,
+   "ann_turnover": 61.11578514486383,
+   "avg_gross": 2.3030342058362536,
+   "netting_saving_ann": 0.01206061462680086,
+   "cost_drag_ann": 0.03253546057470313
+  },
+  "IV": {
+   "sharpe": 0.10206573042339633,
+   "sharpe_ci": [
+    -0.42954514939398497,
+    0.6407333943100584
+   ],
+   "ann_return": 0.0047319430091210535,
+   "ann_vol": 0.07085463635291799,
+   "max_dd": -0.25077052841084635,
+   "ann_turnover": 54.2971283446812,
+   "avg_gross": 2.2164200681492767,
+   "netting_saving_ann": 0.010329908968083414,
+   "cost_drag_ann": 0.02974312135118784
+  },
+  "RP": {
+   "sharpe": 0.09233144955733544,
+   "sharpe_ci": [
+    -0.4581608188128934,
+    0.6400247605182144
+   ],
+   "ann_return": 0.0040938307629398984,
+   "ann_vol": 0.07348587525030077,
+   "max_dd": -0.2482648304577123,
+   "ann_turnover": 63.19498475296359,
+   "avg_gross": 2.2814313070581047,
+   "netting_saving_ann": 0.011757872490160368,
+   "cost_drag_ann": 0.033824262873850305
+  },
+  "HRP": {
+   "sharpe": 0.12713620969332473,
+   "sharpe_ci": [
+    -0.4344601077554601,
+    0.6772186186079491
+   ],
+   "ann_return": 0.0065802598905531084,
+   "ann_vol": 0.07188777840687145,
+   "max_dd": -0.23968183953472244,
+   "ann_turnover": 62.85734350678202,
+   "avg_gross": 2.283246293642771,
+   "netting_saving_ann": 0.010886305118815404,
+   "cost_drag_ann": 0.033983445786626036
+  },
+  "MV": {
+   "sharpe": -0.027264304927257392,
+   "sharpe_ci": [
+    -0.6113827020135197,
+    0.5288457239448076
+   ],
+   "ann_return": -0.006091222922687489,
+   "ann_vol": 0.08665380652920708,
+   "max_dd": -0.31407229634400624,
+   "ann_turnover": 26.86851185259734,
+   "avg_gross": 2.1760604277546367,
+   "netting_saving_ann": 0.002516389975037782,
+   "cost_drag_ann": 0.015376036059150387
+  },
+  "60/40": {
+   "sharpe": 0.7430777088572574,
+   "ann_return": 0.0675433922249582,
+   "ann_vol": 0.09413029584454836,
+   "max_dd": -0.20677787425609961
+  }
+ },
+ "paired_vs_IV": {
+  "EW": {
+   "diff": 0.007934327819575704,
+   "p": 0.8862
+  },
+  "RP": {
+   "diff": -0.009734280866060888,
+   "p": 0.8486
+  },
+  "HRP": {
+   "diff": 0.025070479269928406,
+   "p": 0.6254
+  },
+  "MV": {
+   "diff": -0.1293300353506537,
+   "p": 0.5664
+  }
+ },
+ "note": "Exploratory only: all 7 candidate sleeves incl. graveyard ones. Not the fund, not used for selection."
+}

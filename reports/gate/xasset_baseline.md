@@ -8,7 +8,7 @@ Window 2009-02-03 to 2026-12-15 (214 months), net of costs, excess of cash.
 | Net Sharpe | 0.15 (90% CI -0.22 to 0.53) |
 | Gross Sharpe | 0.30 |
 | Net Sharpe at 2x costs | 0.01 |
-| Deflated Sharpe prob. (N=7, SR0=0.62) | 0.02 |
+| Deflated Sharpe prob. (N=7, SR0=0.63) | 0.02 |
 | Subperiod Sharpes | 0.58, -0.35, 0.19 |
 | Placebo 95th pct / mean | 0.53 / 0.16 (real beats 52%) |
 | Ann. return / vol | 0.95% / 8.71% |

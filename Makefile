@@ -1,6 +1,6 @@
 PY := .venv/bin/python
 
-.PHONY: all venv data test backtest notebook weights clean-results
+.PHONY: all venv data test backtest notebook weights clean-results gate fund daily
 all: data test backtest notebook
 
 venv:
@@ -23,3 +23,12 @@ weights:
 
 clean-results:
 	rm -rf results/*
+
+gate:
+	$(PY) scripts/run_gate.py
+
+fund:
+	$(PY) scripts/run_fund_backtest.py
+
+daily:
+	$(PY) scripts/daily_run.py
