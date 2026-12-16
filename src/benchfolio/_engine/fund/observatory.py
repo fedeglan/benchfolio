@@ -37,6 +37,15 @@ def run_all(mkt, cfg: dict, asof: pd.Timestamp, root: Path | None = None, log=pr
     if ents and all(_current(root, k, n, asof) for k, n in ents):   # nothing to append: skip the heavy rebuild
         log("all ledgers already up to date")
         return {f"{k}/{n}": [] for k, n in ents}
+    from . import combiners as CB
+    CB.CACHE_DIR = root.parent / ".benchfolio_cache"         # daily path only: reuse unchanged walk-forward weights
+    try:
+        return _run_entities(mkt, cfg, asof, root, log, only)
+    finally:
+        CB.CACHE_DIR = None
+
+
+def _run_entities(mkt, cfg: dict, asof: pd.Timestamp, root: Path, log, only) -> dict:
     targets = {n: S.by_name(n).targets(mkt) for n in cfg["strategies"]}
     done: dict = {}
     cache: dict = {}

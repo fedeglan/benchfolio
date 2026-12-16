@@ -47,3 +47,29 @@ def test_fund_decisions_ignore_future_data(mk_rich):
     a, b = fr_full.decisions.loc[:cut].fillna(0), fr_shock.decisions.loc[:cut].fillna(0)
     assert len(a) > 5 and (a.abs().to_numpy() > 0).any()
     pd.testing.assert_frame_equal(a, b, atol=1e-9, check_freq=False)
+
+
+def test_walk_forward_cache_is_exact_and_invalidates_on_new_data(tmp_path, monkeypatch):
+    """The daily-job cache returns exactly what a fresh walk-forward returns, is hit on unchanged inputs, and misses when any input changes."""
+    R, ctx = _panel()
+    dates = R.index[:60]
+    fresh = CB.walk_forward("ERC", R, ctx, dates)
+    monkeypatch.setattr(CB, "CACHE_DIR", tmp_path)
+    first = CB.walk_forward("ERC", R, ctx, dates)
+    assert len(list(tmp_path.glob("wf_ERC_*.pkl"))) == 1
+    calls = []
+    real = CB._walk_forward
+    monkeypatch.setattr(CB, "_walk_forward", lambda *a, **k: calls.append(1) or real(*a, **k))
+    again = CB.walk_forward("ERC", R, ctx, dates)
+    assert not calls                                                  # served from the cache
+    pd.testing.assert_frame_equal(fresh, first)
+    pd.testing.assert_frame_equal(fresh, again)
+    R2 = R.copy()
+    R2.iloc[10, 0] += 0.01                                            # a revised past observation
+    CB.walk_forward("ERC", R2, ctx, dates)
+    assert calls                                                      # a changed input is never served from the cache
+    R3 = R.copy()
+    R3.iloc[70, 0] += 0.5                                             # a change after the last decision date does not matter
+    calls.clear()
+    CB.walk_forward("ERC", R3, ctx, dates)
+    assert not calls

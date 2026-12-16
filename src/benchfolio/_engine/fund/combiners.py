@@ -6,6 +6,9 @@ protocols/round4/combiners.json. See that file for the references.
 """
 from __future__ import annotations
 
+import hashlib
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 from scipy.optimize import linprog, minimize
@@ -415,7 +418,43 @@ def combine_at(name: str, R: pd.DataFrame, ctx: pd.DataFrame, state=None) -> pd.
     return out
 
 
+CACHE_DIR: Path | None = None   # set by the daily job only; the backtest never reads or writes a cache
+
+
+def _cache_key(name: str, R: pd.DataFrame, ctx: pd.DataFrame, dates) -> str:
+    """Digest of everything a walk-forward up to the last decision date can depend on: the combiner, its code, the seed and the data."""
+    last = dates[-1]
+    h = hashlib.sha256()
+    h.update(f"{name}|{SEED}|{last}|{len(dates)}|".encode())
+    h.update(Path(__file__).read_bytes())
+    h.update(Path(A3.__file__).read_bytes())
+    for df in (R.loc[:last], ctx.loc[:last]):
+        h.update(pd.util.hash_pandas_object(df, index=True).to_numpy().tobytes())
+        h.update(",".join(map(str, df.columns)).encode())
+    return h.hexdigest()
+
+
 def walk_forward(name: str, mret: pd.DataFrame, ctx: pd.DataFrame, dates) -> pd.DataFrame:
+    """Month-end weights of combiner ``name``. With ``CACHE_DIR`` set (daily job) the result is reused while every input up to the
+    last decision date is unchanged, which is the case on every day of a month except the first after a month-end; a miss recomputes."""
+    cache = None
+    if CACHE_DIR is not None and len(dates):
+        cache = Path(CACHE_DIR) / f"wf_{name}_{_cache_key(name, mret, ctx, dates)[:24]}.pkl"
+        if cache.exists():
+            try:
+                return pd.read_pickle(cache)
+            except Exception:           # a damaged cache file is never fatal: recompute
+                cache.unlink(missing_ok=True)
+    out = _walk_forward(name, mret, ctx, dates)
+    if cache is not None:
+        cache.parent.mkdir(parents=True, exist_ok=True)
+        tmp = cache.with_suffix(".tmp")
+        out.to_pickle(tmp)
+        tmp.replace(cache)
+    return out
+
+
+def _walk_forward(name: str, mret: pd.DataFrame, ctx: pd.DataFrame, dates) -> pd.DataFrame:
     state = STATEFUL[name]() if name in STATEFUL else None
     rows = {}
     for d in dates:
