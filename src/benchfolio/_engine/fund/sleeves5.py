@@ -360,7 +360,7 @@ class PreHoliday(Sleeve):
     def targets(self, mkt: Market) -> pd.DataFrame:
         P = mkt.adj[["SPY"]]
         cb = nyse_bday()
-        hol = nyse_holidays()
+        hol = nyse_holidays(ad_hoc=False)
         rows = {}
         for h in hol:
             p = h - cb          # last trading day before the holiday: the session to be earned
@@ -368,7 +368,7 @@ class PreHoliday(Sleeve):
             if P.index[0] <= on <= P.index[-1]:                  # the calendar is known in advance: decide as soon as `on` is a bar
                 rows[on], rows[off] = 1.0, 0.0
         s = pd.Series(rows).sort_index()
-        s = s[s.index.isin(P.index) & eligible(P)["SPY"].reindex(s.index).fillna(False).to_numpy()]
+        s = s[(s.index >= P.index[0]) & (s.index <= P.index[-1]) & eligible(P)["SPY"].reindex(s.index, method="bfill").fillna(False).to_numpy()]
         return s.to_frame("SPY")
 
 
@@ -388,7 +388,7 @@ class SantaClaus(Sleeve):
             end = first + cb                                                         # second trading day of January
             rows[start - 2 * cb], rows[end - cb] = 1.0, 0.0                          # earn exactly the sessions start .. end
         s = pd.Series(rows).sort_index()
-        s = s[(s.index >= P.index[0]) & (s.index <= P.index[-1]) & s.index.isin(P.index)]
+        s = s[(s.index >= P.index[0]) & (s.index <= P.index[-1])]
         return s.to_frame("SPY")
 
 

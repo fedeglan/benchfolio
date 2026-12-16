@@ -7,7 +7,7 @@ import pandas as pd
 from .. import config as C
 from .. import features as F
 from .market import Market
-from .sleeves import ANN, Sleeve, _universe, cov_scale, eligible, month_ends, nyse_bday, nyse_holidays, vol_ann, weekly_dates
+from .sleeves import ANN, Sleeve, _universe, cov_scale, eligible, month_ends, sessions_of, vol_ann, weekly_dates
 
 HORIZONS = (21, 63, 126, 252)
 
@@ -100,22 +100,23 @@ class LowBeta(Sleeve):
 
 class TomSeasonality(Sleeve):
     name, label = "tom_seasonality", "Turn-of-the-month: long SPY on trading days -1..+3 around month end"
-    # Convention: a decision at close d earns the return of day d+2 (see engine). Sessions are NYSE sessions by rule:
-    # the last session p of the month is day -1 and the first three sessions of the next month are days +1..+3, so the
-    # book must be decided on p-2 .. p+1. The rule uses the holiday calendar only, so truncated (live) data give the same decisions.
+    # Convention: a decision at close d earns the return of day d+2 (see engine). Sessions come from `sessions_of`: the real
+    # bars, plus the holiday calendar beyond the last bar. The last session p of the month is day -1 and the first three
+    # sessions of the next month are days +1..+3, so the book is decided on p-2 .. p+1.
 
     def targets(self, mkt: Market) -> pd.DataFrame:
         idx = mkt.adj.index[mkt.adj["SPY"].notna()]
-        nyse = nyse_bday()
-        hol = nyse_holidays().values.astype("datetime64[D]")
-        me_cal = idx + pd.offsets.MonthEnd(0)  # type: ignore[type-var]
-        me = (me_cal + nyse) - nyse                                              # last session on or before the calendar month end
-        prev_me = (pd.DatetimeIndex([d.replace(day=1) for d in idx]) - pd.Timedelta(days=1) + nyse) - nyse
-        d64 = idx.values.astype("datetime64[D]")
-        k_a = np.busday_count(d64, me.values.astype("datetime64[D]"), holidays=hol)        # sessions left before the month's last session
-        k_b = np.busday_count(prev_me.values.astype("datetime64[D]"), d64, holidays=hol)   # 1 on the first session of the month
-        on = ((k_a <= 2) | (k_b == 1)).astype(float)
-        return pd.DataFrame({"SPY": on}, index=idx)
+        S = sessions_of(idx)
+        ym = S.year.to_numpy() * 12 + S.month.to_numpy()
+        first = np.r_[True, ym[1:] != ym[:-1]]                       # first session of each month
+        k = np.cumsum(first)                                         # month counter
+        pos_in_month = np.arange(len(S)) - np.maximum.accumulate(np.where(first, np.arange(len(S)), 0)) + 1
+        last = np.r_[ym[1:] != ym[:-1], True]                        # last session of each month
+        earn = (pos_in_month <= 3) | last                            # days +1..+3 and -1
+        earn_s = pd.Series(earn, index=S)
+        decide = earn_s.shift(-2, fill_value=False)                  # the book decided at d earns session d+2
+        del k
+        return pd.DataFrame({"SPY": decide.reindex(idx).astype(float)}, index=idx)
 
 
 class CryptoTrend(Sleeve):

@@ -6,6 +6,7 @@ NYSE session list of the synthetic market.
 """
 import numpy as np
 import pandas as pd
+import pytest
 
 from benchfolio._engine.fund import engine as E
 from benchfolio._engine.fund import sleeves as S
@@ -64,7 +65,7 @@ def test_sell_in_may_sectors_earns_november_to_april(mk_nyse):
 def test_pre_holiday_earns_only_the_session_before_each_holiday(mk_nyse):
     idx = mk_nyse.adj.index
     exp = []
-    for h in nyse_holidays("2001-01-01", "2015-12-31"):
+    for h in nyse_holidays("2001-01-01", "2015-12-31", ad_hoc=False):
         before = idx[idx < h]
         if len(before) and h <= idx[-1]:
             exp.append(before[-1])
@@ -96,3 +97,69 @@ def test_earned_sets_are_not_empty():
     # guard against vacuous passes: the window helper must keep real years
     assert len(window_only(pd.bdate_range("2004-01-01", "2014-12-31"))) > 2000
     assert np.isfinite(FIRST_YEAR)
+
+
+# ---------------------------------------------------------------- ad-hoc closures and the New Year rule
+AD_HOC = ["2004-06-11", "2007-01-02", "2012-10-29", "2012-10-30", "2018-12-05", "2025-01-09"]
+CALENDAR_STRATEGIES = ["tom_seasonality", "halloween", "january_size", "sell_in_may_sectors", "pre_holiday", "santa_claus"]
+
+
+def test_calendar_knows_the_ad_hoc_closures_and_not_a_saturday_new_year_observance():
+    h = nyse_holidays("2004-01-01", "2027-12-31")
+    for d in AD_HOC:
+        assert pd.Timestamp(d) in h
+    for d in ["2004-12-31", "2010-12-31", "2021-12-31", "2027-12-31"]:        # New Year fell on a Saturday: no Friday closure
+        assert pd.Timestamp(d) not in h
+    assert pd.Timestamp("2006-01-02") in h                                         # Sunday New Year moves to Monday
+    assert all(d.dayofweek < 5 for d in h)
+    assert pd.Timestamp("2007-01-02") not in nyse_holidays("2004-01-01", "2027-12-31", ad_hoc=False)
+
+
+def test_month_ends_are_unique_per_month_and_see_the_closures():
+    idx = pd.bdate_range("2004-01-01", "2026-12-31").difference(nyse_holidays("2003-01-01", "2027-12-31"))
+    me = S.month_ends(idx)
+    assert not me.to_period("M").duplicated().any()
+    assert len(me) == len(pd.period_range("2004-01", "2026-12", freq="M"))
+    assert pd.Timestamp("2004-12-31") in me and pd.Timestamp("2010-12-31") in me and pd.Timestamp("2021-12-31") in me
+    assert pd.Timestamp("2012-10-31") in me and pd.Timestamp("2012-10-26") not in me
+
+
+def test_engine_moves_an_off_index_decision_to_the_next_session_instead_of_dropping_it():
+    idx = pd.DatetimeIndex(["2006-12-29", "2007-01-03", "2007-01-04", "2007-01-05"])
+    D = pd.DataFrame({"SPY": [1.0, 0.0]}, index=pd.DatetimeIndex(["2007-01-02", "2007-01-04"]))
+    with pytest.warns(UserWarning, match="moved to the next session"):
+        H = E.held_from_decisions(D, idx)
+    assert H.loc["2007-01-04", "SPY"] == 1.0        # decided at the 3rd, held after the 3rd close
+    assert H.loc["2007-01-05", "SPY"] == 0.0
+
+
+@pytest.mark.parametrize("name", CALENDAR_STRATEGIES)
+def test_calendar_strategies_never_decide_on_a_day_without_a_bar(name, mk_nyse):
+    import warnings
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        D = S.by_name(name).targets(mk_nyse)
+        E.held_from_decisions(D, mk_nyse.adj.index)
+    inside = D.index[(D.index >= mk_nyse.adj.index[0]) & (D.index <= mk_nyse.adj.index[-1])]
+    assert inside.isin(mk_nyse.adj.index).all()
+
+
+def test_santa_claus_2007_and_sandy_2012_are_not_lost(mk_nyse):
+    idx = mk_nyse.adj.index
+    assert pd.Timestamp("2007-01-02") not in idx and pd.Timestamp("2012-10-29") not in idx      # the fixture is the real calendar
+    santa = earned_days("santa_claus", mk_nyse)
+    assert pd.Timestamp("2007-01-03") in santa and pd.Timestamp("2007-01-04") in santa and pd.Timestamp("2007-01-05") not in santa
+    for name in ("halloween", "sell_in_may_sectors"):
+        got = earned_days(name, mk_nyse)
+        assert pd.Timestamp("2012-11-01") in got and pd.Timestamp("2012-10-31") not in got
+    toms = earned_days("tom_seasonality", mk_nyse)
+    assert pd.Timestamp("2012-10-31") in toms          # last session of Oct 2012 (Sandy closed the 29th and 30th)
+
+
+@pytest.mark.skipif(not (S.C.home() / "data" / "adj_close.csv").exists(), reason="needs the fetched data")
+def test_real_index_has_no_session_the_calendar_misses_and_no_decision_off_the_index():
+    a = pd.read_csv(S.C.home() / "data" / "adj_close.csv", index_col=0, parse_dates=True)
+    idx = a["SPY"].dropna().index
+    idx = idx[(idx >= "2004-01-01") & (idx <= "2026-06-30")]
+    cal = pd.bdate_range(idx[0], idx[-1]).difference(nyse_holidays("2003-01-01", "2027-12-31"))
+    assert list(cal) == list(idx)

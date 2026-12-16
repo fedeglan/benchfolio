@@ -21,10 +21,30 @@ def cost_vector(columns) -> np.ndarray:
     return np.array([cost_bps(c) for c in columns]) / 1e4
 
 
+def align_decisions(D: pd.DataFrame, index: pd.Index) -> pd.DataFrame:
+    """Decision rows keyed by sessions of ``index``.
+
+    A decision dated on a day that is not a bar (an exchange closure the strategy's calendar did not know) is executed at
+    the next session instead of being dropped, and a warning says so. Rows after the last bar are not executable yet and
+    rows before the first bar never were; both are left out silently.
+    """
+    D = D.fillna(0.0)
+    inside = (D.index >= index[0]) & (D.index <= index[-1])
+    D = D[inside]
+    off = ~D.index.isin(index)
+    if off.any():
+        import warnings
+        warnings.warn(f"{int(off.sum())} decision date(s) are not sessions and were moved to the next session: "
+                      f"{[str(d.date()) for d in D.index[off][:5]]}", stacklevel=2)
+        pos = index.searchsorted(D.index, side="left")
+        D = D.set_axis(index[pos], axis=0)
+        D = D[~D.index.duplicated(keep="last")]
+    return D
+
+
 def held_from_decisions(D: pd.DataFrame, index: pd.Index) -> pd.DataFrame:
     """Decision rows (date d, weights) -> weights held after each close."""
-    D = D.fillna(0.0)
-    D = D[D.index.isin(index)]
+    D = align_decisions(D, index)
     return D.reindex(index).ffill().shift(1).fillna(0.0)
 
 
@@ -34,7 +54,7 @@ def excess_returns(mkt: Market, index, columns) -> np.ndarray:
 
 def rebalance_days(D: pd.DataFrame, index: pd.Index) -> np.ndarray:
     """Boolean array over ``index``: True on the close at which a decision row is executed (decision day + 1)."""
-    dec = pd.Series(index.isin(D.index), index=index)
+    dec = pd.Series(index.isin(align_decisions(D, index).index), index=index)
     return dec.shift(1, fill_value=False).to_numpy(dtype=bool)
 
 

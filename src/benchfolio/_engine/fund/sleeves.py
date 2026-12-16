@@ -23,6 +23,7 @@ from pandas.tseries.holiday import (
     USPresidentsDay,
     USThanksgivingDay,
     nearest_workday,
+    sunday_to_monday,
 )
 
 from .. import config as C
@@ -32,23 +33,39 @@ ANN = 252
 
 
 # ---------------------------------------------------------------- helpers
-def weekly_dates(index: pd.Index) -> pd.DatetimeIndex:
-    """Fridays present in the index. Calendar rule, so it is identical on truncated (live) and full data."""
-    index = cast(pd.DatetimeIndex, index)
-    return index[index.day_of_week == 4]
+# Closures that were not part of the holiday rules (national days of mourning, September 11 and Hurricane Sandy).
+# They are known only after the fact, so the live job cannot foresee a new one: decisions that land on a day the
+# market turned out to be closed are moved to the next session by the engine (see engine.align_decisions).
+AD_HOC_CLOSURES = ("2001-09-11", "2001-09-12", "2001-09-13", "2001-09-14", "2004-06-11", "2007-01-02", "2012-10-29", "2012-10-30",
+                   "2018-12-05", "2025-01-09")
 
 
-class _NyseCal(AbstractHolidayCalendar):
-    """NYSE full-day holidays by rule (known years in advance). Ad-hoc closures are not modelled."""
-    rules = [Holiday("NewYear", month=1, day=1, observance=nearest_workday), USMartinLutherKingJr, USPresidentsDay, GoodFriday,
+def _ad_hoc(d: str) -> Holiday:
+    t = pd.Timestamp(d)
+    return Holiday(f"closure_{d}", year=t.year, month=t.month, day=t.day)
+
+
+class _RuleCal(AbstractHolidayCalendar):
+    """NYSE scheduled full-day holidays (rules only).
+
+    New Year's Day moves from a Sunday to the Monday but NOT from a Saturday to the Friday (the exchange stays open on the
+    last day of the year). July 4, Juneteenth and Christmas are observed on the Friday when they fall on a Saturday."""
+    rules = [Holiday("NewYear", month=1, day=1, observance=sunday_to_monday), USMartinLutherKingJr, USPresidentsDay, GoodFriday,
              USMemorialDay, Holiday("Juneteenth", month=6, day=19, start_date="2022-01-01", observance=nearest_workday),
              Holiday("July4", month=7, day=4, observance=nearest_workday), USLaborDay, USThanksgivingDay,
              Holiday("Christmas", month=12, day=25, observance=nearest_workday)]
 
 
-@lru_cache(maxsize=4)
-def nyse_holidays(start: str = "1999-01-01", end: str = "2035-12-31") -> pd.DatetimeIndex:
-    return _NyseCal().holidays(start, end)
+class _NyseCal(_RuleCal):
+    """Scheduled holidays plus the listed ad-hoc closures."""
+    rules = [*_RuleCal.rules, *[_ad_hoc(d) for d in AD_HOC_CLOSURES]]
+
+
+@lru_cache(maxsize=8)
+def nyse_holidays(start: str = "1999-01-01", end: str = "2035-12-31", ad_hoc: bool = True) -> pd.DatetimeIndex:
+    """Weekday NYSE closures. ``ad_hoc=False`` keeps only scheduled holidays (the 'pre-holiday' effect is about those)."""
+    h = (_NyseCal() if ad_hoc else _RuleCal()).holidays(start, end)
+    return h[h.dayofweek < 5]
 
 
 @lru_cache(maxsize=1)
@@ -57,23 +74,47 @@ def nyse_bday() -> pd.offsets.CustomBusinessDay:
     return pd.offsets.CustomBusinessDay(holidays=nyse_holidays())  # type: ignore[arg-type]
 
 
-def month_ends(index: pd.Index) -> pd.DatetimeIndex:
-    """Last NYSE trading day of each month, by calendar rule: the next NYSE session falls in another month.
-    A data-driven 'last date of the month in the index' would wrongly flag any mid-month date as a
-    month-end when the data are truncated there (live), so it is not used."""
+def sessions_of(index: pd.Index) -> pd.DatetimeIndex:
+    """Trading sessions: the bars of ``index`` themselves, plus the calendar's sessions after its last bar.
+
+    Inside the data the real bars decide what a session is (an unforeseen closure is simply absent), so calendar rules
+    never point at a day without a bar. Beyond the last bar the holiday calendar is all that is known; the extension
+    covers the next two months so that month and week boundaries are decided identically on truncated (live) and full data.
+    """
     index = cast(pd.DatetimeIndex, index)
-    nxt = index + nyse_bday()
-    return pd.DatetimeIndex(index[nxt.month != index.month])
+    if len(index) == 0:
+        return index
+    ahead = pd.bdate_range(index[-1] + pd.Timedelta(days=1), index[-1] + pd.Timedelta(days=75)).difference(nyse_holidays())
+    return index.union(ahead)
+
+
+def _last_k_of_group(S: pd.DatetimeIndex, key, k: int) -> pd.DatetimeIndex:
+    """The k-th session from the end (k=1 last) of every group of ``S`` defined by ``key`` (aligned to S)."""
+    s = pd.Series(S, index=S)
+    return pd.DatetimeIndex(s.groupby(key).apply(lambda g: g.iloc[-k] if len(g) >= k else pd.NaT).dropna().values)
+
+
+def weekly_dates(index: pd.Index) -> pd.DatetimeIndex:
+    """Last session of every week (the Friday, or the Thursday before a Friday holiday), by the session list of ``sessions_of``."""
+    S = sessions_of(index)
+    iso = S.isocalendar()
+    return _last_k_of_group(S, [iso["year"].to_numpy(), iso["week"].to_numpy()], 1).intersection(index)
+
+
+def month_ends(index: pd.Index) -> pd.DatetimeIndex:
+    """Last trading session of each month, from the real bars plus the calendar beyond the last bar (``sessions_of``).
+    A data-driven 'last date of the month in the index' would wrongly flag any mid-month date as a month-end when the
+    data are truncated there (live), so the tail comes from the calendar."""
+    S = sessions_of(index)
+    return _last_k_of_group(S, [S.year.to_numpy(), S.month.to_numpy()], 1).intersection(index)
 
 
 def month_ends_minus1(index: pd.Index) -> pd.DatetimeIndex:
-    """Second-to-last NYSE trading day of each month. Under the engine's convention (decision at close d earns from
+    """Second-to-last trading session of each month. Under the engine's convention (decision at close d earns from
     the close of d+1 to the close of d+2) a decision here makes the book earn from the FIRST session of the next
     month, which is what calendar-window strategies (Halloween, January, ...) need."""
-    index = cast(pd.DatetimeIndex, index)
-    nyse = nyse_bday()
-    n1, n2 = index + nyse, index + 2 * nyse
-    return pd.DatetimeIndex(index[(n1.month == index.month) & (n2.month != index.month)])
+    S = sessions_of(index)
+    return _last_k_of_group(S, [S.year.to_numpy(), S.month.to_numpy()], 2).intersection(index)
 
 
 def eligible(adj: pd.DataFrame) -> pd.DataFrame:
