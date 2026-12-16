@@ -1,34 +1,30 @@
 {
  "label": "Proof of concept: paper trading, no capital, not investment advice",
- "status": "paper trading; live record counts from each ledger's inception_date only",
- "flagship": "x:ERC",
- "n_trials_counted": 43,
+ "status": "paper trading; the live record counts from each ledger's inception_date only",
+ "walk_forward_window": [
+  "2004-01-30",
+  "2026-12-15"
+ ],
+ "flagship": "x:LW_MV",
+ "n_trials_counted": 95,
+ "n_strategies": 59,
  "strategies": [
   {
    "name": "ts_trend_v2",
+   "family": "trend",
+   "variant_of": null,
    "title": "Time-series trend (managed futures)",
-   "gate_v3_label": "passed",
-   "backtest_in_sample": {
-    "start": "2001-01-09",
-    "sharpe": 0.5330330463231878,
+   "citation": "Moskowitz-Ooi-Pedersen 2012; Hurst-Ooi-Pedersen 2017",
+   "walk_forward": {
+    "first_bar": "2001-01-09",
+    "sharpe": 0.2578145444497222,
     "ci": [
-     0.16937794379905774,
-     0.9143976991838939
+     -0.10449050042825193,
+     0.6288079842668342
     ],
-    "max_dd": -0.23502088623785533,
-    "ann_vol": 0.0887117943388007
-   },
-   "holdout_2023plus_partially_contaminated": {
-    "sharpe": -0.5916303637159585,
-    "ci": [
-     -1.5145772851203796,
-     0.3514398043367005
-    ],
-    "ann_return": -0.05187804407337138,
-    "ann_vol": 0.08393247200833881,
-    "max_dd": -0.20067855235699794,
-    "turnover": 41.5047848384821,
-    "n_months": 47
+    "max_dd": -0.24148960226869243,
+    "ann_vol": 0.08670190776858497,
+    "turnover": 31.45952297998657
    },
    "live": {
     "status": "not started"
@@ -36,29 +32,20 @@
   },
   {
    "name": "sector_mom",
+   "family": "xs_momentum",
+   "variant_of": null,
    "title": "Cross-sectional momentum",
-   "gate_v3_label": "failed",
-   "backtest_in_sample": {
-    "start": "2001-02-02",
-    "sharpe": 0.14086912207166863,
+   "citation": "Jegadeesh-Titman 1993; Asness-Moskowitz-Pedersen 2013",
+   "walk_forward": {
+    "first_bar": "2001-02-02",
+    "sharpe": 0.0035108596877623834,
     "ci": [
-     -0.27365394479913646,
-     0.5264741055646196
+     -0.37689793001893523,
+     0.3740689952204778
     ],
-    "max_dd": -0.349075403821134,
-    "ann_vol": 0.10309648181337569
-   },
-   "holdout_2023plus_partially_contaminated": {
-    "sharpe": -0.28309321208499694,
-    "ci": [
-     -1.1374867050709287,
-     0.6457099556099231
-    ],
-    "ann_return": -0.0335904897022139,
-    "ann_vol": 0.10219234823574952,
-    "max_dd": -0.14268108710175786,
-    "turnover": 11.925096667882867,
-    "n_months": 47
+    "max_dd": -0.3490767386482726,
+    "ann_vol": 0.10385841101818094,
+    "turnover": 11.579720109068843
    },
    "live": {
     "status": "not started"
@@ -66,29 +53,20 @@
   },
   {
    "name": "fx_carry_value",
+   "family": "carry",
+   "variant_of": null,
    "title": "FX carry and value",
-   "gate_v3_label": "failed",
-   "backtest_in_sample": {
-    "start": "2007-07-03",
-    "sharpe": -0.2809458390774487,
+   "citation": "Lustig-Roussanov-Verdelhan 2011; Asness-Moskowitz-Pedersen 2013",
+   "walk_forward": {
+    "first_bar": "2007-07-03",
+    "sharpe": -0.29718470157628746,
     "ci": [
-     -0.7303664868455161,
-     0.19807526653566096
+     -0.6815740128302694,
+     0.09095061011160092
     ],
-    "max_dd": -0.3129368320146424,
-    "ann_vol": 0.0721162216293311
-   },
-   "holdout_2023plus_partially_contaminated": {
-    "sharpe": -0.3752645616039868,
-    "ci": [
-     -1.0522258366725215,
-     0.3010283367693194
-    ],
-    "ann_return": -0.024090939069989603,
-    "ann_vol": 0.06017494096592039,
-    "max_dd": -0.12482203432053895,
-    "turnover": 3.0047770309046373,
-    "n_months": 47
+    "max_dd": -0.3712097833630218,
+    "ann_vol": 0.06975086715750986,
+    "turnover": 3.7367323535835246
    },
    "live": {
     "status": "not started"
@@ -96,29 +74,20 @@
   },
   {
    "name": "bond_carry",
+   "family": "carry",
+   "variant_of": null,
    "title": "Bond carry / curve",
-   "gate_v3_label": "failed",
-   "backtest_in_sample": {
-    "start": "2008-02-04",
-    "sharpe": -0.18105799718425156,
+   "citation": "Koijen-Moskowitz-Pedersen-Vrugt 2018",
+   "walk_forward": {
+    "first_bar": "2008-02-04",
+    "sharpe": -0.2598840588574509,
     "ci": [
-     -0.6829634455057272,
-     0.33429335656485587
+     -0.6873756475503516,
+     0.17813554004617782
     ],
     "max_dd": -0.33614817348931547,
-    "ann_vol": 0.06204821301759695
-   },
-   "holdout_2023plus_partially_contaminated": {
-    "sharpe": -0.541733607749544,
-    "ci": [
-     -1.4071482459989908,
-     0.2672852031787605
-    ],
-    "ann_return": -0.03712396216776037,
-    "ann_vol": 0.06579834233407669,
-    "max_dd": -0.1803058836654361,
-    "turnover": 4.851026770125589,
-    "n_months": 47
+    "ann_vol": 0.06276228551322431,
+    "turnover": 3.7771478539305994
    },
    "live": {
     "status": "not started"
@@ -126,29 +95,20 @@
   },
   {
    "name": "cmdty_mom",
+   "family": "xs_momentum",
+   "variant_of": null,
    "title": "Commodity momentum",
-   "gate_v3_label": "passed",
-   "backtest_in_sample": {
-    "start": "2008-02-04",
-    "sharpe": 0.5174368234192116,
+   "citation": "Miffre-Rallis 2007; Gorton-Rouwenhorst 2006",
+   "walk_forward": {
+    "first_bar": "2008-02-04",
+    "sharpe": 0.44253810809287286,
     "ci": [
-     0.04056293577765321,
-     0.9976048177120438
+     0.019526822990487035,
+     0.8745007563238079
     ],
     "max_dd": -0.21365205847306368,
-    "ann_vol": 0.0999247941233365
-   },
-   "holdout_2023plus_partially_contaminated": {
-    "sharpe": 0.1620893795998454,
-    "ci": [
-     -0.6544837411261812,
-     1.029169865969823
-    ],
-    "ann_return": 0.011549714087182084,
-    "ann_vol": 0.10269951553111299,
-    "max_dd": -0.11993095846842083,
-    "turnover": 3.3832032595271193,
-    "n_months": 47
+    "ann_vol": 0.10036172850014395,
+    "turnover": 4.4882405515987145
    },
    "live": {
     "status": "not started"
@@ -156,29 +116,20 @@
   },
   {
    "name": "low_beta",
+   "family": "defensive",
+   "variant_of": null,
    "title": "Betting against beta (defensive equity)",
-   "gate_v3_label": "passed",
-   "backtest_in_sample": {
-    "start": "2012-11-02",
-    "sharpe": 0.2966507678260635,
+   "citation": "Frazzini-Pedersen 2014; Baker-Bradley-Wurgler 2011",
+   "walk_forward": {
+    "first_bar": "2012-11-02",
+    "sharpe": 0.10392883281737737,
     "ci": [
-     -0.2811446846692092,
-     0.898053786872402
+     -0.3836229950055471,
+     0.6225406896402516
     ],
-    "max_dd": -0.1996476543901302,
-    "ann_vol": 0.08571906039907536
-   },
-   "holdout_2023plus_partially_contaminated": {
-    "sharpe": -0.32514733856022776,
-    "ci": [
-     -1.2404564478096953,
-     0.5514249040853961
-    ],
-    "ann_return": -0.03667992530983388,
-    "ann_vol": 0.09974148292959362,
-    "max_dd": -0.21977970749011366,
-    "turnover": 1.4662976365037579,
-    "n_months": 47
+    "max_dd": -0.29578201030402074,
+    "ann_vol": 0.08984667309192253,
+    "turnover": 1.1286542634475425
    },
    "live": {
     "status": "not started"
@@ -186,29 +137,20 @@
   },
   {
    "name": "value_trend",
+   "family": "value",
+   "variant_of": null,
    "title": "Value factor spread (timed)",
-   "gate_v3_label": "passed",
-   "backtest_in_sample": {
-    "start": "2001-06-04",
-    "sharpe": 0.43125252539445574,
+   "citation": "Fama-French 1992; Asness-Moskowitz-Pedersen 2013",
+   "walk_forward": {
+    "first_bar": "2001-06-04",
+    "sharpe": 0.3629441611996566,
     "ci": [
-     0.021859492584872665,
-     0.8645492587271159
+     -0.007447448275262726,
+     0.7379746633269834
     ],
-    "max_dd": -0.1007424026647108,
-    "ann_vol": 0.03838193736014127
-   },
-   "holdout_2023plus_partially_contaminated": {
-    "sharpe": 0.32203758085623096,
-    "ci": [
-     -0.432332610124292,
-     1.0349329609857723
-    ],
-    "ann_return": 0.02123298346902991,
-    "ann_vol": 0.07343760720845607,
-    "max_dd": -0.0919052172589846,
-    "turnover": 2.2529127183459146,
-    "n_months": 47
+    "max_dd": -0.10074145312077343,
+    "ann_vol": 0.045673997931744724,
+    "turnover": 2.737915671268935
    },
    "live": {
     "status": "not started"
@@ -216,29 +158,20 @@
   },
   {
    "name": "size_trend",
+   "family": "value",
+   "variant_of": null,
    "title": "Size factor (timed)",
-   "gate_v3_label": "passed",
-   "backtest_in_sample": {
-    "start": "2001-06-04",
-    "sharpe": 0.05713577204183744,
+   "citation": "Banz 1981; Fama-French 1993",
+   "walk_forward": {
+    "first_bar": "2001-06-04",
+    "sharpe": -0.13001990540453162,
     "ci": [
-     -0.32250935420993754,
-     0.4332119212384145
+     -0.5109924833984817,
+     0.255422809031235
     ],
-    "max_dd": -0.1941831539165304,
-    "ann_vol": 0.046488233528073755
-   },
-   "holdout_2023plus_partially_contaminated": {
-    "sharpe": -0.6418280521091645,
-    "ci": [
-     -1.4822662591498208,
-     0.22722495266123202
-    ],
-    "ann_return": -0.03765028358815392,
-    "ann_vol": 0.05718003095690217,
-    "max_dd": -0.146918569219456,
-    "turnover": 5.588709677419355,
-    "n_months": 47
+    "max_dd": -0.19418315391653007,
+    "ann_vol": 0.04658012630951579,
+    "turnover": 3.8986532534103993
    },
    "live": {
     "status": "not started"
@@ -246,29 +179,20 @@
   },
   {
    "name": "vix_carry",
+   "family": "volatility",
+   "variant_of": null,
    "title": "Volatility risk premium (VIX carry)",
-   "gate_v3_label": "passed",
-   "backtest_in_sample": {
-    "start": "2011-12-20",
-    "sharpe": 0.5207444792409867,
+   "citation": "Carr-Wu 2009; Bollerslev-Tauchen-Zhou 2009",
+   "walk_forward": {
+    "first_bar": "2011-12-20",
+    "sharpe": 0.44580998848725084,
     "ci": [
-     0.00890431268694141,
-     1.0164021166221846
+     -0.040692196403387615,
+     0.8934449529426027
     ],
     "max_dd": -0.12838508250438851,
-    "ann_vol": 0.08344517978060687
-   },
-   "holdout_2023plus_partially_contaminated": {
-    "sharpe": 0.1354221055516815,
-    "ci": [
-     -1.0771735449324573,
-     1.4181334375734551
-    ],
-    "ann_return": 0.005307870359457567,
-    "ann_vol": 0.04714160519608822,
-    "max_dd": -0.1273526832527737,
-    "turnover": 4.382056451612903,
-    "n_months": 47
+    "ann_vol": 0.0756381834683137,
+    "turnover": 3.8356094193795385
    },
    "live": {
     "status": "not started"
@@ -276,29 +200,20 @@
   },
   {
    "name": "tail_hedge",
+   "family": "volatility",
+   "variant_of": null,
    "title": "Tail hedge / long volatility",
-   "gate_v3_label": "failed",
-   "backtest_in_sample": {
-    "start": "2011-03-02",
-    "sharpe": -0.6178331271996685,
+   "citation": "Bhansali 2014; Taleb 2012",
+   "walk_forward": {
+    "first_bar": "2011-03-02",
+    "sharpe": -0.66168658699967,
     "ci": [
-     -1.3499822936415196,
-     -0.06629366980523244
+     -1.2750920510374988,
+     -0.14844918654529832
     ],
-    "max_dd": -0.4431843032994812,
-    "ann_vol": 0.06788756790960478
-   },
-   "holdout_2023plus_partially_contaminated": {
-    "sharpe": -0.8767489058687834,
-    "ci": [
-     -2.024434057475416,
-     0.05391188662478074
-    ],
-    "ann_return": -0.04214984379278219,
-    "ann_vol": 0.04775480476908962,
-    "max_dd": -0.17732607777142684,
-    "turnover": 0.019989886880604272,
-    "n_months": 47
+    "max_dd": -0.5419222468369488,
+    "ann_vol": 0.06336040881728344,
+    "turnover": 0.012087374874210178
    },
    "live": {
     "status": "not started"
@@ -306,29 +221,20 @@
   },
   {
    "name": "risk_parity",
+   "family": "defensive",
+   "variant_of": null,
    "title": "Risk parity",
-   "gate_v3_label": "failed",
-   "backtest_in_sample": {
-    "start": "2001-01-03",
-    "sharpe": 0.5554661568236161,
+   "citation": "Qian 2005; Asness-Frazzini-Pedersen 2012",
+   "walk_forward": {
+    "first_bar": "2001-01-03",
+    "sharpe": 0.5690291154711483,
     "ci": [
-     0.07225811149815019,
-     1.0642519620069841
+     0.14272443787395853,
+     1.0256150760564962
     ],
-    "max_dd": -0.23144928864347147,
-    "ann_vol": 0.08775953519051057
-   },
-   "holdout_2023plus_partially_contaminated": {
-    "sharpe": 0.35671390693572386,
-    "ci": [
-     -0.4312837110449476,
-     1.2934193811425876
-    ],
-    "ann_return": 0.030252006501989337,
-    "ann_vol": 0.09645525535016725,
-    "max_dd": -0.11538355126987299,
-    "turnover": 1.6415049428355841,
-    "n_months": 47
+    "max_dd": -0.21832672830761302,
+    "ann_vol": 0.08843142028784734,
+    "turnover": 1.669850464095846
    },
    "live": {
     "status": "not started"
@@ -336,29 +242,20 @@
   },
   {
    "name": "faber_gtaa",
+   "family": "tactical",
+   "variant_of": null,
    "title": "Tactical asset allocation (GTAA)",
-   "gate_v3_label": "passed",
-   "backtest_in_sample": {
-    "start": "2007-01-04",
-    "sharpe": 0.45165220841668274,
+   "citation": "Faber 2007",
+   "walk_forward": {
+    "first_bar": "2007-01-04",
+    "sharpe": 0.3772941152074847,
     "ci": [
-     -0.059185666906559534,
-     0.9744187250665058
+     -0.05101898647585398,
+     0.8067494296912737
     ],
     "max_dd": -0.20104549294388985,
-    "ann_vol": 0.08716923828338993
-   },
-   "holdout_2023plus_partially_contaminated": {
-    "sharpe": 0.10389151729269881,
-    "ci": [
-     -0.6886563248827021,
-     1.1145052185628657
-    ],
-    "ann_return": 0.005419485592173423,
-    "ann_vol": 0.09727229928548334,
-    "max_dd": -0.10387050858996194,
-    "turnover": 4.745404938334595,
-    "n_months": 47
+    "ann_vol": 0.08909561896305059,
+    "turnover": 3.865348649952657
    },
    "live": {
     "status": "not started"
@@ -366,29 +263,20 @@
   },
   {
    "name": "tom_seasonality",
+   "family": "seasonality",
+   "variant_of": null,
    "title": "Turn-of-month seasonality",
-   "gate_v3_label": "passed",
-   "backtest_in_sample": {
-    "start": "2000-03-02",
-    "sharpe": 0.2973366851598998,
+   "citation": "Ariel 1987; Lakonishok-Smidt 1988",
+   "walk_forward": {
+    "first_bar": "2000-03-02",
+    "sharpe": 0.2959544787136312,
     "ci": [
-     -0.0783638841967901,
-     0.6988921981562574
+     -0.060061281505702994,
+     0.6758168471893964
     ],
-    "max_dd": -0.0912178741657873,
-    "ann_vol": 0.036402291807993405
-   },
-   "holdout_2023plus_partially_contaminated": {
-    "sharpe": 0.36464784710781467,
-    "ci": [
-     -0.477837318526355,
-     1.5174471408613304
-    ],
-    "ann_return": 0.01224919952301562,
-    "ann_vol": 0.0350578011933884,
-    "max_dd": -0.05844404426454963,
-    "turnover": 12.066532258064516,
-    "n_months": 47
+    "max_dd": -0.06364618096484065,
+    "ann_vol": 0.033443038712734754,
+    "turnover": 12.005753686080896
    },
    "live": {
     "status": "not started"
@@ -396,29 +284,20 @@
   },
   {
    "name": "crypto_trend",
+   "family": "crypto",
+   "variant_of": null,
    "title": "Crypto trend",
-   "gate_v3_label": "passed",
-   "backtest_in_sample": {
-    "start": "2015-10-20",
-    "sharpe": 1.1230861266660372,
+   "citation": "Liu-Tsyvinski 2021; Hurst-Ooi-Pedersen-style rules",
+   "walk_forward": {
+    "first_bar": "2015-10-20",
+    "sharpe": 0.9607270795986019,
     "ci": [
-     0.3501721858957378,
-     1.8504609533834608
+     0.34848535223421184,
+     1.5111340989869786
     ],
     "max_dd": -0.09926437134060173,
-    "ann_vol": 0.0906952428159193
-   },
-   "holdout_2023plus_partially_contaminated": {
-    "sharpe": 0.5800060320585056,
-    "ci": [
-     -0.492492268235114,
-     1.3672806535184703
-    ],
-    "ann_return": 0.031191597425697992,
-    "ann_vol": 0.05557949012692469,
-    "max_dd": -0.057598352854956625,
-    "turnover": 1.3791306513011856,
-    "n_months": 47
+    "ann_vol": 0.08041332622532885,
+    "turnover": 1.0530659641042306
    },
    "live": {
     "status": "not started"
@@ -426,29 +305,944 @@
   },
   {
    "name": "pairs_rev",
+   "family": "relative_value",
+   "variant_of": null,
    "title": "ETF pairs statistical arbitrage",
-   "gate_v3_label": "failed",
-   "backtest_in_sample": {
-    "start": "2001-01-04",
-    "sharpe": -0.16681119851541015,
+   "citation": "Gatev-Goetzmann-Rouwenhorst 2006",
+   "walk_forward": {
+    "first_bar": "2001-01-04",
+    "sharpe": -0.2674108851731787,
     "ci": [
-     -0.5648440531499186,
-     0.2256455443693737
+     -0.6639059213246504,
+     0.13176613862467532
     ],
-    "max_dd": -0.3258821950339058,
-    "ann_vol": 0.08007741138480448
+    "max_dd": -0.4757432522539009,
+    "ann_vol": 0.08088801102393779,
+    "turnover": 13.495201965163984
    },
-   "holdout_2023plus_partially_contaminated": {
-    "sharpe": -0.7529113932870671,
+   "live": {
+    "status": "not started"
+   }
+  },
+  {
+   "name": "dual_mom",
+   "family": "tactical",
+   "variant_of": null,
+   "title": "Dual momentum GEM (SPY/EFA vs cash, else AGG), monthly",
+   "citation": "Round 1-3 research strategy (see docs/research-log.md)",
+   "walk_forward": {
+    "first_bar": "2004-10-04",
+    "sharpe": 0.6020423681449715,
     "ci": [
-     -1.6738981261988468,
-     0.3969096546231628
+     0.18887805151999051,
+     1.0496346235125122
     ],
-    "ann_return": -0.06217619902984994,
-    "ann_vol": 0.08068706747635755,
-    "max_dd": -0.2676699276845993,
-    "turnover": 12.189878040970704,
-    "n_months": 47
+    "max_dd": -0.1368342123571259,
+    "ann_vol": 0.05909103603009007,
+    "turnover": 1.5349444807944983
+   },
+   "live": {
+    "status": "not started"
+   }
+  },
+  {
+   "name": "em_dm_mom",
+   "family": "xs_momentum",
+   "variant_of": null,
+   "title": "EM vs DM relative 12-1 momentum (EEM vs EFA), monthly",
+   "citation": "Round 1-3 research strategy (see docs/research-log.md)",
+   "walk_forward": {
+    "first_bar": "2004-05-04",
+    "sharpe": -0.0036476495623033803,
+    "ci": [
+     -0.38883524091283345,
+     0.3876043644340737
+    ],
+    "max_dd": -0.18484183373675733,
+    "ann_vol": 0.0522274853336334,
+    "turnover": 3.0590152004118596
+   },
+   "live": {
+    "status": "not started"
+   }
+  },
+  {
+   "name": "quality_spread",
+   "family": "defensive",
+   "variant_of": null,
+   "title": "Quality minus market (QUAL vs SPY, beta-neutral), monthly",
+   "citation": "Round 1-3 research strategy (see docs/research-log.md)",
+   "walk_forward": {
+    "first_bar": "2014-08-04",
+    "sharpe": -0.26260917466805755,
+    "ci": [
+     -0.8529052819004588,
+     0.31103471731145405
+    ],
+    "max_dd": -0.08814564077029863,
+    "ann_vol": 0.014474252787968092,
+    "turnover": 2.1583506438228695e-16
+   },
+   "live": {
+    "status": "not started"
+   }
+  },
+  {
+   "name": "gold_real",
+   "family": "macro",
+   "variant_of": null,
+   "title": "Gold long when real yields are falling (63d change in 10y TIPS yield < 0), weekly",
+   "citation": "Round 1-3 research strategy (see docs/research-log.md)",
+   "walk_forward": {
+    "first_bar": "2006-01-31",
+    "sharpe": 0.2608047186650889,
+    "ci": [
+     -0.1825967961993536,
+     0.6788493761618777
+    ],
+    "max_dd": -0.23215084919582363,
+    "ann_vol": 0.0624223522283091,
+    "turnover": 3.2207078930264545
+   },
+   "live": {
+    "status": "not started"
+   }
+  },
+  {
+   "name": "curve_slope",
+   "family": "carry",
+   "variant_of": null,
+   "title": "Curve factor momentum: steepener/flattener on SHY vs IEF (monthly)",
+   "citation": "Round 1-3 research strategy (see docs/research-log.md)",
+   "walk_forward": {
+    "first_bar": "2003-08-04",
+    "sharpe": -0.09581440131211402,
+    "ci": [
+     -0.48334958152368607,
+     0.3054466338899602
+    ],
+    "max_dd": -0.1470310303500889,
+    "ann_vol": 0.02665861732610683,
+    "turnover": 5.078526754690757
+   },
+   "live": {
+    "status": "not started"
+   }
+  },
+  {
+   "name": "credit_trend",
+   "family": "macro",
+   "variant_of": null,
+   "title": "Credit timing: long HYG / short IEF (duration hedge) when HYG > 10m SMA, monthly",
+   "citation": "Round 1-3 research strategy (see docs/research-log.md)",
+   "walk_forward": {
+    "first_bar": "2008-05-02",
+    "sharpe": 0.22515473583357465,
+    "ci": [
+     -0.2788828803136085,
+     0.798546391806958
+    ],
+    "max_dd": -0.13651102017945582,
+    "ann_vol": 0.03722089310451497,
+    "turnover": 1.3362810062106112
+   },
+   "live": {
+    "status": "not started"
+   }
+  },
+  {
+   "name": "crypto_xs",
+   "family": "crypto",
+   "variant_of": null,
+   "title": "Cross-sectional crypto momentum (28d, long 2 / short 2, weekly)",
+   "citation": "Round 1-3 research strategy (see docs/research-log.md)",
+   "walk_forward": {
+    "first_bar": "2018-04-10",
+    "sharpe": -0.11899873681329241,
+    "ci": [
+     -0.8425710978134365,
+     0.537820760789772
+    ],
+    "max_dd": -0.3096304428215355,
+    "ann_vol": 0.13917143788143305,
+    "turnover": 15.50420829708026
+   },
+   "live": {
+    "status": "not started"
+   }
+  },
+  {
+   "name": "st_reversal",
+   "family": "relative_value",
+   "variant_of": null,
+   "title": "Short-term cross-asset reversal (weekly, within class)",
+   "citation": "Round 1-3 research strategy (see docs/research-log.md)",
+   "walk_forward": {
+    "first_bar": "2001-01-03",
+    "sharpe": -0.9381446979106128,
+    "ci": [
+     -1.3606444665293476,
+     -0.5626585440647837
+    ],
+    "max_dd": -0.8562283686052724,
+    "ann_vol": 0.08511954524850204,
+    "turnover": 175.04438583400636
+   },
+   "live": {
+    "status": "not started"
+   }
+  },
+  {
+   "name": "tsmom_12m",
+   "family": "trend",
+   "variant_of": null,
+   "title": "Time-series momentum, sign of 12-month return, equal risk per asset (monthly)",
+   "citation": "Moskowitz-Ooi-Pedersen 2012",
+   "walk_forward": {
+    "first_bar": "2001-02-02",
+    "sharpe": 0.34961060475466843,
+    "ci": [
+     -0.006446772829641963,
+     0.7153865035577279
+    ],
+    "max_dd": -0.17975283565192013,
+    "ann_vol": 0.08605073764342143,
+    "turnover": 8.757862271845854
+   },
+   "live": {
+    "status": "not started"
+   }
+  },
+  {
+   "name": "trend_equity",
+   "family": "trend",
+   "variant_of": "tsmom_12m",
+   "title": "12-month time-series momentum, equities only",
+   "citation": "Moskowitz-Ooi-Pedersen 2012",
+   "walk_forward": {
+    "first_bar": "2001-02-02",
+    "sharpe": 0.26598804290041705,
+    "ci": [
+     -0.13675800222114107,
+     0.693788094552626
+    ],
+    "max_dd": -0.4064276290781872,
+    "ann_vol": 0.09344597562594928,
+    "turnover": 5.728954797405827
+   },
+   "live": {
+    "status": "not started"
+   }
+  },
+  {
+   "name": "trend_bonds",
+   "family": "trend",
+   "variant_of": "tsmom_12m",
+   "title": "12-month time-series momentum, bonds only",
+   "citation": "Moskowitz-Ooi-Pedersen 2012",
+   "walk_forward": {
+    "first_bar": "2003-08-04",
+    "sharpe": 0.0050259256276967085,
+    "ci": [
+     -0.3943098189523064,
+     0.4185366138482832
+    ],
+    "max_dd": -0.16381509380956416,
+    "ann_vol": 0.04418814316066955,
+    "turnover": 6.383047777124688
+   },
+   "live": {
+    "status": "not started"
+   }
+  },
+  {
+   "name": "trend_commodity",
+   "family": "trend",
+   "variant_of": "tsmom_12m",
+   "title": "12-month time-series momentum, commodities only",
+   "citation": "Moskowitz-Ooi-Pedersen 2012",
+   "walk_forward": {
+    "first_bar": "2005-12-02",
+    "sharpe": 0.2842726204462937,
+    "ci": [
+     -0.14743082729351195,
+     0.7069039354811105
+    ],
+    "max_dd": -0.22374635911769902,
+    "ann_vol": 0.10043179558796195,
+    "turnover": 5.001778838557577
+   },
+   "live": {
+    "status": "not started"
+   }
+  },
+  {
+   "name": "trend_fx",
+   "family": "trend",
+   "variant_of": "tsmom_12m",
+   "title": "12-month time-series momentum, currencies only",
+   "citation": "Moskowitz-Ooi-Pedersen 2012",
+   "walk_forward": {
+    "first_bar": "2007-01-04",
+    "sharpe": -0.19301393077871545,
+    "ci": [
+     -0.5727070124343576,
+     0.1746508458037149
+    ],
+    "max_dd": -0.4067418071448703,
+    "ann_vol": 0.07939715839308702,
+    "turnover": 10.424634515883316
+   },
+   "live": {
+    "status": "not started"
+   }
+  },
+  {
+   "name": "donchian_breakout",
+   "family": "trend",
+   "variant_of": null,
+   "title": "Donchian 100-day channel breakout, long/short, weekly",
+   "citation": "Donchian 1960s; Faith 2007 (Turtle rules)",
+   "walk_forward": {
+    "first_bar": "2001-01-03",
+    "sharpe": 0.13905492234802738,
+    "ci": [
+     -0.23780912704092674,
+     0.5268753912264759
+    ],
+    "max_dd": -0.24895699781707215,
+    "ann_vol": 0.08281918473723525,
+    "turnover": 14.02184518676034
+   },
+   "live": {
+    "status": "not started"
+   }
+  },
+  {
+   "name": "ma_crossover",
+   "family": "trend",
+   "variant_of": null,
+   "title": "SMA 50/200 crossover, long/short, weekly",
+   "citation": "Brock-Lakonishok-LeBaron 1992",
+   "walk_forward": {
+    "first_bar": "2001-01-03",
+    "sharpe": 0.13374184995648913,
+    "ci": [
+     -0.2593909687444682,
+     0.5486765322813051
+    ],
+    "max_dd": -0.3186103037885428,
+    "ann_vol": 0.087321314484599,
+    "turnover": 12.770259563005439
+   },
+   "live": {
+    "status": "not started"
+   }
+  },
+  {
+   "name": "macd_trend",
+   "family": "trend",
+   "variant_of": null,
+   "title": "MACD (8,24)/(16,48)/(32,96) average sign, long/short, weekly",
+   "citation": "Baz et al. 2015 (Man AHL)",
+   "walk_forward": {
+    "first_bar": "2001-01-03",
+    "sharpe": 0.15205479536562802,
+    "ci": [
+     -0.1939033990259701,
+     0.5145458543271021
+    ],
+    "max_dd": -0.27033831287039145,
+    "ann_vol": 0.08827311949679151,
+    "turnover": 36.52862437554419
+   },
+   "live": {
+    "status": "not started"
+   }
+  },
+  {
+   "name": "country_mom",
+   "family": "xs_momentum",
+   "variant_of": null,
+   "title": "Country equity momentum, 22 country ETFs, 12-1, long 4 / short 4 (monthly)",
+   "citation": "Asness-Moskowitz-Pedersen 2013; Rouwenhorst 1998",
+   "walk_forward": {
+    "first_bar": "2001-02-02",
+    "sharpe": -0.12797002482412134,
+    "ci": [
+     -0.5414625857831667,
+     0.2708003624114611
+    ],
+    "max_dd": -0.4958295399717425,
+    "ann_vol": 0.09681512049292564,
+    "turnover": 12.779974497173345
+   },
+   "live": {
+    "status": "not started"
+   }
+  },
+  {
+   "name": "asset_class_mom",
+   "family": "xs_momentum",
+   "variant_of": null,
+   "title": "Cross-asset momentum within equity, bond, commodity and FX classes, top/bottom third (monthly)",
+   "citation": "Asness-Moskowitz-Pedersen 2013",
+   "walk_forward": {
+    "first_bar": "2001-02-02",
+    "sharpe": 0.15472625426423237,
+    "ci": [
+     -0.2665776349812378,
+     0.5883879516627203
+    ],
+    "max_dd": -0.3092375825501176,
+    "ann_vol": 0.0983196770334808,
+    "turnover": 13.736463417507077
+   },
+   "live": {
+    "status": "not started"
+   }
+  },
+  {
+   "name": "factor_mom",
+   "family": "xs_momentum",
+   "variant_of": null,
+   "title": "Factor momentum, 12 style ETFs, 12-1, long 3 / short 3 (monthly)",
+   "citation": "Ehsani-Linnainmaa 2022; Arnott et al. 2023",
+   "walk_forward": {
+    "first_bar": "2002-09-04",
+    "sharpe": 0.021983010483983274,
+    "ci": [
+     -0.40507363096849375,
+     0.4254056194804802
+    ],
+    "max_dd": -0.3660095771509637,
+    "ann_vol": 0.09624495302954156,
+    "turnover": 13.25924924980208
+   },
+   "live": {
+    "status": "not started"
+   }
+  },
+  {
+   "name": "residual_mom",
+   "family": "xs_momentum",
+   "variant_of": null,
+   "title": "Residual (market-neutral) sector momentum, 12-1, long 3 / short 3 (monthly)",
+   "citation": "Blitz-Huij-Martens 2011",
+   "walk_forward": {
+    "first_bar": "2001-09-05",
+    "sharpe": -0.030003037079977982,
+    "ci": [
+     -0.44179241748395576,
+     0.38081621830664875
+    ],
+    "max_dd": -0.39747546124680877,
+    "ann_vol": 0.10333649913940135,
+    "turnover": 11.536479146254269
+   },
+   "live": {
+    "status": "not started"
+   }
+  },
+  {
+   "name": "bond_mom",
+   "family": "xs_momentum",
+   "variant_of": null,
+   "title": "Bond momentum, 11 bond ETFs, 12-1, long 3 / short 3 (monthly)",
+   "citation": "Asness-Moskowitz-Pedersen 2013",
+   "walk_forward": {
+    "first_bar": "2005-01-04",
+    "sharpe": -0.13483800503514232,
+    "ci": [
+     -0.5801913906657193,
+     0.27638612718231853
+    ],
+    "max_dd": -0.375336083938137,
+    "ann_vol": 0.0787644207831883,
+    "turnover": 15.093523108576433
+   },
+   "live": {
+    "status": "not started"
+   }
+  },
+  {
+   "name": "fx_mom",
+   "family": "xs_momentum",
+   "variant_of": null,
+   "title": "Currency momentum, 6 currency ETFs, 12-1, long 2 / short 2 (monthly)",
+   "citation": "Menkhoff-Sarno-Schmeling-Schrimpf 2012",
+   "walk_forward": {
+    "first_bar": "2007-07-03",
+    "sharpe": -0.13883515324917028,
+    "ci": [
+     -0.5467367426371321,
+     0.2724930423728648
+    ],
+    "max_dd": -0.32431607049152456,
+    "ann_vol": 0.06941177024825645,
+    "turnover": 10.148991467718405
+   },
+   "live": {
+    "status": "not started"
+   }
+  },
+  {
+   "name": "country_value",
+   "family": "value",
+   "variant_of": null,
+   "title": "Country value proxy: long-term reversal (return from t-60m to t-12m), long 4 / short 4",
+   "citation": "De Bondt-Thaler 1985; Asness-Moskowitz-Pedersen 2013 (5y reversal proxy)",
+   "walk_forward": {
+    "first_bar": "2005-02-02",
+    "sharpe": -0.3417098671375839,
+    "ci": [
+     -0.8090800702825374,
+     0.0788544584353454
+    ],
+    "max_dd": -0.6749597266830075,
+    "ann_vol": 0.10266297335934241,
+    "turnover": 8.264267788491779
+   },
+   "live": {
+    "status": "not started"
+   }
+  },
+  {
+   "name": "fx_value",
+   "family": "value",
+   "variant_of": null,
+   "title": "Currency value proxy: 5-year reversal, long 2 / short 2",
+   "citation": "Asness-Moskowitz-Pedersen 2013",
+   "walk_forward": {
+    "first_bar": "2011-07-05",
+    "sharpe": -0.05902181424687996,
+    "ci": [
+     -0.5549355684357496,
+     0.4322626179123771
+    ],
+    "max_dd": -0.2418868777797758,
+    "ann_vol": 0.06292420906690811,
+    "turnover": 6.587921802305622
+   },
+   "live": {
+    "status": "not started"
+   }
+  },
+  {
+   "name": "cmdty_value",
+   "family": "value",
+   "variant_of": null,
+   "title": "Commodity value proxy: 5-year reversal, long 2 / short 2",
+   "citation": "Asness-Moskowitz-Pedersen 2013",
+   "walk_forward": {
+    "first_bar": "2011-05-03",
+    "sharpe": -0.020122315900758046,
+    "ci": [
+     -0.579610400182821,
+     0.5387856775754855
+    ],
+    "max_dd": -0.34781707797531614,
+    "ann_vol": 0.11192400236231734,
+    "turnover": 3.10799599339894
+   },
+   "live": {
+    "status": "not started"
+   }
+  },
+  {
+   "name": "sector_value",
+   "family": "value",
+   "variant_of": null,
+   "title": "Sector value proxy: 5-year reversal (De Bondt-Thaler), long 3 / short 3",
+   "citation": "De Bondt-Thaler 1985",
+   "walk_forward": {
+    "first_bar": "2005-02-02",
+    "sharpe": -0.5607350262700899,
+    "ci": [
+     -1.0343782481827954,
+     -0.09067644603958087
+    ],
+    "max_dd": -0.7775981175058368,
+    "ann_vol": 0.09447753985381106,
+    "turnover": 8.892571130619311
+   },
+   "live": {
+    "status": "not started"
+   }
+  },
+  {
+   "name": "min_variance",
+   "family": "defensive",
+   "variant_of": null,
+   "title": "Long-only minimum variance over 10 broad ETFs, 252d covariance (monthly)",
+   "citation": "Clarke-de Silva-Thorley 2006",
+   "walk_forward": {
+    "first_bar": "2003-08-04",
+    "sharpe": 0.4578459595021038,
+    "ci": [
+     0.033590945932489465,
+     0.9319193183204252
+    ],
+    "max_dd": -0.21888850892671208,
+    "ann_vol": 0.07321437892793381,
+    "turnover": 1.613914731525425
+   },
+   "live": {
+    "status": "not started"
+   }
+  },
+  {
+   "name": "bab_country",
+   "family": "defensive",
+   "variant_of": null,
+   "title": "BAB on 22 country ETFs (beta to SPY, 252d), beta-neutral (monthly)",
+   "citation": "Frazzini-Pedersen 2014",
+   "walk_forward": {
+    "first_bar": "2001-01-03",
+    "sharpe": -0.031419886676367484,
+    "ci": [
+     -0.46369447352947785,
+     0.37925764672553636
+    ],
+    "max_dd": -0.48280166372463096,
+    "ann_vol": 0.10270676952936661,
+    "turnover": 5.721424186507061
+   },
+   "live": {
+    "status": "not started"
+   }
+  },
+  {
+   "name": "low_vol_sector",
+   "family": "defensive",
+   "variant_of": null,
+   "title": "Low-volatility anomaly: long 3 lowest-vol sectors, short 3 highest (252d vol, monthly)",
+   "citation": "Ang-Hodrick-Xing-Zhang 2006; Baker-Bradley-Wurgler 2011",
+   "walk_forward": {
+    "first_bar": "2001-01-03",
+    "sharpe": -0.04334059087563845,
+    "ci": [
+     -0.43885056809479,
+     0.3377877650069782
+    ],
+    "max_dd": -0.3860381916886453,
+    "ann_vol": 0.1048560237259593,
+    "turnover": 4.72718544312099
+   },
+   "live": {
+    "status": "not started"
+   }
+  },
+  {
+   "name": "vol_managed_spy",
+   "family": "volatility",
+   "variant_of": null,
+   "title": "Volatility-managed S&P 500 (10% / 21d realised vol, cap 2x, monthly)",
+   "citation": "Moreira-Muir 2017",
+   "walk_forward": {
+    "first_bar": "2001-01-03",
+    "sharpe": 0.713575309656384,
+    "ci": [
+     0.29076351398086303,
+     1.1735866448592087
+    ],
+    "max_dd": -0.1902221443002745,
+    "ann_vol": 0.057474799704165386,
+    "turnover": 0.5603193423350963
+   },
+   "live": {
+    "status": "not started"
+   }
+  },
+  {
+   "name": "vrp_term_structure",
+   "family": "volatility",
+   "variant_of": null,
+   "title": "Long SPY when the VIX curve is in contango (VIX3M > VIX), weekly",
+   "citation": "Carr-Wu 2009; Simon-Campasano 2014",
+   "walk_forward": {
+    "first_bar": "2009-09-22",
+    "sharpe": 0.7010399393849724,
+    "ci": [
+     0.30228394847415957,
+     1.1720950518100535
+    ],
+    "max_dd": -0.10155944853586629,
+    "ann_vol": 0.065419211425368,
+    "turnover": 2.067642579545427
+   },
+   "live": {
+    "status": "not started"
+   }
+  },
+  {
+   "name": "halloween",
+   "family": "seasonality",
+   "variant_of": null,
+   "title": "Long SPY from end-October to end-April (Halloween indicator), monthly",
+   "citation": "Bouman-Jacobsen 2002",
+   "walk_forward": {
+    "first_bar": "2001-01-03",
+    "sharpe": 0.570077426437702,
+    "ci": [
+     0.1545860349596505,
+     1.017469849765251
+    ],
+    "max_dd": -0.12200656562797574,
+    "ann_vol": 0.04646837877819913,
+    "turnover": 1.0187358082703544
+   },
+   "live": {
+    "status": "not started"
+   }
+  },
+  {
+   "name": "pre_holiday",
+   "family": "seasonality",
+   "variant_of": null,
+   "title": "Long SPY on the trading day before NYSE holidays",
+   "citation": "Ariel 1990; Lakonishok-Smidt 1988",
+   "walk_forward": {
+    "first_bar": "2001-01-16",
+    "sharpe": -0.07188417701181156,
+    "ci": [
+     -0.44036379286272015,
+     0.28068537788731995
+    ],
+    "max_dd": -0.07660440525351231,
+    "ann_vol": 0.015815461182125852,
+    "turnover": 9.1501042390549
+   },
+   "live": {
+    "status": "not started"
+   }
+  },
+  {
+   "name": "january_size",
+   "family": "seasonality",
+   "variant_of": null,
+   "title": "January small-cap effect: long IWM / short SPY during January (Keim 1983)",
+   "citation": "Keim 1983",
+   "walk_forward": {
+    "first_bar": "2002-01-03",
+    "sharpe": 0.007052026340839016,
+    "ci": [
+     -0.41347881278395704,
+     0.41861923285828756
+    ],
+    "max_dd": -0.0472244148956652,
+    "ann_vol": 0.014808804250046192,
+    "turnover": 1.9701181375955523
+   },
+   "live": {
+    "status": "not started"
+   }
+  },
+  {
+   "name": "sell_in_may_sectors",
+   "family": "seasonality",
+   "variant_of": null,
+   "title": "Nov-Apr long cyclical (XLY,XLI,XLB,XLK) / short defensive (XLP,XLU,XLV) sectors",
+   "citation": "Jacobsen-Visaltanachoti 2009",
+   "walk_forward": {
+    "first_bar": "2001-01-03",
+    "sharpe": 0.15339113129940937,
+    "ci": [
+     -0.23721232599506234,
+     0.5362562477500546
+    ],
+    "max_dd": -0.22523455049611418,
+    "ann_vol": 0.09940598300345704,
+    "turnover": 6.201166432076482
+   },
+   "live": {
+    "status": "not started"
+   }
+  },
+  {
+   "name": "santa_claus",
+   "family": "seasonality",
+   "variant_of": null,
+   "title": "Long SPY over the last 5 trading days of December and first 2 of January",
+   "citation": "Hirsch (Stock Trader's Almanac); Ariel 1987",
+   "walk_forward": {
+    "first_bar": "2000-12-26",
+    "sharpe": 0.1062426425960463,
+    "ci": [
+     -0.36294192831345845,
+     0.4785783111798986
+    ],
+    "max_dd": -0.04703157806383629,
+    "ann_vol": 0.013624843493214052,
+    "turnover": 0.9631688672689367
+   },
+   "live": {
+    "status": "not started"
+   }
+  },
+  {
+   "name": "paa",
+   "family": "tactical",
+   "variant_of": null,
+   "title": "Protective Asset Allocation (12 assets, momentum = price/SMA12 - 1, top 6, a=1)",
+   "citation": "Keller-Keuning 2016",
+   "walk_forward": {
+    "first_bar": "2008-05-02",
+    "sharpe": 0.7781801898045,
+    "ci": [
+     0.33860598412182613,
+     1.219866055394793
+    ],
+    "max_dd": -0.2100216112685659,
+    "ann_vol": 0.08056686772559701,
+    "turnover": 5.144799441860799
+   },
+   "live": {
+    "status": "not started"
+   }
+  },
+  {
+   "name": "daa",
+   "family": "tactical",
+   "variant_of": null,
+   "title": "Defensive Asset Allocation (canary EEM+AGG, 13612W momentum, top 6 of 12)",
+   "citation": "Keller-Keuning 2018",
+   "walk_forward": {
+    "first_bar": "2008-05-02",
+    "sharpe": 0.5670362248803019,
+    "ci": [
+     0.04893116793391437,
+     1.0972195731128414
+    ],
+    "max_dd": -0.24589415859653396,
+    "ann_vol": 0.08801688657737004,
+    "turnover": 11.230681841051716
+   },
+   "live": {
+    "status": "not started"
+   }
+  },
+  {
+   "name": "vaa",
+   "family": "tactical",
+   "variant_of": null,
+   "title": "Vigilant Asset Allocation G4 (SPY/EFA/EEM/AGG vs LQD/IEF/SHY, 13612W)",
+   "citation": "Keller-Keuning 2017",
+   "walk_forward": {
+    "first_bar": "2004-10-04",
+    "sharpe": 0.7158958049088369,
+    "ci": [
+     0.31536831875268817,
+     1.1183692097612046
+    ],
+    "max_dd": -0.1272217671460656,
+    "ann_vol": 0.0505346718985589,
+    "turnover": 6.856137743605351
+   },
+   "live": {
+    "status": "not started"
+   }
+  },
+  {
+   "name": "permanent_portfolio",
+   "family": "tactical",
+   "variant_of": null,
+   "title": "Permanent Portfolio 25% SPY / TLT / GLD / SHY, monthly rebalanced (Browne 1981)",
+   "citation": "Browne 1981",
+   "walk_forward": {
+    "first_bar": "2005-12-02",
+    "sharpe": 0.7735080681214632,
+    "ci": [
+     0.34483948761381156,
+     1.2216703461506129
+    ],
+    "max_dd": -0.22019921771360063,
+    "ann_vol": 0.08959724807620358,
+    "turnover": 1.0027347536702644
+   },
+   "live": {
+    "status": "not started"
+   }
+  },
+  {
+   "name": "all_weather",
+   "family": "tactical",
+   "variant_of": null,
+   "title": "All-weather style fixed weights 30% SPY / 40% TLT / 15% IEF / 7.5% GLD / 7.5% DBC (Dalio-style, published allocation)",
+   "citation": "Published retail all-seasons allocation (Dalio-style)",
+   "walk_forward": {
+    "first_bar": "2007-03-02",
+    "sharpe": 0.6106747872527115,
+    "ci": [
+     0.1604620724927477,
+     1.1217478723255458
+    ],
+    "max_dd": -0.24766409890812113,
+    "ann_vol": 0.09227415784846171,
+    "turnover": 1.5390171546671114
+   },
+   "live": {
+    "status": "not started"
+   }
+  },
+  {
+   "name": "classic_6040",
+   "family": "tactical",
+   "variant_of": null,
+   "title": "Classic 60/40 SPY/AGG, monthly rebalanced",
+   "citation": "Static benchmark",
+   "walk_forward": {
+    "first_bar": "2004-10-04",
+    "sharpe": 0.7028787558063415,
+    "ci": [
+     0.25471402740840854,
+     1.1572606303406023
+    ],
+    "max_dd": -0.17803209307809265,
+    "ann_vol": 0.0653938316043045,
+    "turnover": 0.7200149206996914
+   },
+   "live": {
+    "status": "not started"
+   }
+  },
+  {
+   "name": "sector_pairs",
+   "family": "relative_value",
+   "variant_of": null,
+   "title": "Mean reversion on 5 fixed sector pairs (z>2 entry, exit at 0), weekly",
+   "citation": "Gatev-Goetzmann-Rouwenhorst 2006",
+   "walk_forward": {
+    "first_bar": "2001-01-03",
+    "sharpe": 0.1925553384266516,
+    "ci": [
+     -0.15967955365630299,
+     0.5553053560891263
+    ],
+    "max_dd": -0.19982309893003247,
+    "ann_vol": 0.08901260172439134,
+    "turnover": 10.110448623731113
+   },
+   "live": {
+    "status": "not started"
+   }
+  },
+  {
+   "name": "yc_equity_timing",
+   "family": "macro",
+   "variant_of": null,
+   "title": "SPY unless the 10y-3m Treasury curve is inverted, then IEF (monthly)",
+   "citation": "Estrella-Mishkin 1998",
+   "walk_forward": {
+    "first_bar": "2003-08-04",
+    "sharpe": 0.5404917752659755,
+    "ci": [
+     0.12216620805415927,
+     0.992089558926424
+    ],
+    "max_dd": -0.19254323093767511,
+    "ann_vol": 0.05673433712154517,
+    "turnover": 0.9458879405005151
    },
    "live": {
     "status": "not started"
@@ -458,34 +1252,19 @@
  "combiners": [
   {
    "name": "EW",
-   "backtest_in_sample": {
-    "sharpe": 0.6553742179823232,
+   "walk_forward": {
+    "sharpe": 0.6317241460706695,
     "ci": [
-     0.2545511361283207,
-     1.0790870113848017
+     0.29488340076502056,
+     0.9850732167866091
     ],
-    "max_dd": -0.0664728624100469,
-    "turnover": 19.971445775470293,
-    "enb": 5.219586667865838,
-    "sharpe_2x_cost": 0.5240254018394437,
+    "max_dd": -0.10645138956732692,
+    "turnover": 18.660438312139792,
+    "enb": 1.9205175614052268,
+    "sharpe_2x_cost": 0.5150166795348777,
     "p_vs_EW": null,
-    "dsr": 0.23059338602283325,
-    "mcs_p": 0.1804,
-    "in_mcs90": true
-   },
-   "holdout_2023plus_partially_contaminated": {
-    "sharpe": -0.34860156529019554,
-    "ci": [
-     -1.2499425446750585,
-     0.5009435244500352
-    ],
-    "ann_return": -0.018846044967960163,
-    "ann_vol": 0.05089158836413651,
-    "max_dd": -0.07898140570067902,
-    "turnover": 17.11622326750888,
-    "n_months": 47,
-    "sharpe_2x_cost": -0.468266762968911,
-    "mcs_p": 0.0604,
+    "dsr": 0.07421571272451405,
+    "mcs_p": 0.0062,
     "in_mcs90": false
    },
    "live": {
@@ -495,36 +1274,19 @@
   },
   {
    "name": "IV",
-   "backtest_in_sample": {
-    "sharpe": 0.5925460311483187,
+   "walk_forward": {
+    "sharpe": 0.5726017202116812,
     "ci": [
-     0.1984596584730293,
-     1.0235007453078955
+     0.22441120680168214,
+     0.9352951834438721
     ],
-    "max_dd": -0.07078899609827294,
-    "turnover": 17.835551280399386,
-    "enb": 6.479825193138955,
-    "sharpe_2x_cost": 0.46541889547957965,
-    "p_vs_EW": 0.2164,
-    "dsr": 0.16376624063691186,
-    "mcs_p": 0.1804,
-    "in_mcs90": true
-   },
-   "holdout_2023plus_partially_contaminated": {
-    "sharpe": -0.36927620016615625,
-    "ci": [
-     -1.3151315341457448,
-     0.496914876306424
-    ],
-    "ann_return": -0.01604391631491786,
-    "ann_vol": 0.04148816386336326,
-    "max_dd": -0.07377738595705463,
-    "turnover": 13.955157521959782,
-    "n_months": 47,
-    "sharpe_2x_cost": -0.4904206485866825,
-    "diff_vs_EW": -0.020674634875960718,
-    "p_vs_EW": 0.7624,
-    "mcs_p": 0.0604,
+    "max_dd": -0.07957456842777588,
+    "turnover": 18.658296743356267,
+    "enb": 2.564917320376986,
+    "sharpe_2x_cost": 0.43363816374297937,
+    "p_vs_EW": 0.0566,
+    "dsr": 0.04248247142958103,
+    "mcs_p": 0.001,
     "in_mcs90": false
    },
    "live": {
@@ -534,76 +1296,42 @@
   },
   {
    "name": "ERC",
-   "backtest_in_sample": {
-    "sharpe": 0.5830089176080506,
+   "walk_forward": {
+    "sharpe": 0.4323276151076241,
     "ci": [
-     0.1869573189445211,
-     1.0135747683418825
+     0.0704368828002643,
+     0.8072026070497006
     ],
-    "max_dd": -0.06962061812199194,
-    "turnover": 17.883822959868546,
-    "enb": 6.88912144794656,
-    "sharpe_2x_cost": 0.4453798475513893,
-    "p_vs_EW": 0.2764,
-    "dsr": 0.15488152264238558,
-    "mcs_p": 0.1804,
-    "in_mcs90": true
-   },
-   "holdout_2023plus_partially_contaminated": {
-    "sharpe": -0.42527667142596465,
-    "ci": [
-     -1.4030058228767037,
-     0.4809005982748582
-    ],
-    "ann_return": -0.01708204789772616,
-    "ann_vol": 0.03875630461214831,
-    "max_dd": -0.08628497993567885,
-    "turnover": 13.163899937529953,
-    "n_months": 47,
-    "sharpe_2x_cost": -0.5539482543643731,
-    "diff_vs_EW": -0.07667510613576911,
-    "p_vs_EW": 0.584,
-    "mcs_p": 0.0604,
+    "max_dd": -0.06711652048371375,
+    "turnover": 19.27869397202766,
+    "enb": 8.349047587926657,
+    "sharpe_2x_cost": 0.2270727136081103,
+    "p_vs_EW": 0.0344,
+    "dsr": 0.00824153339053797,
+    "mcs_p": 0.001,
     "in_mcs90": false
    },
    "live": {
     "status": "not started"
    },
-   "flagship": true
+   "flagship": false
   },
   {
    "name": "HRP",
-   "backtest_in_sample": {
-    "sharpe": 0.4625813410898553,
+   "walk_forward": {
+    "sharpe": 0.1887436857773958,
     "ci": [
-     0.06733575527982406,
-     0.9027355680072587
+     -0.19186667953475872,
+     0.5680537393713156
     ],
-    "max_dd": -0.07452041213032756,
-    "turnover": 18.18301129812308,
-    "enb": 7.527495645190071,
-    "sharpe_2x_cost": 0.33039947401475783,
-    "p_vs_EW": 0.0538,
-    "dsr": 0.069969073549962,
-    "mcs_p": 0.084,
+    "max_dd": -0.11248790935830333,
+    "turnover": 20.493172580610462,
+    "enb": 14.175808543314835,
+    "sharpe_2x_cost": -0.05922136724004933,
+    "p_vs_EW": 0.008,
+    "dsr": 0.00016330454837279714,
+    "mcs_p": 0.001,
     "in_mcs90": false
-   },
-   "holdout_2023plus_partially_contaminated": {
-    "sharpe": -0.2760299792752053,
-    "ci": [
-     -1.1970056011356034,
-     0.5524519323751251
-    ],
-    "ann_return": -0.010805268986478156,
-    "ann_vol": 0.03692547382893663,
-    "max_dd": -0.07310633252201815,
-    "turnover": 12.73551357590709,
-    "n_months": 47,
-    "sharpe_2x_cost": -0.40407860261098016,
-    "diff_vs_EW": 0.07257158601499025,
-    "p_vs_EW": 0.611,
-    "mcs_p": 0.1008,
-    "in_mcs90": true
    },
    "live": {
     "status": "not started"
@@ -612,36 +1340,19 @@
   },
   {
    "name": "NCO",
-   "backtest_in_sample": {
-    "sharpe": 0.5750862648076448,
+   "walk_forward": {
+    "sharpe": 0.5598189231565308,
     "ci": [
-     0.18074935285943253,
-     0.986663214066901
+     0.20944432586817738,
+     0.9224324179194026
     ],
-    "max_dd": -0.07950667393977506,
-    "turnover": 20.44231508400611,
-    "enb": 5.749817257890434,
-    "sharpe_2x_cost": 0.43792578208253363,
-    "p_vs_EW": 0.1154,
-    "dsr": 0.1466057007208446,
-    "mcs_p": 0.1804,
-    "in_mcs90": true
-   },
-   "holdout_2023plus_partially_contaminated": {
-    "sharpe": -0.40138677247985677,
-    "ci": [
-     -1.3247946824463732,
-     0.4497976148185773
-    ],
-    "ann_return": -0.021045363489313407,
-    "ann_vol": 0.0499047145274414,
-    "max_dd": -0.08113583174342287,
-    "turnover": 17.83774673455289,
-    "n_months": 47,
-    "sharpe_2x_cost": -0.528088660731067,
-    "diff_vs_EW": -0.05278520718966123,
-    "p_vs_EW": 0.1522,
-    "mcs_p": 0.0604,
+    "max_dd": -0.1104922234308412,
+    "turnover": 20.575681374976146,
+    "enb": 2.3578697869766683,
+    "sharpe_2x_cost": 0.4195600937877508,
+    "p_vs_EW": 0.0442,
+    "dsr": 0.03812058160535033,
+    "mcs_p": 0.0012,
     "in_mcs90": false
    },
    "live": {
@@ -651,76 +1362,42 @@
   },
   {
    "name": "LW_MV",
-   "backtest_in_sample": {
-    "sharpe": 0.6167604459385239,
+   "walk_forward": {
+    "sharpe": 0.6866740118565393,
     "ci": [
-     0.1890374587233727,
-     1.0418259190644237
+     0.32531249991373323,
+     1.0704400645856773
     ],
-    "max_dd": -0.11301650877852643,
-    "turnover": 25.367805103533282,
-    "enb": 3.7344991955469236,
-    "sharpe_2x_cost": 0.48312097967926415,
-    "p_vs_EW": 0.6692,
-    "dsr": 0.19084847675935807,
-    "mcs_p": 0.1804,
+    "max_dd": -0.20046095841699718,
+    "turnover": 14.321474001451172,
+    "enb": 2.0751882869326423,
+    "sharpe_2x_cost": 0.6250338936390905,
+    "p_vs_EW": 0.5382,
+    "dsr": 0.11902690407527572,
+    "mcs_p": 0.4476,
     "in_mcs90": true
-   },
-   "holdout_2023plus_partially_contaminated": {
-    "sharpe": -0.2870340071394056,
-    "ci": [
-     -1.2229639246359758,
-     0.5993248402009523
-    ],
-    "ann_return": -0.022244870530499727,
-    "ann_vol": 0.06992848551919739,
-    "max_dd": -0.09812591117011071,
-    "turnover": 24.62765418323194,
-    "n_months": 47,
-    "sharpe_2x_cost": -0.41595359659548004,
-    "diff_vs_EW": 0.06156755815078996,
-    "p_vs_EW": 0.7304,
-    "mcs_p": 0.0604,
-    "in_mcs90": false
    },
    "live": {
     "status": "not started"
    },
-   "flagship": false
+   "flagship": true
   },
   {
    "name": "BL",
-   "backtest_in_sample": {
-    "sharpe": 0.40040936269377014,
+   "walk_forward": {
+    "sharpe": 0.5863273764612174,
     "ci": [
-     -0.053943117211146197,
-     0.8497703397224354
+     0.21579136494209264,
+     0.9679176585831091
     ],
-    "max_dd": -0.16316187351461098,
-    "turnover": 25.919613391816974,
-    "enb": 4.535628908775416,
-    "sharpe_2x_cost": 0.2820512534216895,
-    "p_vs_EW": 0.0474,
-    "dsr": 0.04281908320191841,
-    "mcs_p": 0.1804,
+    "max_dd": -0.14090454755586812,
+    "turnover": 12.021614910793856,
+    "enb": 1.2507786935009864,
+    "sharpe_2x_cost": 0.5281929620738255,
+    "p_vs_EW": 0.7426,
+    "dsr": 0.04705904329073352,
+    "mcs_p": 0.4476,
     "in_mcs90": true
-   },
-   "holdout_2023plus_partially_contaminated": {
-    "sharpe": -0.5248692433639136,
-    "ci": [
-     -1.5567122231019106,
-     0.32577223312733034
-    ],
-    "ann_return": -0.04336245881642442,
-    "ann_vol": 0.07854801554159335,
-    "max_dd": -0.15939095064800446,
-    "turnover": 20.95380747120845,
-    "n_months": 47,
-    "sharpe_2x_cost": -0.6210529183819439,
-    "diff_vs_EW": -0.17626767807371807,
-    "p_vs_EW": 0.4858,
-    "mcs_p": 0.0604,
-    "in_mcs90": false
    },
    "live": {
     "status": "not started"
@@ -729,37 +1406,20 @@
   },
   {
    "name": "CVAR",
-   "backtest_in_sample": {
-    "sharpe": 0.5178816874990348,
+   "walk_forward": {
+    "sharpe": 0.2872103613393837,
     "ci": [
-     0.1361993935747213,
-     0.9378119894772398
+     -0.1331764986168354,
+     0.7117592903354206
     ],
-    "max_dd": -0.0797479021723726,
-    "turnover": 19.151011493057027,
-    "enb": 8.577593793552708,
-    "sharpe_2x_cost": 0.371070719259245,
-    "p_vs_EW": 0.2274,
-    "dsr": 0.10309038882017268,
-    "mcs_p": 0.1804,
-    "in_mcs90": true
-   },
-   "holdout_2023plus_partially_contaminated": {
-    "sharpe": -0.1582506074390557,
-    "ci": [
-     -1.0570296049573213,
-     0.6789918555852609
-    ],
-    "ann_return": -0.007703276609253296,
-    "ann_vol": 0.043105464026746705,
-    "max_dd": -0.0925142279275073,
-    "turnover": 13.0032009517366,
-    "n_months": 47,
-    "sharpe_2x_cost": -0.26897677913954,
-    "diff_vs_EW": 0.19035095785113984,
-    "p_vs_EW": 0.5714,
-    "mcs_p": 0.1008,
-    "in_mcs90": true
+    "max_dd": -0.10086346418376768,
+    "turnover": 13.668923866097575,
+    "enb": 15.615896161771097,
+    "sharpe_2x_cost": 0.1659646541195069,
+    "p_vs_EW": 0.0772,
+    "dsr": 0.000914925043618637,
+    "mcs_p": 0.001,
+    "in_mcs90": false
    },
    "live": {
     "status": "not started"
@@ -768,36 +1428,19 @@
   },
   {
    "name": "MDP",
-   "backtest_in_sample": {
-    "sharpe": 0.6108506787663501,
+   "walk_forward": {
+    "sharpe": 0.20847878802473638,
     "ci": [
-     0.2090003456855202,
-     1.0460265748970963
+     -0.21931752081489495,
+     0.6226805725844419
     ],
-    "max_dd": -0.07167804017211099,
-    "turnover": 18.501593144507428,
-    "enb": 7.408481865092955,
-    "sharpe_2x_cost": 0.4651662668729906,
-    "p_vs_EW": 0.613,
-    "dsr": 0.17979469866571218,
-    "mcs_p": 0.1804,
-    "in_mcs90": true
-   },
-   "holdout_2023plus_partially_contaminated": {
-    "sharpe": -0.5215045900343296,
-    "ci": [
-     -1.5858453123686769,
-     0.44788032944373957
-    ],
-    "ann_return": -0.01971178725540257,
-    "ann_vol": 0.03686898673110143,
-    "max_dd": -0.099323136145828,
-    "turnover": 12.62613066724507,
-    "n_months": 47,
-    "sharpe_2x_cost": -0.6568586478430648,
-    "diff_vs_EW": -0.17290302474413405,
-    "p_vs_EW": 0.487,
-    "mcs_p": 0.0604,
+    "max_dd": -0.08570964360909217,
+    "turnover": 17.29460682602353,
+    "enb": 16.15945883792725,
+    "sharpe_2x_cost": -0.011253074350100737,
+    "p_vs_EW": 0.026,
+    "dsr": 0.00022341992401205644,
+    "mcs_p": 0.001,
     "in_mcs90": false
    },
    "live": {
@@ -807,37 +1450,20 @@
   },
   {
    "name": "DRO",
-   "backtest_in_sample": {
-    "sharpe": 0.6460771449032777,
+   "walk_forward": {
+    "sharpe": 0.6932333733026734,
     "ci": [
-     0.2428359886679993,
-     1.075081370074367
+     0.34617289342307295,
+     1.0476162389546904
     ],
-    "max_dd": -0.07981326771676756,
-    "turnover": 21.55466849226885,
-    "enb": 4.429361978414528,
-    "sharpe_2x_cost": 0.5145357186617766,
-    "p_vs_EW": 0.7938,
-    "dsr": 0.22095778002017014,
-    "mcs_p": 0.1804,
+    "max_dd": -0.12858728445946233,
+    "turnover": 15.612406591760793,
+    "enb": 1.4732198572386381,
+    "sharpe_2x_cost": 0.6141279527590047,
+    "p_vs_EW": 0.1634,
+    "dsr": 0.12448553957332342,
+    "mcs_p": 0.4476,
     "in_mcs90": true
-   },
-   "holdout_2023plus_partially_contaminated": {
-    "sharpe": -0.31383180002555644,
-    "ci": [
-     -1.216745385717395,
-     0.5393109259320602
-    ],
-    "ann_return": -0.019392880477261176,
-    "ann_vol": 0.05722792590177564,
-    "max_dd": -0.08499856300729836,
-    "turnover": 18.982724773367824,
-    "n_months": 47,
-    "sharpe_2x_cost": -0.4345966912633198,
-    "diff_vs_EW": 0.034769765264639096,
-    "p_vs_EW": 0.5254,
-    "mcs_p": 0.0604,
-    "in_mcs90": false
    },
    "live": {
     "status": "not started"
@@ -846,36 +1472,19 @@
   },
   {
    "name": "EG",
-   "backtest_in_sample": {
-    "sharpe": 0.6710252068586892,
+   "walk_forward": {
+    "sharpe": 0.4693696474788515,
     "ci": [
-     0.23855935627889946,
-     1.121925908237639
+     0.12196001460384161,
+     0.8323952377104443
     ],
-    "max_dd": -0.12101377416875969,
-    "turnover": 26.005930065939246,
-    "enb": 3.714536382384281,
-    "sharpe_2x_cost": 0.5550391795920446,
-    "p_vs_EW": 0.8938,
-    "dsr": 0.25291678466476464,
-    "mcs_p": 0.1804,
-    "in_mcs90": true
-   },
-   "holdout_2023plus_partially_contaminated": {
-    "sharpe": 0.1389962281846032,
-    "ci": [
-     -0.7814589916252234,
-     1.0423358014878406
-    ],
-    "ann_return": 0.007868835133513663,
-    "ann_vol": 0.07768903200865693,
-    "max_dd": -0.10518596291938853,
-    "turnover": 24.139455648892536,
-    "n_months": 47,
-    "sharpe_2x_cost": 0.026352067816604395,
-    "diff_vs_EW": 0.4875977934747987,
-    "p_vs_EW": 0.0438,
-    "mcs_p": 0.1008,
+    "max_dd": -0.18691123327545967,
+    "turnover": 21.835445435356615,
+    "enb": 4.553334787432507,
+    "sharpe_2x_cost": 0.3851833317818085,
+    "p_vs_EW": 0.1578,
+    "dsr": 0.013486514644434733,
+    "mcs_p": 0.4476,
     "in_mcs90": true
    },
    "live": {
@@ -885,36 +1494,19 @@
   },
   {
    "name": "ONS",
-   "backtest_in_sample": {
-    "sharpe": 0.6618087072700497,
+   "walk_forward": {
+    "sharpe": 0.513829790103481,
     "ci": [
-     0.22191532982251067,
-     1.1176744061758304
+     0.14105536489861925,
+     0.9079582091363546
     ],
-    "max_dd": -0.1176206239499411,
-    "turnover": 24.2809564925194,
-    "enb": 3.8637176708073984,
-    "sharpe_2x_cost": 0.533481468691091,
-    "p_vs_EW": 0.9392,
-    "dsr": 0.24102193506601655,
-    "mcs_p": 0.1804,
-    "in_mcs90": true
-   },
-   "holdout_2023plus_partially_contaminated": {
-    "sharpe": -0.1657258220525044,
-    "ci": [
-     -1.1499754535406954,
-     0.7369727628054572
-    ],
-    "ann_return": -0.014400880698226759,
-    "ann_vol": 0.07210802459406852,
-    "max_dd": -0.1047180835379139,
-    "turnover": 21.88364686452863,
-    "n_months": 47,
-    "sharpe_2x_cost": -0.2799144027486953,
-    "diff_vs_EW": 0.18287574323769112,
-    "p_vs_EW": 0.2962,
-    "mcs_p": 0.1008,
+    "max_dd": -0.26610586107945355,
+    "turnover": 14.347200477784687,
+    "enb": 2.0663052503876855,
+    "sharpe_2x_cost": 0.453937969876941,
+    "p_vs_EW": 0.338,
+    "dsr": 0.02258183048987651,
+    "mcs_p": 0.4476,
     "in_mcs90": true
    },
    "live": {
@@ -924,37 +1516,20 @@
   },
   {
    "name": "GBM",
-   "backtest_in_sample": {
-    "sharpe": 0.5344034569858918,
+   "walk_forward": {
+    "sharpe": 0.4584749947843956,
     "ci": [
-     0.1268248169588505,
-     0.9518531601820895
+     0.1266091346287854,
+     0.7992578877112141
     ],
-    "max_dd": -0.063799177245349,
-    "turnover": 25.082512396350825,
-    "enb": 6.7000310379355295,
-    "sharpe_2x_cost": 0.3727177067757867,
-    "p_vs_EW": 0.1692,
-    "dsr": 0.11476302467929894,
-    "mcs_p": 0.1804,
-    "in_mcs90": true
-   },
-   "holdout_2023plus_partially_contaminated": {
-    "sharpe": -0.24146315592163178,
-    "ci": [
-     -1.1630403690524187,
-     0.722848155595637
-    ],
-    "ann_return": -0.01316051138100327,
-    "ann_vol": 0.04979802890464354,
-    "max_dd": -0.09495894887367418,
-    "turnover": 21.45275434932471,
-    "n_months": 47,
-    "sharpe_2x_cost": -0.39230977064420103,
-    "diff_vs_EW": 0.10713840936856375,
-    "p_vs_EW": 0.54,
-    "mcs_p": 0.1008,
-    "in_mcs90": true
+    "max_dd": -0.08497417062158075,
+    "turnover": 22.1960520545089,
+    "enb": 4.4562743715977975,
+    "sharpe_2x_cost": 0.28711777834862173,
+    "p_vs_EW": 0.0456,
+    "dsr": 0.011074542191490438,
+    "mcs_p": 0.0012,
+    "in_mcs90": false
    },
    "live": {
     "status": "not started"
@@ -963,36 +1538,19 @@
   },
   {
    "name": "E2E",
-   "backtest_in_sample": {
-    "sharpe": 0.7139745729563239,
+   "walk_forward": {
+    "sharpe": 0.6164620256304165,
     "ci": [
-     0.32389922761629414,
-     1.1301268130744035
+     0.2746434689733529,
+     0.9831633118832159
     ],
-    "max_dd": -0.06189147614809565,
-    "turnover": 26.703011959454823,
-    "enb": 4.732623144352492,
-    "sharpe_2x_cost": 0.5485017862362485,
-    "p_vs_EW": 0.5368,
-    "dsr": 0.3028599814086899,
-    "mcs_p": 0.1804,
-    "in_mcs90": true
-   },
-   "holdout_2023plus_partially_contaminated": {
-    "sharpe": -0.292136118624697,
-    "ci": [
-     -1.0913830465606735,
-     0.48474651113966705
-    ],
-    "ann_return": -0.01860774830190326,
-    "ann_vol": 0.058497446986711325,
-    "max_dd": -0.09398407225589456,
-    "turnover": 28.07312964663621,
-    "n_months": 47,
-    "sharpe_2x_cost": -0.46018145014562273,
-    "diff_vs_EW": 0.05646544666549852,
-    "p_vs_EW": 0.7958,
-    "mcs_p": 0.1008,
+    "max_dd": -0.13467546581208434,
+    "turnover": 24.089488424850487,
+    "enb": 2.0141326131833357,
+    "sharpe_2x_cost": 0.47647185432711175,
+    "p_vs_EW": 0.8688,
+    "dsr": 0.0636736778223754,
+    "mcs_p": 0.4476,
     "in_mcs90": true
    },
    "live": {
@@ -1002,36 +1560,19 @@
   },
   {
    "name": "HMM",
-   "backtest_in_sample": {
-    "sharpe": 0.5644741647461607,
+   "walk_forward": {
+    "sharpe": 0.35590467877375936,
     "ci": [
-     0.1850965999241991,
-     0.9575839386943845
+     -0.00464973111590222,
+     0.7122987720809612
     ],
-    "max_dd": -0.06962061812199194,
-    "turnover": 18.3653107691519,
-    "enb": 6.624099900689258,
-    "sharpe_2x_cost": 0.4323422771981142,
-    "p_vs_EW": 0.1914,
-    "dsr": 0.13233378585220468,
-    "mcs_p": 0.1804,
-    "in_mcs90": true
-   },
-   "holdout_2023plus_partially_contaminated": {
-    "sharpe": -0.49018678273861777,
-    "ci": [
-     -1.4971506545800741,
-     0.4449826593667059
-    ],
-    "ann_return": -0.019893123010202074,
-    "ann_vol": 0.03940682661196246,
-    "max_dd": -0.09228451795329129,
-    "turnover": 13.55946341031279,
-    "n_months": 47,
-    "sharpe_2x_cost": -0.6194443691202693,
-    "diff_vs_EW": -0.14158521744842223,
-    "p_vs_EW": 0.3444,
-    "mcs_p": 0.0604,
+    "max_dd": -0.08276146213882418,
+    "turnover": 19.42360647042088,
+    "enb": 9.144166626156064,
+    "sharpe_2x_cost": 0.1579557158200643,
+    "p_vs_EW": 0.0188,
+    "dsr": 0.0025475691454661348,
+    "mcs_p": 0.001,
     "in_mcs90": false
    },
    "live": {
@@ -1041,37 +1582,20 @@
   },
   {
    "name": "MV",
-   "backtest_in_sample": {
-    "sharpe": 0.6055415361115601,
+   "walk_forward": {
+    "sharpe": 0.6685879267260174,
     "ci": [
-     0.18761262346445376,
-     1.02890143400001
+     0.2958989875153465,
+     1.0623493453528545
     ],
-    "max_dd": -0.09802785148485726,
-    "turnover": 23.99698448302873,
-    "enb": 3.516392642490874,
-    "sharpe_2x_cost": 0.47530403449996617,
-    "p_vs_EW": 0.5758,
-    "dsr": 0.1776401776730433,
-    "mcs_p": 0.1804,
+    "max_dd": -0.22050524998884258,
+    "turnover": 14.09790316781684,
+    "enb": 1.7131738911525343,
+    "sharpe_2x_cost": 0.5988334711431803,
+    "p_vs_EW": 0.6822,
+    "dsr": 0.10331457738017097,
+    "mcs_p": 0.4476,
     "in_mcs90": true
-   },
-   "holdout_2023plus_partially_contaminated": {
-    "sharpe": -0.30849467947263626,
-    "ci": [
-     -1.2032251804321668,
-     0.5518468444087857
-    ],
-    "ann_return": -0.023600693504266412,
-    "ann_vol": 0.06961227114188805,
-    "max_dd": -0.09899141205906536,
-    "turnover": 22.58601350365264,
-    "n_months": 47,
-    "sharpe_2x_cost": -0.43079341069573907,
-    "diff_vs_EW": 0.04010688581755928,
-    "p_vs_EW": 0.7324,
-    "mcs_p": 0.0604,
-    "in_mcs90": false
    },
    "live": {
     "status": "not started"
@@ -1079,5 +1603,121 @@
    "flagship": false
   }
  ],
+ "subperiods_sharpe": {
+  "2005-2009": {
+   "EW": 0.5317399884799074,
+   "IV": 0.4449812579395724,
+   "ERC": 0.3212224071946187,
+   "HRP": 0.1546331059770356,
+   "NCO": 0.3912365112170946,
+   "LW_MV": 0.5981312697273372,
+   "BL": 0.37795458597716947,
+   "CVAR": 0.5234180955228805,
+   "MDP": 0.04033500554938986,
+   "DRO": 0.5680292263359205,
+   "EG": 0.5231454168989023,
+   "ONS": 0.6199412847376496,
+   "GBM": 0.4993379645203984,
+   "E2E": 0.5317399884799074,
+   "HMM": 0.3212224071946187,
+   "MV": 0.5738760774883084,
+   "_strategies_median": 0.10563066427885477
+  },
+  "2010-2014": {
+   "EW": 1.037748692307807,
+   "IV": 0.9896842441346876,
+   "ERC": 0.9073096339983542,
+   "HRP": 0.7626465215351499,
+   "NCO": 1.0253022624617047,
+   "LW_MV": 1.1135048294910954,
+   "BL": 1.7002660818959845,
+   "CVAR": 0.728926162688238,
+   "MDP": 0.757164667814478,
+   "DRO": 1.1028761084362158,
+   "EG": 0.6296654751975027,
+   "ONS": 0.6399887761748934,
+   "GBM": 0.6271134374233442,
+   "E2E": 1.0563496266290455,
+   "HMM": 0.9071151608490441,
+   "MV": 1.1663683363955812,
+   "_strategies_median": 0.3487470895513216
+  },
+  "2015-2019": {
+   "EW": 0.674138394394479,
+   "IV": 0.6506419833018924,
+   "ERC": 0.4582928618207357,
+   "HRP": 0.11357805976670199,
+   "NCO": 0.6409022448357597,
+   "LW_MV": 0.8093894779424492,
+   "BL": 0.41016851934304877,
+   "CVAR": -0.05471306104684182,
+   "MDP": 0.1447307976656686,
+   "DRO": 0.7971364739720284,
+   "EG": 0.3154531596762324,
+   "ONS": 0.6411578312269304,
+   "GBM": 0.44276287302182205,
+   "E2E": 0.9344788938628029,
+   "HMM": 0.1885520736504887,
+   "MV": 0.8160786600991689,
+   "_strategies_median": 0.12563481681757063
+  },
+  "2020-2024": {
+   "EW": 0.3802558462016633,
+   "IV": 0.3136457355171301,
+   "ERC": 0.1051188789240884,
+   "HRP": -0.2587659451309146,
+   "NCO": 0.32628843994010304,
+   "LW_MV": 0.3557996432947044,
+   "BL": 0.23572973313606524,
+   "CVAR": 0.1231042757468937,
+   "MDP": -0.26218972953214303,
+   "DRO": 0.39901168475302407,
+   "EG": 0.23349417615211301,
+   "ONS": 0.1774874951309383,
+   "GBM": 0.27768086471337355,
+   "E2E": 0.22721721395924235,
+   "HMM": 0.04302988664083154,
+   "MV": 0.31401109439337804,
+   "_strategies_median": 0.03345924672800613
+  },
+  "2025-2026": {
+   "EW": 0.19985106398145366,
+   "IV": 0.2047092242022151,
+   "ERC": 0.010756606611770072,
+   "HRP": -0.46127830775454687,
+   "NCO": 0.20125271927604968,
+   "LW_MV": 0.2538480914864868,
+   "BL": 0.08214639930962254,
+   "CVAR": -0.7097910823354664,
+   "MDP": -0.22988798897992535,
+   "DRO": 0.18926232866165968,
+   "EG": 0.55917615081185,
+   "ONS": 0.3060716625757262,
+   "GBM": 0.15728595050269784,
+   "E2E": 0.1435697827902419,
+   "HMM": -0.06474735736903973,
+   "MV": 0.1509255976856363,
+   "_strategies_median": 0.12593865861689119
+  },
+  "recent 2023+": {
+   "EW": 0.08182010259623751,
+   "IV": 0.013190982245871553,
+   "ERC": -0.29785234442419783,
+   "HRP": -0.7393212262596484,
+   "NCO": 0.05895382273599785,
+   "LW_MV": 0.28985388112627913,
+   "BL": 0.06137994930222562,
+   "CVAR": -0.5630756389648411,
+   "MDP": -0.6245820534909905,
+   "DRO": 0.16720892581073266,
+   "EG": 0.3883545642462215,
+   "ONS": 0.45835052110236163,
+   "GBM": -0.14175174178912855,
+   "E2E": 0.26638666137385764,
+   "HMM": -0.35266642101982965,
+   "MV": 0.19446430406454718,
+   "_strategies_median": -0.0329726212223187
+  }
+ },
  "disclaimer": "Simulated fills at next close with assumed costs. Not investment advice. No capital is traded."
 }

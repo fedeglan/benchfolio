@@ -13,10 +13,11 @@ import pandas as pd
 
 from spl.fund import combiners as _cb
 from spl.fund import sleeves as _sl
-from spl.fund.book import BOOK, CARDS
+from spl.fund.catalogue import CATALOGUE
+from spl.fund.catalogue import card as _card
 from spl.fund.market import Market
 
-BUILTIN_STRATEGIES: list[str] = list(BOOK)
+BUILTIN_STRATEGIES: list[str] = list(CATALOGUE)
 BUILTIN_COMBINERS: list[str] = list(_cb.ALL_COMBINERS)
 
 
@@ -30,6 +31,7 @@ class Strategy(_sl.Sleeve):
     reference: str = ""
 
     def targets(self, mkt: Market) -> pd.DataFrame:  # pragma: no cover - interface
+        """Return the target-weight frame (dates x assets) using data up to each date only."""
         raise NotImplementedError
 
 
@@ -44,6 +46,7 @@ class Combiner:
     reference: str = ""
 
     def weights(self, R: pd.DataFrame) -> np.ndarray:  # pragma: no cover - interface
+        """Return non-negative weights over the columns of ``R`` (monthly strategy returns up to the allocation date)."""
         raise NotImplementedError
 
 
@@ -60,12 +63,13 @@ def register_strategy(obj: type[Strategy] | Strategy) -> type[Strategy] | Strate
 
 def register_combiner(obj: type[Combiner] | Combiner | Callable[[pd.DataFrame], np.ndarray], name: str | None = None):
     """Register a Combiner class/instance, or a plain function ``f(R) -> weights`` (give ``name``). Usable as a decorator."""
-    if isinstance(obj, type):
-        obj = obj()
-    if isinstance(obj, Combiner):
-        nm, fn = obj.name, obj.weights
+    inst = obj() if isinstance(obj, type) else obj
+    nm: str
+    fn: Callable[[pd.DataFrame], np.ndarray]
+    if isinstance(inst, Combiner):
+        nm, fn = inst.name, inst.weights
     else:
-        nm, fn = name or getattr(obj, "__name__", ""), obj
+        nm, fn = name or str(getattr(inst, "__name__", "")), inst  # type: ignore[assignment]
     if not nm:
         raise ValueError("a combiner needs a non-empty name")
     if nm in BUILTIN_COMBINERS:
@@ -75,12 +79,15 @@ def register_combiner(obj: type[Combiner] | Combiner | Callable[[pd.DataFrame], 
 
 
 def list_strategies() -> list[str]:
+    """Names of all registered strategies (built-in catalogue first, then user-registered)."""
     return BUILTIN_STRATEGIES + sorted(_sl.EXTRA)
 
 
 def list_combiners() -> list[str]:
+    """Names of all registered combiners (built-in first, then user-registered)."""
     return BUILTIN_COMBINERS + sorted(k for k in _cb.STATIC if k not in BUILTIN_COMBINERS)
 
 
-def strategy_card(name: str) -> tuple | None:
-    return CARDS.get(name)
+def strategy_card(name: str) -> dict | None:
+    """Card (family, citation, rationale, data, failure modes) of a catalogue strategy, or None for user strategies."""
+    return _card(name) if name in CATALOGUE else None

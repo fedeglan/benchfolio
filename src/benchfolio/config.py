@@ -16,7 +16,7 @@ from spl.fund import portfolio as _pf
 DEFAULT_TOML = """\
 # benchFolio configuration. Every key is optional; these are the defaults used for the published results.
 [run]
-start = "2008-01-01"        # first month of the evaluation window
+start = "2004-01-30"        # first month of the evaluation window
 end = ""                    # empty = all available data
 seed = 42
 
@@ -40,7 +40,7 @@ modules = []                # python modules imported before running, to registe
 
 @dataclass
 class Config:
-    start: str = "2008-01-01"
+    start: str = "2004-01-30"
     end: str = ""
     seed: int = 42
     risk: dict = field(default_factory=dict)
@@ -53,7 +53,7 @@ class Config:
             return cls()
         d = tomllib.loads(Path(path).read_text())
         run = d.get("run", {})
-        return cls(start=run.get("start", "2008-01-01"), end=run.get("end", ""), seed=int(run.get("seed", 42)),
+        return cls(start=run.get("start", "2004-01-30"), end=run.get("end", ""), seed=int(run.get("seed", 42)),
                    risk=d.get("risk", {}), costs=d.get("costs", {}), modules=d.get("universe", {}).get("modules", []))
 
     def apply(self) -> Config:

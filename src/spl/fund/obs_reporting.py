@@ -1,22 +1,17 @@
-"""summary.json and tearsheet for the observatory (strategies and combiners, backtest | holdout | live)."""
+"""summary.json and tearsheet for the observatory: one full-history walk-forward backtest, plus the live ledgers (kept separate)."""
 from __future__ import annotations
 
 import json
 from pathlib import Path
 
-import matplotlib
 import numpy as np
 import pandas as pd
 
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
-
 from .. import config as C
-from .book import BOOK, CARDS
+from .catalogue import FAMILY, PARENT, card
 
 REP = C.ROOT / "reports"
-R4 = REP / "round4"
-FIG = REP / "figures"
+R5 = REP / "round5"
 LABEL = "Proof of concept: paper trading, no capital, not investment advice"
 MIN_DAYS = 60
 
@@ -38,28 +33,28 @@ def _live(root: Path, kind: str, name: str) -> dict:
     return out
 
 
-def _load():
-    ins = json.load(open(R4 / "leaderboard_in_sample.json"))
-    ho = json.load(open(R4 / "holdout_result.json")) if (R4 / "holdout_result.json").exists() else None
-    st_is = json.load(open(R4 / "strategies_in_sample.json"))
-    fz = json.load(open(R4 / "frozen_config.json"))
-    return ins, ho, st_is, fz
+def _load() -> tuple[dict, dict, dict]:
+    lb = json.load(open(R5 / "leaderboard.json"))
+    st = json.load(open(R5 / "strategies.json"))
+    fz = json.load(open(R5 / "frozen_config.json"))
+    return lb, st, fz
 
 
 def write_summary(root: Path) -> dict:
-    ins, ho, st_is, fz = _load()
-    out = {"label": LABEL, "status": "paper trading; live record counts from each ledger's inception_date only",
-           "flagship": fz["flagship"], "n_trials_counted": fz["n_trials"], "strategies": [], "combiners": []}
-    for n in BOOK:
-        h = ho["strategies"][n] if ho else {}
-        out["strategies"].append({"name": n, "title": CARDS[n][0], "gate_v3_label": st_is[n].get("gate_v3"),
-                                  "backtest_in_sample": {k: st_is[n][k] for k in ("start", "sharpe", "ci", "max_dd", "ann_vol")},
-                                  "holdout_2023plus_partially_contaminated": h.get("holdout"), "live": _live(root, "strategies", n)})
-    for n, r in ins["results"].items():
-        h = ho["combiners"][n] if ho else {}
-        out["combiners"].append({"name": n, "backtest_in_sample": {k: r.get(k) for k in ("sharpe", "ci", "max_dd", "turnover", "enb", "sharpe_2x_cost", "p_vs_EW", "dsr", "mcs_p", "in_mcs90")},
-                                 "holdout_2023plus_partially_contaminated": h.get("holdout"), "live": _live(root, "combiners", n),
-                                 "flagship": ("x:" + n) == fz["flagship"]})
+    lb, st, fz = _load()
+    out = {"label": LABEL, "status": "paper trading; the live record counts from each ledger's inception_date only",
+           "walk_forward_window": lb["window"], "flagship": fz["flagship"], "n_trials_counted": fz["n_trials"],
+           "n_strategies": len(fz["strategies"]), "strategies": [], "combiners": []}
+    for n in fz["strategies"]:
+        c = card(n)
+        out["strategies"].append({"name": n, "family": FAMILY[n], "variant_of": PARENT[n], "title": c["title"], "citation": c["citation"],
+                                  "walk_forward": {"first_bar": st[n]["start"], **{k: st[n][k] for k in ("sharpe", "ci", "max_dd", "ann_vol", "turnover")}},
+                                  "live": _live(root, "strategies", n)})
+    for n, r in lb["results"].items():
+        out["combiners"].append({"name": n, "walk_forward": {k: r.get(k) for k in ("sharpe", "ci", "max_dd", "turnover", "enb", "sharpe_2x_cost",
+                                                                                 "p_vs_EW", "dsr", "mcs_p", "in_mcs90")},
+                                 "live": _live(root, "combiners", n), "flagship": ("x:" + n) == fz["flagship"]})
+    out["subperiods_sharpe"] = lb["subperiods"]
     out["disclaimer"] = "Simulated fills at next close with assumed costs. Not investment advice. No capital is traded."
     (root / "summary.json").write_text(json.dumps(out, indent=1, default=float))
     return out
@@ -70,56 +65,39 @@ def _f(x, fmt="{:.2f}"):
 
 
 def write_tearsheet(root: Path) -> Path:
-    ins, ho, st_is, fz = _load()
-    FIG.mkdir(parents=True, exist_ok=True)
-    L = ["# Systematic strategies observatory: tearsheet", "", f"**{LABEL}.**", "",
-         f"Flagship combiner (chosen by a rule fixed before the holdout): **{fz['flagship']}**. {fz['n_trials']} trials counted in every Deflated Sharpe.",
-         "Backtest, holdout and live columns are separate evidence and are never added together. The 2023+ holdout is partially contaminated (seen in rounds 2 and 3).", ""]
-    L += ["## 1. Strategy cards", "", "| Strategy | Backtest Sharpe (95% CI) | Holdout 2023+ | Live | Gate v3 label | Reference |", "|---|---|---|---|---|---|"]
-    for n in BOOK:
-        s, c = st_is[n], CARDS[n]
-        h = ho["strategies"][n]["holdout"]["sharpe"] if ho else None
-        lv = _live(root, "strategies", n)
-        L.append(f"| **{c[0]}** (`{n}`) | {_f(s['sharpe'])} ({_f(s['ci'][0])} to {_f(s['ci'][1])}) | {_f(h)} | "
-                 f"{_f(lv.get('total_return'), '{:+.2%}')} ({lv.get('n_trading_days', 0)}d) | {s.get('gate_v3')} | {c[1]} |")
-    L += ["", "Each strategy is run alone through the same fund overlay (10% volatility target, same limits and costs). Rationale, data and failure modes are in the README cards.", ""]
-    L += ["## 2. Combiner leaderboard (walk-forward, 2008-2022 in-sample | 2023+ holdout | live)", "",
-          "| Combiner | Sharpe (95% CI) | vs 1/N (p) | DSR | MCS 90% | Max DD | Turnover | Eff. bets | Sharpe at 2x cost | Holdout Sharpe | Live |",
-          "|---|---|---|---|---|---|---|---|---|---|---|"]
-    order = sorted(ins["results"], key=lambda k: -ins["results"][k]["sharpe"])
-    for n in order:
-        r = ins["results"][n]
-        h = ho["combiners"][n]["holdout"]["sharpe"] if ho else None
-        lv = _live(root, "combiners", n)
+    lb, st, fz = _load()
+    res = lb["results"]
+    L = ["# benchFolio tearsheet", "", f"**{LABEL}.**", "",
+         f"One walk-forward over the full history ({lb['window'][0]} to {lb['window'][1]}). Flagship combiner (rule fixed before any round-5 backtest): "
+         f"**{fz['flagship']}**. {fz['n_trials']} trials are counted in every Deflated Sharpe. Backtest and live columns are separate evidence and "
+         "are never added together.", ""]
+    L += [f"## 1. Strategy catalogue ({len(fz['strategies'])})", "", "| Family | Strategy | Sharpe (95% CI) | Max DD | Live |", "|---|---|---|---|---|"]
+    for n in sorted(fz["strategies"], key=lambda k: (FAMILY[k], -st[k]["sharpe"])):
+        s, lv = st[n], _live(root, "strategies", n)
+        tag = f" (variant of `{PARENT[n]}`)" if PARENT[n] else ""
+        L.append(f"| {FAMILY[n]} | `{n}`{tag} | {_f(s['sharpe'])} ({_f(s['ci'][0])} to {_f(s['ci'][1])}) | {s['max_dd']:.1%} | "
+                 f"{_f(lv.get('total_return'), '{:+.2%}')} ({lv.get('n_trading_days', 0)}d) |")
+    L += ["", "Each strategy runs alone through the same overlay (10% volatility target, same limits and costs).", ""]
+    L += ["## 2. Combiner leaderboard", "",
+          "| Combiner | Sharpe (95% CI) | vs 1/N (p) | DSR | MCS 90% | Max DD | Turnover | Eff. bets | Sharpe at 2x cost | Live |", "|---|---|---|---|---|---|---|---|---|---|"]
+    for n in sorted(res, key=lambda k: -res[k]["sharpe"]):
+        r, lv = res[n], _live(root, "combiners", n)
         star = " (flagship)" if ("x:" + n) == fz["flagship"] else ""
         L.append(f"| {n}{star} | {_f(r['sharpe'])} ({_f(r['ci'][0])} to {_f(r['ci'][1])}) | "
                  f"{'-' if n == 'EW' else _f(r.get('diff_vs_EW'), '{:+.2f}') + ' (' + _f(r.get('p_vs_EW')) + ')'} | {_f(r.get('dsr'))} | "
                  f"{'yes' if r.get('in_mcs90') else 'no'} | {r['max_dd']:.1%} | {r['turnover']:.1f} | {_f(r.get('enb'), '{:.1f}')} | "
-                 f"{_f(r.get('sharpe_2x_cost'))} | {_f(h)} | {_f(lv.get('total_return'), '{:+.2%}')} ({lv.get('n_trading_days', 0)}d) |")
-    if ho:
-        b = ho["bench_6040"]
-        L += ["", f"60/40 (SPY/AGG) Sharpe: {_f(b['in_sample']['sharpe'])} in 2008-2022, {_f(b['holdout']['sharpe'])} in 2023+.", ""]
-    L += ["GBM purged-CV rank IC by fold: " + ", ".join(f"{x:.3f}" for x in ins["gbm_purged_cv_rank_ic"]) +
-          f". Top GBM features by {ins['gbm_importance_method']}: " + ", ".join(f"{k} ({v:.3f})" for k, v in list(ins["gbm_importance"].items())[:5]) + ".", ""]
-    # figures
-    cm = pd.read_csv(R4 / "strategy_corr_in_sample.csv", index_col=0)
-    fig, ax = plt.subplots(figsize=(7, 6))
-    im = ax.imshow(cm.values, cmap="RdBu_r", vmin=-1, vmax=1)
-    ax.set_xticks(range(len(cm))); ax.set_xticklabels(cm.columns, rotation=75, fontsize=7)
-    ax.set_yticks(range(len(cm))); ax.set_yticklabels(cm.index, fontsize=7)
-    fig.colorbar(im, ax=ax, shrink=0.8); ax.set_title("Strategy correlations (monthly, in-sample)")
-    fig.tight_layout(); fig.savefig(FIG / "strategy_corr.png", dpi=110); plt.close(fig)
-    L += ["## 3. Correlation heatmap", "", "![corr](figures/strategy_corr.png)", ""]
-    if (R4 / "backtest" / "daily_net.csv").exists():
-        d = pd.read_csv(R4 / "backtest" / "daily_net.csv", index_col=0, parse_dates=True)
-        fl = "C:" + fz["flagship"].split(":")[1]
-        fig, ax = plt.subplots(figsize=(7, 3.2))
-        for col, lab in [(fl, f"flagship {fz['flagship']}"), ("C:EW", "1/N"), ("BENCH_6040", "60/40")]:
-            (1 + d[col].dropna()).cumprod().plot(ax=ax, label=lab)
-        ax.axvline(pd.Timestamp("2023-01-01"), color="gray", ls="--"); ax.legend(); ax.grid(alpha=.3)
-        ax.set_title("Backtest NAV (excess of cash; dashed line = start of the contaminated holdout)")
-        fig.tight_layout(); fig.savefig(FIG / "backtest_nav.png", dpi=110); plt.close(fig)
-        L += ["## 4. Flagship vs 1/N vs 60/40", "", "![nav](figures/backtest_nav.png)", ""]
+                 f"{_f(r.get('sharpe_2x_cost'))} | {_f(lv.get('total_return'), '{:+.2%}')} ({lv.get('n_trading_days', 0)}d) |")
+    sp = lb["subperiods"]
+    cols = ["EW", "ERC", fz["flagship"].split(":")[1]]
+    cols = list(dict.fromkeys(cols))
+    L += ["", "## 3. Robustness by subperiod (descriptive, same walk-forward, nothing re-fitted)", "",
+          "| Period | " + " | ".join(cols) + " | median strategy |", "|---|" + "---|" * (len(cols) + 1)]
+    for lab, d in sp.items():
+        L.append(f"| {lab} | " + " | ".join(_f(d.get(c)) for c in cols) + f" | {_f(d.get('_strategies_median'))} |")
+    L += ["", "## 4. Correlations and diversification", "", "![corr](figures/strategy_corr_clustered.png)", "",
+          "![dendrogram](figures/strategy_dendrogram.png)", ""]
+    if (REP / "figures" / "backtest_nav.png").exists():
+        L += ["## 5. Flagship vs 1/N", "", "![nav](figures/backtest_nav.png)", ""]
     path = REP / "tearsheet.md"
     path.write_text("\n".join(L))
     return path

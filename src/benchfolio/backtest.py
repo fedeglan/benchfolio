@@ -36,16 +36,17 @@ class Backtest:
 
     def _stats(self, sim: pd.DataFrame, sim2: pd.DataFrame | None) -> dict:
         a = pd.Timestamp(self.cfg.start)
-        r = sim.loc[a:]
-        m = E.monthly(r["net"])
+        r: pd.DataFrame = sim.loc[a:]  # type: ignore[misc]
+        m = E.monthly(r["net"])  # type: ignore[arg-type]
         lo, hi = M.bootstrap_sharpe_ci(m.values, seed=self.cfg.seed) if len(m) >= 12 else (np.nan, np.nan)
         out = {"sharpe": M.sharpe(m), "ci_lo": lo, "ci_hi": hi, "ann_return": M.ann_return(m), "ann_vol": M.ann_vol(m),
                "max_dd": M.max_drawdown(m), "turnover": float(r["turnover"].mean() * 252), "months": int(len(m)), "_m": m}
         if sim2 is not None:
-            out["sharpe_2x_cost"] = M.sharpe(E.monthly(sim2.loc[a:, "net"]))
+            out["sharpe_2x_cost"] = M.sharpe(E.monthly(sim2.loc[a:, "net"]))  # type: ignore[index, arg-type, misc]
         return out
 
     def run(self, strategies: list[str] | None = None, combiners: list[str] | None = None) -> BacktestResult:
+        """Walk-forward backtest of the given strategies and combiners (default: all registered); returns a BacktestResult."""
         strategies = list(self.book if strategies is None else strategies)
         combiners = list_combiners() if combiners is None else list(combiners)
         tg = self._tg(sorted(set(strategies) | set(self.book)))
@@ -67,19 +68,23 @@ class Backtest:
         for v in rows.values():
             v.pop("_m")
         table = pd.DataFrame(rows).T
-        table.index = [i.split(":", 1)[1] for i in table.index]
+        table.index = pd.Index([i.split(":", 1)[1] for i in table.index])
         return BacktestResult(table)
 
 
 class BacktestResult:
+    """Table of backtest statistics, one row per strategy or combiner."""
     def __init__(self, table: pd.DataFrame):
         self.table = table
 
     def combiners(self) -> pd.DataFrame:
+        """Rows for combiners only."""
         return self.table[self.table["kind"] == "combiner"].drop(columns="kind")
 
     def strategies(self) -> pd.DataFrame:
+        """Rows for strategies only."""
         return self.table[self.table["kind"] == "strategy"].drop(columns="kind")
 
     def save(self, path: str) -> None:
+        """Write the table to ``path`` as JSON."""
         self.table.to_json(path, orient="index", indent=1)

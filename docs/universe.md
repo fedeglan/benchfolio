@@ -1,0 +1,96 @@
+# Universe and inception dates
+
+Free daily data only (yfinance adjusted closes, FRED, CBOE VIX/VIX3M). Nothing is backfilled: each instrument enters the catalogue on its own first trading day, and a strategy needs 252 days of history for an instrument before using it.
+
+| Ticker | Class | First bar |
+|---|---|---|
+| EWA | equity | 2000-01-03 |
+| EWC | equity | 2000-01-03 |
+| EWD | equity | 2000-01-03 |
+| EWG | equity | 2000-01-03 |
+| EWH | equity | 2000-01-03 |
+| EWI | equity | 2000-01-03 |
+| EWJ | equity | 2000-01-03 |
+| EWL | equity | 2000-01-03 |
+| EWM | equity | 2000-01-03 |
+| EWN | equity | 2000-01-03 |
+| EWP | equity | 2000-01-03 |
+| EWQ | equity | 2000-01-03 |
+| EWS | equity | 2000-01-03 |
+| EWU | equity | 2000-01-03 |
+| EWW | equity | 2000-01-03 |
+| QQQ | equity | 2000-01-03 |
+| SPY | equity | 2000-01-03 |
+| XLB | equity | 2000-01-03 |
+| XLE | equity | 2000-01-03 |
+| XLF | equity | 2000-01-03 |
+| XLI | equity | 2000-01-03 |
+| XLK | equity | 2000-01-03 |
+| XLP | equity | 2000-01-03 |
+| XLU | equity | 2000-01-03 |
+| XLV | equity | 2000-01-03 |
+| XLY | equity | 2000-01-03 |
+| EWY | equity | 2000-05-12 |
+| IWD | equity | 2000-05-26 |
+| IWF | equity | 2000-05-26 |
+| IWM | equity | 2000-05-26 |
+| EWT | equity | 2000-06-23 |
+| EWZ | equity | 2000-07-14 |
+| IWN | equity | 2000-07-28 |
+| IWO | equity | 2000-07-28 |
+| EZU | equity | 2000-07-31 |
+| IWP | equity | 2001-08-02 |
+| IWS | equity | 2001-08-02 |
+| EFA | equity | 2001-08-27 |
+| IEF | bond | 2002-07-30 |
+| LQD | bond | 2002-07-30 |
+| SHY | bond | 2002-07-30 |
+| TLT | bond | 2002-07-30 |
+| EZA | equity | 2003-02-07 |
+| EEM | equity | 2003-04-14 |
+| AGG | bond | 2003-09-29 |
+| TIP | bond | 2003-12-05 |
+| VNQ | equity | 2004-09-29 |
+| FXI | equity | 2004-10-08 |
+| GLD | commodity | 2004-11-18 |
+| FXE | fx | 2005-12-12 |
+| DBC | commodity | 2006-02-06 |
+| USO | commodity | 2006-04-10 |
+| SLV | commodity | 2006-04-28 |
+| GDX | commodity | 2006-05-22 |
+| FXA | fx | 2006-06-26 |
+| FXB | fx | 2006-06-26 |
+| FXC | fx | 2006-06-26 |
+| FXF | fx | 2006-06-26 |
+| VYM | equity | 2006-11-16 |
+| DBA | commodity | 2007-01-05 |
+| DBB | commodity | 2007-01-05 |
+| IEI | bond | 2007-01-11 |
+| SHV | bond | 2007-01-11 |
+| FXY | fx | 2007-02-13 |
+| UUP | fx | 2007-03-01 |
+| MBB | bond | 2007-03-16 |
+| HYG | bond | 2007-04-11 |
+| UNG | commodity | 2007-04-18 |
+| BWX | bond | 2007-10-11 |
+| EMB | bond | 2007-12-19 |
+| THD | equity | 2008-04-01 |
+| VIXY | vol | 2011-01-04 |
+| SPHB | equity | 2011-05-05 |
+| SPLV | equity | 2011-05-05 |
+| SVXY | vol | 2011-10-04 |
+| USMV | equity | 2011-10-20 |
+| INDA | equity | 2012-02-03 |
+| MTUM | equity | 2013-04-18 |
+| VLUE | equity | 2013-04-18 |
+| QUAL | equity | 2013-07-18 |
+| BTC-USD | crypto | 2014-09-17 |
+| LTC-USD | crypto | 2014-09-17 |
+| XLRE | equity | 2015-10-08 |
+| ADA-USD | crypto | 2017-11-09 |
+| BNB-USD | crypto | 2017-11-09 |
+| DOGE-USD | crypto | 2017-11-09 |
+| ETH-USD | crypto | 2017-11-09 |
+| XRP-USD | crypto | 2017-11-09 |
+
+Last bar: 2026-12-15. Survivorship: the ETFs listed are those alive today; funds closed earlier are absent.

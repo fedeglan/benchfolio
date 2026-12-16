@@ -1,6 +1,6 @@
 # benchFolio configuration. Every key is optional; these are the defaults behind the published results.
 [run]
-start = "2008-01-01"        # first month of the evaluation window
+start = "2004-01-30"        # first month of the evaluation window
 end = ""                    # empty = all available data
 seed = 42
 
