@@ -96,3 +96,47 @@ def test_cli_list_and_leaderboard(capsys, tmp_path):
     assert cli.main(["--config", "none.toml", "leaderboard", "--plot", str(tmp_path / "lb.png")]) == 0
     out = capsys.readouterr().out
     assert "| EW |" in out and (tmp_path / "lb.png").exists()
+
+
+def test_config_using_restores_globals_reaches_the_combiner_seed_and_refuses_reentry():
+    from benchfolio._engine import config as EC
+    from benchfolio._engine.fund import combiners as CB
+    from benchfolio._engine.fund import portfolio as PF
+    before = (dict(PF.LIMITS), EC.SEED, CB.SEED, EC.BORROW_BPS_PER_YEAR, dict(EC.COST_BPS))
+    cfg = bf.Config(seed=7, risk={"vol_target": 0.2, "scale_max": 3.0}, costs={"borrow_bps_per_year": 99.0})
+    with cfg.using():
+        assert PF.LIMITS["vol_target"] == 0.2 and PF.LIMITS["scale_max"] == 3.0
+        assert EC.SEED == 7 and CB.SEED == 7 and EC.BORROW_BPS_PER_YEAR == 99.0
+        with pytest.raises(RuntimeError, match="not re-entrant"), bf.Config().using():
+            pass
+        assert PF.LIMITS["scale_max"] == 3.0                      # the refused inner block changed nothing
+    assert (dict(PF.LIMITS), EC.SEED, CB.SEED, EC.BORROW_BPS_PER_YEAR, dict(EC.COST_BPS)) == before
+    with bf.Config().using():                                      # the lock was released
+        pass
+
+
+def test_prior_trials_raises_on_a_missing_record(tmp_path):
+    import importlib.util
+    from pathlib import Path
+
+    from benchfolio._engine import config as EC
+    spec = importlib.util.spec_from_file_location("run_round5_probe", Path(__file__).parents[1] / "scripts" / "run_round5.py")
+    assert spec and spec.loader
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    with EC.using_home(tmp_path), pytest.raises(FileNotFoundError, match="prior trial record missing"):
+        mod.prior_trials()
+
+
+def test_cli_outside_the_repo_gives_a_clear_error_with_the_fix(capsys, tmp_path):
+    for cmd in (["leaderboard"], ["report"]):
+        assert cli.main(["--root", str(tmp_path), "--config", "none.toml", *cmd]) == 2
+        err = capsys.readouterr().err
+        assert "not found" in err and "--root" in err and "BENCHFOLIO_HOME" in err and "Traceback" not in err
+
+
+def test_cli_leaderboard_prints_the_risk_matched_columns(capsys):
+    assert cli.main(["--config", "none.toml", "leaderboard"]) == 0
+    out = capsys.readouterr().out
+    for col in ("Realised vol", "@10% vol", "(x NAV/yr)", "Eff. bets", "Div. ratio", "MCS p"):
+        assert col in out

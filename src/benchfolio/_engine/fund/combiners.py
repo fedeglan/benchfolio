@@ -267,15 +267,6 @@ def panel(R: pd.DataFrame, ctx: pd.DataFrame):
     return X, y, y_raw, mask
 
 
-def purged_kfold(n: int, k: int = 5, embargo: int = 1):
-    """Contiguous test folds; training excludes `embargo` rows on each side of the test block (purge + embargo)."""
-    edges = np.linspace(0, n, k + 1).astype(int)
-    for a, b in zip(edges[:-1], edges[1:], strict=True):
-        test = np.arange(a, b)
-        train = np.array([i for i in range(n) if i < a - embargo or i >= b + embargo])
-        yield train, test
-
-
 class GBM(_Online):
     def __init__(self):
         super().__init__()

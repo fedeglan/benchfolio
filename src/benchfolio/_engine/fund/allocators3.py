@@ -132,16 +132,34 @@ def walk_forward_weights3(monthly_returns: pd.DataFrame, name: str, dates) -> pd
     return pd.DataFrame(rows).T
 
 
+def _entropy_bets(b: np.ndarray) -> float:
+    p = np.clip(np.asarray(b, float) ** 2, 0, None)
+    p = p / p.sum()
+    p = p[p > 1e-12]
+    return float(np.exp(-(p * np.log(p)).sum()))
+
+
 def enb_and_dr(w: pd.Series, R: pd.DataFrame) -> dict:
-    """Effective number of bets (Meucci entropy of principal-component risk shares), diversification ratio, avg corr."""
+    """Diversification statistics of a weight vector on the shrunk, positive-definite covariance of ``R``.
+
+    * ``enb``: effective number of bets by minimum torsion (Meucci, Santangelo and Deguest 2015). Standardised assets z
+      (correlation rho) are mapped to uncorrelated factors f = t z with t rho t' = I and t as close to the identity as
+      possible (min ||t - I||_F); the closed form is the symmetric orthogonalisation t = rho^(-1/2). The portfolio's
+      exposure to the factors is b = rho^(1/2) D w (D = volatilities) and ENB = exp(entropy of the shares b_i^2 / sum b^2),
+      between 1 and N. Unlike the principal-component version it does not collapse when all assets share a common factor.
+    * ``enb_pca``: Meucci's (2009) entropy of principal-component risk shares, kept as a diagnostic only. For an equal-weight
+      book of positively correlated assets it is dominated by the first component and reads close to 1 whatever N is.
+    * ``div_ratio``: Choueifaty-Coignard diversification ratio, weighted average volatility over portfolio volatility.
+    * ``avg_pair_corr``: mean pairwise correlation of the (shrunk) matrix.
+    """
     cols = list(w.index[w > 0])
     sig, C, S = estimate_cov(R[cols])
     x = w[cols].to_numpy()
-    ev, V = np.linalg.eigh(S)
-    p = (V.T @ x) ** 2 * ev
-    p = np.clip(p, 0, None)
-    p = p / p.sum()
-    p = p[p > 1e-12]
     n = len(cols)
-    return {"n_sleeves": n, "enb": float(np.exp(-(p * np.log(p)).sum())), "div_ratio": float(x @ sig / np.sqrt(x @ S @ x)),
+    ev, V = np.linalg.eigh(S)
+    enb_pca = _entropy_bets((V.T @ x) * np.sqrt(np.clip(ev, 0, None)))
+    cv, cV = np.linalg.eigh((C + C.T) / 2.0)
+    root = (cV * np.sqrt(np.clip(cv, 0, None))) @ cV.T                       # rho^(1/2)
+    enb = _entropy_bets(root @ (x * sig))
+    return {"n_sleeves": n, "enb": enb, "enb_pca": enb_pca, "div_ratio": float(x @ sig / np.sqrt(x @ S @ x)),
             "avg_pair_corr": float(C[~np.eye(n, dtype=bool)].mean()) if n > 1 else 0.0}

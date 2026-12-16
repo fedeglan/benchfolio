@@ -70,7 +70,6 @@ if __name__ == "__main__":
     # effective bets of the catalogue (equal weight) and NAV of flagship vs 1/N
     lb = json.loads(Path(R5 / "leaderboard.json").read_text())
     enb = float(lb["catalogue_enb"]["enb"])          # same definition as the combiner table (allocators3.enb_and_dr)
-    Path(R5 / "catalogue_enb.json").write_text(json.dumps({"effective_bets_equal_weight": enb, "n_strategies": len(cm)}))
     cache = pickle.loads(Path(R5 / "_cache.pkl").read_bytes())
     fl = lb["flagship"]
     fig, ax = plt.subplots(figsize=(7, 3.2))

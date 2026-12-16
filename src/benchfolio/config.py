@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import importlib
+import threading
 import tomllib
 from collections.abc import Iterator
 from contextlib import contextmanager
@@ -9,6 +10,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from benchfolio._engine import config as _c
+from benchfolio._engine.fund import combiners as _cb
 from benchfolio._engine.fund import portfolio as _pf
 
 DEFAULT_TOML = """\
@@ -32,7 +34,6 @@ borrow_bps_per_year = 50.0  # short financing
 
 [universe]
 # the ETF/FX/crypto universe is defined in src/benchfolio/_engine/config.py (UNIVERSE); data come from Yahoo Finance and FRED
-extra_strategies = []       # names registered by your own module
 modules = []                # python modules imported before running, to register strategies and combiners
 """
 
@@ -59,25 +60,33 @@ class Config:
     def using(self) -> Iterator[Config]:
         """Apply the settings to the engine for the duration of the block and restore the previous values on exit.
 
-        The engine reads its limits, costs and seed from module-level constants; this context manager is the only
-        place that touches them, and it never leaves them modified.
+        The engine reads its limits, costs and seeds from module-level constants (``portfolio.LIMITS``,
+        ``config.COST_BPS`` / ``BORROW_BPS_PER_YEAR`` / ``SEED`` and ``combiners.SEED``). This context manager is the
+        only code that changes them and it always puts them back. It is **not thread-safe**: a second ``using()`` entered
+        while one is active (another thread, or nested) raises ``RuntimeError`` instead of silently mixing settings.
         """
-        saved = (dict(_pf.LIMITS), _c.BORROW_BPS_PER_YEAR, dict(_c.COST_BPS), _c.SEED)
-        r = self.risk
-        for k in ("vol_target", "scale_max", "gross_max", "net_min", "net_max", "asset_max"):
-            if k in r:
-                _pf.LIMITS[k] = float(r[k])
-        for k, v in self.costs.items():
-            if k == "borrow_bps_per_year":
-                _c.BORROW_BPS_PER_YEAR = float(v)
-            elif k in _c.COST_BPS:
-                _c.COST_BPS[k] = float(v)
-        _c.SEED = self.seed
-        for m in self.modules:
-            importlib.import_module(m)
+        if not _ACTIVE.acquire(blocking=False):
+            raise RuntimeError("Config.using() is not re-entrant or thread-safe: another configuration is already applied")
+        saved = (dict(_pf.LIMITS), _c.BORROW_BPS_PER_YEAR, dict(_c.COST_BPS), _c.SEED, _cb.SEED)
         try:
+            r = self.risk
+            for k in ("vol_target", "scale_max", "gross_max", "net_min", "net_max", "asset_max"):
+                if k in r:
+                    _pf.LIMITS[k] = float(r[k])
+            for k, v in self.costs.items():
+                if k == "borrow_bps_per_year":
+                    _c.BORROW_BPS_PER_YEAR = float(v)
+                elif k in _c.COST_BPS:
+                    _c.COST_BPS[k] = float(v)
+            _c.SEED = _cb.SEED = self.seed
+            for m in self.modules:
+                importlib.import_module(m)
             yield self
         finally:
             _pf.LIMITS.clear(); _pf.LIMITS.update(saved[0])
-            _c.BORROW_BPS_PER_YEAR, _c.SEED = saved[1], saved[3]
+            _c.BORROW_BPS_PER_YEAR, _c.SEED, _cb.SEED = saved[1], saved[3], saved[4]
             _c.COST_BPS.clear(); _c.COST_BPS.update(saved[2])
+            _ACTIVE.release()
+
+
+_ACTIVE = threading.Lock()

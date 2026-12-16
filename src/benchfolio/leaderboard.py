@@ -34,12 +34,33 @@ class Leaderboard:
         t = self.table[self.table["kind"] == kind]
         return t.sort_values("sharpe", ascending=False)
 
+    COLUMNS = [("sharpe", "Sharpe"), ("p_vs_EW", "p vs 1/N"), ("dsr", "DSR"), ("mcs_p", "MCS p"), ("ann_vol", "Realised vol"),
+               ("vm.ann_return", "Return @10% vol"), ("vm.max_dd", "Max DD @10% vol"), ("vm.turnover", "Turnover @10% vol (x NAV/yr)"),
+               ("vm.cost_drag", "Cost drag @10% vol"), ("enb", "Eff. bets"), ("div_ratio", "Div. ratio"), ("sharpe_2x_cost", "Sharpe 2x cost")]
+    PERCENT = {"ann_vol", "vm.ann_return", "vm.max_dd", "vm.cost_drag"}
+
+    def _flat(self, kind: str) -> pd.DataFrame:
+        t = self.ranked(kind)
+        out = {}
+        for key, _ in self.COLUMNS:
+            if "." in key:
+                outer, inner = key.split(".")
+                if outer in t:
+                    out[key] = [v.get(inner) if isinstance(v, dict) else None for v in t[outer]]
+            elif key in t:
+                out[key] = list(t[key])
+        return pd.DataFrame(out, index=t.index).astype(float)
+
     def to_markdown(self, kind: str = "combiner") -> str:
-        """Markdown table of the ranked rows, rounded to two decimals."""
-        cols = [c for c in ["sharpe", "p_vs_EW", "dsr", "max_dd", "turnover", "sharpe_2x_cost"] if c in self.table]
-        t = self.ranked(kind)[cols].astype(float).round(2)
-        head = "| name | " + " | ".join(cols) + " |\n|" + "---|" * (len(cols) + 1)
-        return head + "\n" + "\n".join(f"| {i} | " + " | ".join("" if pd.isna(v) else f"{v:.2f}" for v in r) + " |" for i, r in t.iterrows())
+        """Markdown table of the ranked rows. Return, drawdown, turnover and cost are stated at a common 10% volatility, so
+        rows are comparable at equal risk; the realised volatility of each row is shown next to them."""
+        t = self._flat(kind)
+        labels = dict(self.COLUMNS)
+        head = "| name | " + " | ".join(labels[c] for c in t.columns) + " |\n|" + "---|" * (len(t.columns) + 1)
+
+        def fmt(c, v):
+            return "" if pd.isna(v) else (f"{v:.1%}" if c in self.PERCENT else f"{v:.2f}")
+        return head + "\n" + "\n".join(f"| {i} | " + " | ".join(fmt(c, v) for c, v in r.items()) + " |" for i, r in t.iterrows())
 
     def plot(self, path: str | Path) -> Path:
         """Write a bar chart of net Sharpe with 95% bootstrap intervals and the 1/N level; returns the path."""

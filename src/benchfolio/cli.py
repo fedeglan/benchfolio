@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import sys
 from pathlib import Path
 
 from benchfolio._engine import config as C
@@ -10,7 +11,7 @@ from .config import Config
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(prog="benchfolio", description="benchFolio: classic strategies tracked live, N ways to combine them. "
+    ap = argparse.ArgumentParser(prog="benchfolio", description="benchFolio: classic systematic strategies on a paper tracker, and 16 ways to combine them. "
                                  "Paper trading only, not investment advice.")
     ap.add_argument("--root", help="working directory holding data/, reports/ and track_record/ "
                     "(default: $BENCHFOLIO_HOME, then the current directory)")
@@ -31,7 +32,12 @@ def main(argv: list[str] | None = None) -> int:
     a = ap.parse_args(argv)
     cfg = Config.load(a.config)
     with C.using_home(a.root), cfg.using():
-        return _run(a, cfg)
+        try:
+            return _run(a, cfg)
+        except FileNotFoundError as e:
+            print(f"error: {e.filename or e}: not found.\nbenchfolio reads data/, reports/ and track_record/ from the working root "
+                  f"({C.home()}). Run it from the repository root, pass --root DIR, or set BENCHFOLIO_HOME.", file=sys.stderr)
+            return 2
 
 
 def _run(a: argparse.Namespace, cfg: Config) -> int:

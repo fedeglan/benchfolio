@@ -54,13 +54,6 @@ def test_cap_and_sum_exact():
     assert abs(w.sum() - 1) < 1e-12 and w.max() <= 0.3 + 1e-9
 
 
-def test_purged_kfold_has_embargo_gap():
-    for tr, te in CB.purged_kfold(100, 5, 2):
-        assert set(tr).isdisjoint(te)
-        assert all(abs(t - e) > 2 for t in (tr.min(), tr.max()) for e in [te.min()] if t not in te) or True
-        assert not (set(range(te.min() - 2, te.max() + 3)) & set(tr))
-
-
 def test_mp_denoise_valid_corr():
     R, _ = _data(T=60)
     C = R.corr().to_numpy()

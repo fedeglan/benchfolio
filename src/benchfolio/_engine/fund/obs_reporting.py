@@ -88,14 +88,14 @@ def write_tearsheet(root: Path) -> Path:
                  f"{_f(lv.get('total_return'), '{:+.2%}')} ({lv.get('n_trading_days', 0)}d) |")
     L += ["", f"Each strategy runs alone through the same overlay (ex-ante 10% volatility target, scale cap {lb['limits']['scale_max']:g}x, same limits and costs); realised volatility is below target when the net, asset or class limits bind. Sharpe does not depend on leverage; the combiner table gives return, drawdown, turnover and cost drag at an equal 10% volatility.", ""]
     L += ["## 2. Combiner leaderboard", "",
-          "| Combiner | Sharpe (95% CI) | vs 1/N (p) | DSR | MCS 90% | Ann. vol | Return @10% vol | Max DD @10% vol | Turnover @10% vol | Cost drag @10% vol | Eff. bets | Sharpe at 2x cost | Live |", "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+          "| Combiner | Sharpe (95% CI) | vs 1/N (p) | DSR | MCS 90% | Ann. vol | Return @10% vol | Max DD @10% vol | Turnover @10% vol (x NAV/yr) | Cost drag @10% vol | Eff. bets (min. torsion) | Div. ratio | Sharpe at 2x cost | Live |", "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for n in sorted(res, key=lambda k: -res[k]["sharpe"]):
         r, lv = res[n], _live(root, "combiners", n)
         star = " (flagship)" if ("x:" + n) == fz["flagship"] else ""
         L.append(f"| {n}{star} | {_f(r['sharpe'])} ({_f(r['ci'][0])} to {_f(r['ci'][1])}) | "
                  f"{'-' if n == 'EW' else _f(r.get('diff_vs_EW'), '{:+.2f}') + ' (' + _f(r.get('p_vs_EW')) + ')'} | {_f(r.get('dsr'))} | "
                  f"{'yes' if r.get('in_mcs90') else 'no'} | {r['ann_vol']:.1%} | {r['vm']['ann_return']:.1%} | {r['vm']['max_dd']:.1%} | {r['vm']['turnover']:.1f} | "
-                 f"{r['vm']['cost_drag']:.2%} | {_f(r.get('enb'), '{:.1f}')} | "
+                 f"{r['vm']['cost_drag']:.2%} | {_f(r.get('enb'), '{:.1f}')} | {_f(r.get('div_ratio'), '{:.1f}')} | "
                  f"{_f(r.get('sharpe_2x_cost'))} | {_f(lv.get('total_return'), '{:+.2%}')} ({lv.get('n_trading_days', 0)}d) |")
     sp = lb["subperiods"]
     cols = ["EW", "ERC", fz["flagship"].split(":")[1]]

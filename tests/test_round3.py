@@ -92,3 +92,22 @@ def test_fund_accepts_r3_allocator(mk3):
     tg = {n: S.by_name(n).targets(mk3) for n in names}
     fr = PF.build_fund(mk3, names, "r3:ERC", sleeve_targets=tg)
     assert not fr.decisions.empty and np.allclose(fr.alloc.sum(axis=1).iloc[-1], 1.0)
+
+
+def test_minimum_torsion_enb_known_cases():
+    """Uncorrelated equal-risk assets give N bets; a common factor collapses the PCA version but not the torsion one."""
+    rng = np.random.default_rng(0)
+    n, T = 8, 4000
+    idx = pd.date_range("2000-01-31", periods=T, freq="ME")
+    cols = list("abcdefgh")
+    ind = pd.DataFrame(rng.normal(0, 0.02, (T, n)), index=idx, columns=cols)
+    w = pd.Series(1.0 / n, index=cols)
+    d0 = A3.enb_and_dr(w, ind)
+    assert d0["enb"] == pytest.approx(n, rel=0.05) and d0["div_ratio"] == pytest.approx(np.sqrt(n), rel=0.05)
+    common = rng.normal(0, 0.02, (T, 1))
+    corr = pd.DataFrame(0.5 * common + 0.5 * rng.normal(0, 0.02, (T, n)), index=idx, columns=cols)     # one shared factor
+    d1 = A3.enb_and_dr(w, corr)
+    assert d1["enb_pca"] < 0.6 * d1["enb"]                       # the PCA reading collapses, the torsion one stays high
+    assert 1.0 <= d1["enb_pca"] <= d1["enb"] <= n + 1e-6
+    one = pd.Series([1.0, 0, 0, 0, 0, 0, 0, 0], index=cols)
+    assert A3.enb_and_dr(one, ind)["enb"] == pytest.approx(1.0)

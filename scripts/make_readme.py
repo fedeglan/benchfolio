@@ -15,7 +15,6 @@ def render() -> str:
     """Return the README text; every number is read from reports/round5."""
     lb = json.loads(Path(R5 / "leaderboard.json").read_text())
     st = json.loads(Path(R5 / "strategies.json").read_text())
-    enb = json.loads(Path(R5 / "catalogue_enb.json").read_text())
     res, sub, ds = lb["results"], lb["subperiods"], lb["dsr_spec"]
     r = pd.DataFrame(res).T.astype({"sharpe": float, "p_vs_EW": float, "dsr": float, "enb": float})
     top = r.sort_values("sharpe", ascending=False).head(5)
@@ -30,7 +29,7 @@ def render() -> str:
     sigtxt = (f"{len(worse)} combiners differ significantly from 1/N (p < 0.10), all of them for the worse ({', '.join(worse)})." if worse and not better
               else f"Significant differences from 1/N (p < 0.10): better {better or 'none'}, worse {worse or 'none'}.")
     lines = [f"| {n} | {f2(v['sharpe'])} ({f2(v['ci'][0])} to {f2(v['ci'][1])}) | {'-' if n == 'EW' else f2(v['p_vs_EW'])} | {f2(v['dsr'])} | {v['mcs_p']:.2f} | "
-             f"{'yes' if v['in_mcs90'] else 'no'} | {v['ann_vol']:.1%} | {v['vm']['ann_return']:.1%} | {v['vm']['max_dd']:.1%} | {v['vm']['turnover']:.1f} | {v['vm']['cost_drag']:.2%} | {f2(v['sharpe_2x_cost'])} |" for n, v in
+             f"{'yes' if v['in_mcs90'] else 'no'} | {v['ann_vol']:.1%} | {v['vm']['ann_return']:.1%} | {v['vm']['max_dd']:.1%} | {v['vm']['turnover']:.1f} | {v['vm']['cost_drag']:.2%} | {v['enb']:.1f} | {v['div_ratio']:.1f} | {f2(v['sharpe_2x_cost'])} |" for n, v in
              sorted(res.items(), key=lambda kv: -kv[1]["sharpe"])]
     cols = ["EW", "ERC", fl.split(":")[1] if ":" in fl else fl]
     cols = list(dict.fromkeys(cols + [top.index[0]]))
@@ -68,26 +67,27 @@ Python API: `Strategy`, `Combiner`, `register_strategy`, `register_combiner`, `B
 {sigtxt} The Deflated Sharpe of the combiner family ({ds['combiner_family']['n_trials']} trials, variance of that family) is at most {f2(r['dsr'].max())} for any combiner.
 The Model Confidence Set at 90%, run on volatility-matched returns so that leverage is not rewarded, keeps {n_mcs} of 16 combiners; on raw returns it would keep {lb['mcs_raw_returns']['retained']}. {n_pos} of {len(CATALOGUE)} strategies have a positive net Sharpe on their own;
 the three best are {', '.join(f'`{n}` ({f2(v)})' for n, v in best_s.items())}.
-The catalogue is not as diversified as its size suggests: the effective number of bets of the 1/N portfolio is {f2(ew['enb'])} (Meucci entropy of principal-component risk shares, [docs/stats.md](docs/stats.md)) and the equal-weight catalogue has
-{enb['effective_bets_equal_weight']:.1f} effective bets for {enb['n_strategies']} strategies.
+Diversification of the 1/N book (time-averaged weights, shrunk covariance of strategy returns, [docs/stats.md](docs/stats.md)): average pairwise correlation {f2(ew['avg_pair_corr'])},
+diversification ratio {f2(ew['div_ratio'])} (weighted average volatility over portfolio volatility), effective number of bets {f2(ew['enb'])} by minimum torsion
+(Meucci-Santangelo-Deguest 2015), out of {ew['n_sleeves']} strategies. Equal capital is not equal risk: ERC spreads risk more evenly, with {f2(res['ERC']['enb'])} effective bets.
 The flagship, chosen by a rule fixed before any round-5 backtest (default ERC; switch only if score >= ERC + 0.10 and paired p < 0.10 versus ERC; score = Sharpe - 0.02 x turnover),
 is **{fl}**. {'No combiner met the switch condition, so the default stands' if not lb['qualifiers'] else 'It met the switch condition'}; it is not claimed to beat 1/N (p = {f2(res[fl.split(':')[-1]]['p_vs_EW']) if fl.split(':')[-1] != 'EW' else '-'}).
 
 Top five by net Sharpe (full table below):
 
-| Combiner | Sharpe | p vs 1/N | DSR | MCS p |
-|---|---|---|---|---|
-""" + "\n".join(f"| {n} | {f2(v['sharpe'])} | {f2(v['p_vs_EW']) if n != 'EW' else '-'} | {f2(v['dsr'])} | {v['mcs_p']:.2f} |" for n, v in top.iterrows()) + f"""
+| Combiner | Sharpe | p vs 1/N | DSR | MCS p | Realised ann. vol |
+|---|---|---|---|---|---|
+""" + "\n".join(f"| {n} | {f2(v['sharpe'])} | {f2(v['p_vs_EW']) if n != 'EW' else '-'} | {f2(v['dsr'])} | {v['mcs_p']:.2f} | {v['ann_vol']:.1%} |" for n, v in top.iterrows()) + f"""
 
 ### Full combiner table
 
-| Combiner | Sharpe (95% CI) | p vs 1/N | DSR (N={ds['combiner_family']['n_trials']}) | MCS p | In 90% MCS | Ann. vol | Return @10% vol | Max DD @10% vol | Turnover @10% vol | Cost drag @10% vol | Sharpe at 2x cost |
-|---|---|---|---|---|---|---|---|---|---|---|---|
+| Combiner | Sharpe (95% CI) | p vs 1/N | DSR (N={ds['combiner_family']['n_trials']}) | MCS p | In 90% MCS | Ann. vol | Return @10% vol | Max DD @10% vol | Turnover @10% vol (x NAV/yr) | Cost drag @10% vol | Eff. bets | Div. ratio | Sharpe at 2x cost |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 """ + "\n".join(lines) + f"""
 
 ### Robustness by subperiod (descriptive)
 
-The same walk-forward, cut into 5-year blocks and a recent-period block (2023+). Nothing is re-fitted per block and no block is used to choose anything.
+The same walk-forward, cut into consecutive non-overlapping 5-year blocks from its first date (the last block is the remainder); each label is the first and last date in the block. Nothing is re-fitted per block and no block is used to choose anything.
 
 | Period | {' | '.join(cols)} | median strategy |
 |---|{'---|' * (len(cols) + 1)}

@@ -1,4 +1,4 @@
-"""benchFolio (Benchmark Portfolio): classic systematic strategies tracked live, and many ways to combine them.
+"""benchFolio (Benchmark Portfolio): classic systematic strategies on a paper tracker, and many ways to combine them.
 
 Proof of concept. Paper trading only, no capital, not investment advice.
 """

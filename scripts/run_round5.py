@@ -65,11 +65,16 @@ def prior_trials() -> tuple[list[float], list[float]]:
 
     def load(rel):
         p_ = rep / rel
-        return json.loads(Path(p_).read_text()) if p_.exists() else {}
+        if not p_.exists():
+            raise FileNotFoundError(f"prior trial record missing: {p_} (the trial count of the Deflated Sharpe depends on it)")
+        return json.loads(p_.read_text())
     strat = [load(f"gate/{n}.json").get("sharpe") for n in ("xasset_baseline", "xasset_ml", "ts_trend", "vix_carry", "st_reversal",
                                                           "risk_parity", "fx_carry_value")]
     for rd in ("round2", "round3"):
-        strat += [json.loads(Path(f_).read_text()).get("sharpe") for f_ in sorted((rep / rd).glob("gate_*.json"))]
+        files = sorted((rep / rd).glob("gate_*.json"))
+        if not files:
+            raise FileNotFoundError(f"no gate_*.json under {rep / rd}")
+        strat += [json.loads(f_.read_text()).get("sharpe") for f_ in files]
     strat += [v.get("sharpe") for v in load("round4/strategies_selection_window.json").values()]
     comb = [v.get("sharpe") for v in load("allocators_all_candidates.json").get("results", {}).values()]
     comb += [v.get("sharpe_common_window") for v in load("round2/allocators_selection_window.json").get("results", {}).values()]
@@ -145,15 +150,17 @@ if __name__ == "__main__":
                "corr_vol_mean": float(np.corrcoef([res[n]["ann_vol"] for n in names], [res[n]["ann_return"] for n in names])[0, 1])}
     qual = [n for n in res if n != "ERC" and res[n]["score"] >= res["ERC"]["score"] + 0.10 and res[n]["p_vs_ERC"] < 0.10]
     flagship = max(qual, key=lambda n: res[n]["score"]) if qual else "ERC"
-    # effective number of bets: ONE definition (Meucci entropy of principal-component risk shares on the shrunk, PSD covariance)
+    # effective number of bets: ONE definition (minimum torsion on the shrunk, PSD covariance; allocators3.enb_and_dr)
     cat_w = pd.Series(1.0 / len(CATALOGUE), index=CATALOGUE)
     catalogue_enb = A3.enb_and_dr(cat_w, mret.loc[START:])
-    # subperiods (descriptive robustness): consecutive 5-year blocks from the first walk-forward month, plus 2023+
+    # subperiods (descriptive robustness): consecutive, non-overlapping 5-year blocks from the first walk-forward date;
+    # the last block is whatever remains. Each label is the first and last date actually in the block.
     edges = list(pd.date_range(START, END, freq=pd.DateOffset(years=5)))
-    blocks = [(a, min(a + pd.DateOffset(years=5) - pd.Timedelta(days=1), END)) for a in edges]
+    blocks = [(a, (edges[i + 1] - pd.Timedelta(days=1)) if i + 1 < len(edges) else END) for i, a in enumerate(edges)]
     sub = {}
-    for a, b in blocks + [(pd.Timestamp("2023-01-01"), END)]:
-        lab = "recent 2023+" if a == pd.Timestamp("2023-01-01") else f"{a.year}-{b.year}"
+    for a, b in blocks:
+        days = sims["EW"][0].loc[a:b].index
+        lab = f"{days[0].date()} to {days[-1].date()}"
         sub[lab] = {n: M.sharpe(E.monthly(sims[n][0].loc[a:b, "net"])) for n in names}
         sub[lab]["_strategies_median"] = float(np.nanmedian([M.sharpe(E.monthly(sact[s]["net"].loc[a:b])) for s in CATALOGUE
                                                               if len(sact[s].loc[a:b]) > 126]))
