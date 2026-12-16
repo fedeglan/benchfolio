@@ -121,7 +121,9 @@ def _read_fred(sid: str) -> pd.Series:
 
 
 def load_prices() -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
-    rd = lambda n: pd.read_csv(C.data_dir() / n, index_col=0, parse_dates=True).sort_index()
+    def rd(n):
+        return pd.read_csv(C.data_dir() / n, index_col=0, parse_dates=True).sort_index()
+
     return rd("adj_close.csv"), rd("close.csv"), rd("dividends.csv")
 
 

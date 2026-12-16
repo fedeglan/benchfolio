@@ -23,7 +23,7 @@ def earned_days(name: str, mkt) -> pd.DatetimeIndex:
 
 
 def sessions_in(idx: pd.DatetimeIndex, a: str, b: str) -> pd.DatetimeIndex:
-    return idx[(idx >= a) & (idx <= b)]
+    return idx[(idx >= pd.Timestamp(a)) & (idx <= pd.Timestamp(b))]
 
 
 def window_only(days: pd.DatetimeIndex) -> pd.DatetimeIndex:

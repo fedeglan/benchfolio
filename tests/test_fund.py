@@ -32,9 +32,12 @@ def test_sleeve_ignores_future_shocks(fmkt, name):
     from benchfolio._engine.fund.market import Market
     cut = fmkt.adj.index[1500]
     after = fmkt.adj.index > cut
-    adj = fmkt.adj.copy(); adj.loc[after] = adj.loc[after] * 3.0
-    vix = fmkt.vix.copy(); vix[after] = 80.0
-    spot = fmkt.spot.copy(); spot.loc[after] = 9.0
+    adj = fmkt.adj.copy()
+    adj.loc[after] = adj.loc[after] * 3.0
+    vix = fmkt.vix.copy()
+    vix[after] = 80.0
+    spot = fmkt.spot.copy()
+    spot.loc[after] = 9.0
     m2 = Market(adj, fmkt.macro, vix, fmkt.vix3m, spot)
     sl = S.by_name(name)
     a, b = sl.targets(fmkt).loc[:cut], sl.targets(m2).loc[:cut]
@@ -113,7 +116,8 @@ def test_allocator_weights_use_past_returns_only():
     idx = pd.date_range("2010-01-31", periods=80, freq="ME")
     R = pd.DataFrame(rng.normal(0.004, 0.03, (80, 3)), index=idx, columns=list("abc"))
     w1 = A.walk_forward_weights(R, "HRP", idx[40:60])
-    R2 = R.copy(); R2.iloc[60:] = 9.9
+    R2 = R.copy()
+    R2.iloc[60:] = 9.9
     w2 = A.walk_forward_weights(R2, "HRP", idx[40:60])
     pd.testing.assert_frame_equal(w1, w2)
 

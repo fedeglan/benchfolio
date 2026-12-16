@@ -131,12 +131,12 @@ def c_nco(Rc, **k):
     D = np.sqrt(np.clip((1 - Cd) / 2, 0, None))
     best, lab = -2.0, np.zeros(n, int)
     for kc in range(2, min(6, n - 1) + 1):
-        l = KMeans(kc, n_init=10, random_state=SEED).fit_predict(D)
-        if len(set(l)) < 2:
+        lbl = KMeans(kc, n_init=10, random_state=SEED).fit_predict(D)
+        if len(set(lbl)) < 2:
             continue
-        s = silhouette_score(D, l)
+        s = silhouette_score(D, lbl)
         if s > best:
-            best, lab = s, l
+            best, lab = s, lbl
     ks = sorted(set(lab))
     W = np.zeros((n, len(ks)))
     for j, c in enumerate(ks):

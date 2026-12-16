@@ -79,8 +79,14 @@ class Leaderboard:
         if "EW" in t.index:
             ew_sharpe = float(t["sharpe"].loc["EW"])  # type: ignore[arg-type]
             ax.axhline(ew_sharpe, color="C3", ls="--", lw=0.8, label="1/N")
-        ax.set_xticks(x); ax.set_xticklabels(t.index, rotation=60, fontsize=8)
-        ax.axhline(0, color="k", lw=0.6); ax.set_ylabel("net Sharpe"); ax.legend(fontsize=8); ax.grid(alpha=0.3)
+        ax.set_xticks(x)
+        ax.set_xticklabels(t.index, rotation=60, fontsize=8)
+        ax.axhline(0, color="k", lw=0.6)
+        ax.set_ylabel("net Sharpe")
+        ax.legend(fontsize=8)
+        ax.grid(alpha=0.3)
         ax.set_title("benchFolio leaderboard: 16 combiners over the strategy catalogue (paper, simulated)")
-        fig.tight_layout(); fig.savefig(path, dpi=130); plt.close(fig)
+        fig.tight_layout()
+        fig.savefig(path, dpi=130)
+        plt.close(fig)
         return Path(path)

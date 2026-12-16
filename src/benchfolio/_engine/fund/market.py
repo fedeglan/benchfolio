@@ -30,7 +30,9 @@ class Market:
 
     def truncate(self, asof) -> Market:
         a = pd.Timestamp(asof)
-        cut = lambda x: x.loc[:a]
+        def cut(x):
+            return x.loc[:a]
+
         return Market(cut(self.adj), {k: cut(v) for k, v in self.macro.items()},
                       cut(self.vix), cut(self.vix3m), cut(self.spot))
 
@@ -82,7 +84,9 @@ def load_market() -> Market:
     macro = D.load_macro(adj.index)
     r10 = D._read_fred(C.FRED_REAL10) / 100.0
     macro["real10"] = r10.reindex(adj.index.union(r10.index)).ffill().shift(1).reindex(adj.index)
-    rd = lambda n: pd.read_csv(C.data_dir() / f"cboe_{n}.csv", index_col=0, parse_dates=True).iloc[:, 0].sort_index()
+    def rd(n):
+        return pd.read_csv(C.data_dir() / f"cboe_{n}.csv", index_col=0, parse_dates=True).iloc[:, 0].sort_index()
+
     spot = {}
     for ccy, (sid, inv) in C.FRED_SPOT.items():
         s = D._read_fred(sid)

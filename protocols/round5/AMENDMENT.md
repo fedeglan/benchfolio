@@ -1,7 +1,7 @@
-# Round 5 amendment (written before the re-run)
+# Round 5 amendment
 
 The first round-5 pass was reviewed independently. The review found engine timing sound and the results reproducible, and found the points below.
-This amendment is committed before the full-history walk-forward is re-run. Nothing in it was chosen after seeing the re-run; where a choice remained
+This amendment is a frozen protocol committed before the run it governs; the timestamps are local git commits, not externally verified. Nothing in it was chosen after seeing that run; where a choice remained
 open (the leverage caps), the value was fixed by a vol-target experiment on the equal-weight fund and three single strategies, listed here.
 The catalogue (59 strategies), the 16 combiners, the window rule, the costs and the flagship rule are unchanged.
 
@@ -24,16 +24,27 @@ The catalogue (59 strategies), the 16 combiners, the window rule, the costs and 
    on gross exposure; the achieved volatility is reported per row.
 4. **Costs with drift.** Positions drift with prices between rebalances. The engine now simulates the drifting weights and charges the trade back to
    the target on each rebalance day. The cost drag (annual, from costs and borrow) is reported per strategy and combiner.
-5. **One effective-number-of-bets definition.** Meucci entropy of the principal-component risk shares of the shrunk, positive-semidefinite covariance
+5. **One effective-number-of-bets definition** (superseded by item 11 below: the PCA entropy was replaced by the minimum-torsion ENB). Meucci entropy of the principal-component risk shares of the shrunk, positive-semidefinite covariance
    (`allocators3.estimate_cov`). The catalogue ENB is the same function at equal weights over the 59 strategies.
-6. **Calendar strategies.** `TomSeasonality`, `PreHoliday` and `SantaClaus` earn exactly the sessions their rule names, on the NYSE calendar
-   (a unit test lists the earned days for each).
+6. **Calendar strategies.** `TomSeasonality`, `PreHoliday` and `SantaClaus` earn exactly the sessions their rule names. A second independent audit
+   found the first calendar wrong in two ways (a Saturday New Year observed on Friday, and no ad-hoc closures: 2004-06-11, 2007-01-02, 2012-10-29/30,
+   2018-12-05, 2025-01-09, besides 9/11). Both are fixed: sessions are now derived from the real index, ad-hoc closures are encoded, and a decision dated
+   off the index moves to the next session with a warning instead of being dropped. Tests run every calendar strategy on the real index.
 7. **Smaller engine fixes.** `month_ends` on the NYSE calendar; sub-periods start at the first walk-forward month; bars fetched before the close
    are dropped; time-series momentum is measured on excess-of-cash returns; the empty crypto cross-sectional frame is float, not object.
 8. **Purge wording.** The first-pass text said GBM and E2E refit "with a 2-month purge". No such purge is implemented. What is implemented: a refit
    at date d uses only labels realised strictly before the decision month. This amendment replaces the sentence in the round-5 protocol above.
 9. **Live ledger.** The paper NAV is on the same excess-of-cash basis as the backtest, weights drift between decisions, and trades back to target are
    charged only on decision dates. An equality test runs the ledger day by day against the backtest engine.
+
+## Second audit amendment (committed before the run it governs)
+
+10. **Returns across data gaps.** A return is measured from the last observed price, so a missing bar no longer erases the move it spans.
+11. **Effective bets.** One number per row: the minimum-torsion ENB (Meucci, Santangelo and Deguest 2015), with the diversification ratio reported beside it.
+    The PCA-based ENB is kept as a diagnostic only, because it collapses under a common factor.
+12. **Sub-periods.** Consecutive, non-overlapping five-year blocks from the first walk-forward month, labelled with their exact first and last dates.
+13. **Bar completeness.** Each file is stamped with its fetch time; an equity bar is final after 16:45 ET, a crypto bar only once the next UTC day has begun.
+    Incompleteness is judged by the fetch time, not by the time of loading.
 
 ## What is not changed
 

@@ -8,7 +8,8 @@ from benchfolio._engine import config as C
 from benchfolio._engine.fund.catalogue import CATALOGUE, DISTINCT, PARENT, families
 
 R5 = C.reports_dir() / "round5"
-f2 = lambda x: f"{x:.2f}"
+def f2(x):
+    return f"{x:.2f}"
 
 
 def render() -> str:
@@ -70,7 +71,7 @@ the three best are {', '.join(f'`{n}` ({f2(v)})' for n, v in best_s.items())}.
 Diversification of the 1/N book (time-averaged weights, shrunk covariance of strategy returns, [docs/stats.md](docs/stats.md)): average pairwise correlation {f2(ew['avg_pair_corr'])},
 diversification ratio {f2(ew['div_ratio'])} (weighted average volatility over portfolio volatility), effective number of bets {f2(ew['enb'])} by minimum torsion
 (Meucci-Santangelo-Deguest 2015), out of {ew['n_sleeves']} strategies. Equal capital is not equal risk: ERC spreads risk more evenly, with {f2(res['ERC']['enb'])} effective bets.
-The flagship, chosen by a rule fixed before any round-5 backtest (default ERC; switch only if score >= ERC + 0.10 and paired p < 0.10 versus ERC; score = Sharpe - 0.02 x turnover),
+The flagship, chosen by a rule committed before the run it governs (local git timestamps, not externally verified) (default ERC; switch only if score >= ERC + 0.10 and paired p < 0.10 versus ERC; score = Sharpe - 0.02 x turnover),
 is **{fl}**. {'No combiner met the switch condition, so the default stands' if not lb['qualifiers'] else 'It met the switch condition'}; it is not claimed to beat 1/N (p = {f2(res[fl.split(':')[-1]]['p_vs_EW']) if fl.split(':')[-1] != 'EW' else '-'}).
 
 Top five by net Sharpe (full table below):

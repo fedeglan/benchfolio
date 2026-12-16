@@ -52,8 +52,12 @@ def fmkt():
     return Market(adj, macro, vix, vix3m, spot)
 
 
-def build_market(index: pd.DatetimeIndex, seed: int = 7):
-    """Synthetic market on ``index`` (all ETFs, auxiliary tickers, rates); no network, no data files."""
+def build_market(index: pd.DatetimeIndex, seed: int = 7, rich: bool = False):
+    """Synthetic market on ``index`` (all ETFs, auxiliary tickers, rates); no network, no data files.
+
+    ``rich=True`` makes every input move: assets start on staggered dates (the first quoted day is later for most of
+    them, as with real inceptions), spot FX follows a random walk, and cash, credit, real yields and the curve vary
+    over time, so that strategies on those inputs have something to trade and the look-ahead test cannot pass vacuously."""
     from benchfolio._engine.fund.market import Market
     rng = np.random.default_rng(seed)
     n = len(index)
@@ -66,7 +70,43 @@ def build_market(index: pd.DatetimeIndex, seed: int = 7):
     macro = {"curve": curve, "rf": rf, "baa": rf * 0, "fx": pd.DataFrame(0.01, index=index, columns=list(C.FRED_FX_RATES)),
              "real10": pd.Series(0.01 + 0.002 * np.sin(np.arange(n) / 90.0), index=index)}
     z = pd.Series(18.0, index=index)
-    return Market(adj, macro, z, z + 1, pd.DataFrame(1.0, index=index, columns=list(C.FRED_SPOT)))
+    if not rich:
+        return Market(adj, macro, z, z + 1, pd.DataFrame(1.0, index=index, columns=list(C.FRED_SPOT)))
+    t = np.arange(n)
+    for i, c in enumerate(tk):                                                    # staggered inceptions (a quarter of the assets start late)
+        if i % 4 == 3:
+            adj.loc[index[: int(rng.integers(300, 1200))], c] = np.nan
+    curve = pd.DataFrame({m: 0.02 + 0.015 * np.sin(t / (400.0 + 30 * j)) + 0.002 * j + 0.002 * rng.standard_normal(n).cumsum() / 30
+                          for j, m in enumerate(sorted(C.FRED_DAILY.values()))}, index=index)
+    macro = {"curve": curve, "rf": curve[0.25],
+             "baa": pd.Series(0.02 + 0.01 * np.cos(t / 300.0), index=index),
+             "fx": pd.DataFrame({c: 0.02 + 0.015 * np.sin(t / (250.0 + 40 * i)) for i, c in enumerate(C.FRED_FX_RATES)}, index=index),
+             "real10": pd.Series(0.01 + 0.01 * np.sin(t / 130.0), index=index)}
+    vix = pd.Series(18 + 6 * np.sin(t / 70.0) + rng.standard_normal(n), index=index).clip(9, 70)
+    spot = pd.DataFrame({c: np.exp(np.cumsum(rng.standard_normal(n) * 0.004)) for c in C.FRED_SPOT}, index=index)
+    return Market(adj, macro, vix, vix.rolling(20, min_periods=1).mean() + 1.5, spot)
+
+
+def shock_future(mkt, after, seed: int = 0):
+    """Copy of ``mkt`` whose every input dated after ``after`` is multiplied by independent log-normal noise (prices,
+    spot FX, cash, credit, real yields, the curve, FX rates, VIX and VIX3M). Nothing decided on or before ``after`` may change."""
+    from benchfolio._engine.fund.market import Market
+    rng = np.random.default_rng(seed)
+
+    def noisy(x):
+        x = x.copy()
+        m = x.index > pd.Timestamp(after)
+        shape = (int(m.sum()),) + x.shape[1:]
+        x.loc[m] = x.loc[m].to_numpy() * np.exp(rng.normal(0.0, 0.6, shape))
+        return x
+    macro = {k: noisy(v) if hasattr(v, "index") else v for k, v in mkt.macro.items()}
+    return Market(noisy(mkt.adj), macro, noisy(mkt.vix), noisy(mkt.vix3m), noisy(mkt.spot))
+
+
+@pytest.fixture(scope="session")
+def mk_rich():
+    """Synthetic market 2002-2014 with staggered inceptions and fully time-varying macro, spot and VIX inputs."""
+    return build_market(pd.bdate_range("2002-01-01", "2014-12-31"), seed=11, rich=True)
 
 
 @pytest.fixture(scope="session")

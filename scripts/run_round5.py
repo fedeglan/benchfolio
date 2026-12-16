@@ -80,7 +80,9 @@ def prior_trials() -> tuple[list[float], list[float]]:
     comb += [v.get("sharpe_common_window") for v in load("round2/allocators_selection_window.json").get("results", {}).values()]
     comb += [v.get("sharpe") for v in load("round3/allocators_selection_window.json").get("results", {}).values()]
     comb += [v.get("sharpe") for v in load("round4/leaderboard_selection_window.json").get("results", {}).values()]
-    keep = lambda xs: [float(x) for x in xs if x is not None and np.isfinite(x)]
+    def keep(xs):
+        return [float(x) for x in xs if x is not None and np.isfinite(x)]
+
     return keep(strat), keep(comb)
 
 
@@ -96,7 +98,7 @@ if __name__ == "__main__":
     live36 = mret.notna().rolling(36).sum().ge(36)
     start = live36.sum(axis=1).ge(20).idxmax()
     START, END = start, MKT.adj.index[-1]
-    print("window", START.date(), END.date(), flush=True)
+    print("window", START.date(), END.date(), flush=True)  # type: ignore[attr-defined]
     strat = {n: {"family": FAMILY[n], "variant_of": PARENT[n], "start": str(sact[n].index[0].date()),
                  **stats(solo[n], max(START, sact[n].index[0]), END)} for n in CATALOGUE}
     Path(OUT / "strategies.json").write_text(json.dumps(strat, indent=1, default=float))
@@ -145,7 +147,7 @@ if __name__ == "__main__":
     pv, keep = mcs(-Rvm, alpha=0.10, seed=C.SEED)
     for i, n in enumerate(names):
         res[n]["mcs_p"], res[n]["in_mcs90"] = float(pv[i]), bool(keep[i])
-    pv_raw, keep_raw = mcs(-np.column_stack([r[n].values for n in names]), alpha=0.10, seed=C.SEED)
+    pv_raw, keep_raw = mcs(-np.column_stack([r[n].values for n in names]), alpha=0.10, seed=C.SEED)  # type: ignore[misc]
     mcs_raw = {"retained": int(keep_raw.sum()), "retained_names": [n for n, k_ in zip(names, keep_raw, strict=True) if k_],
                "corr_vol_mean": float(np.corrcoef([res[n]["ann_vol"] for n in names], [res[n]["ann_return"] for n in names])[0, 1])}
     qual = [n for n in res if n != "ERC" and res[n]["score"] >= res["ERC"]["score"] + 0.10 and res[n]["p_vs_ERC"] < 0.10]
@@ -155,7 +157,7 @@ if __name__ == "__main__":
     catalogue_enb = A3.enb_and_dr(cat_w, mret.loc[START:])
     # subperiods (descriptive robustness): consecutive, non-overlapping 5-year blocks from the first walk-forward date;
     # the last block is whatever remains. Each label is the first and last date actually in the block.
-    edges = list(pd.date_range(START, END, freq=pd.DateOffset(years=5)))
+    edges = list(pd.date_range(START, END, freq=pd.DateOffset(years=5)))  # type: ignore[call-overload]
     blocks = [(a, (edges[i + 1] - pd.Timedelta(days=1)) if i + 1 < len(edges) else END) for i, a in enumerate(edges)]
     sub = {}
     for a, b in blocks:
@@ -164,7 +166,7 @@ if __name__ == "__main__":
         sub[lab] = {n: M.sharpe(E.monthly(sims[n][0].loc[a:b, "net"])) for n in names}
         sub[lab]["_strategies_median"] = float(np.nanmedian([M.sharpe(E.monthly(sact[s]["net"].loc[a:b])) for s in CATALOGUE
                                                               if len(sact[s].loc[a:b]) > 126]))
-    Path(OUT / "leaderboard.json").write_text(json.dumps({"window": [str(START.date()), str(END.date())], "n_strategies": len(CATALOGUE), "results": res, "dsr_spec": dsr_spec,
+    Path(OUT / "leaderboard.json").write_text(json.dumps({"window": [str(START.date()), str(END.date())], "n_strategies": len(CATALOGUE), "results": res, "dsr_spec": dsr_spec,  # type: ignore[attr-defined]
                "mcs_raw_returns": mcs_raw, "catalogue_enb": catalogue_enb, "vol_target_matched": VM_TARGET, "limits": PF.LIMITS,
                "qualifiers": qual, "flagship": flagship, "subperiods": sub}, indent=1, default=float))
     Path(OUT / "frozen_config.json").write_text(json.dumps({"round": 5, "strategies": CATALOGUE, "flagship": "x:" + flagship, "combiners": ["x:" + n for n in CB.ALL_COMBINERS],

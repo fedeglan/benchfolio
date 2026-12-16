@@ -5,7 +5,7 @@ import pytest
 
 from benchfolio._engine.fund import combiners as CB
 from benchfolio._engine.fund import portfolio as PF
-from benchfolio._engine.fund.market import Market
+from conftest import shock_future
 
 CUT = 78          # months of history before the cut (E2E/GBM need > 36 own months and refit every 12)
 N_MONTHS = 108
@@ -38,15 +38,12 @@ def test_combiner_weights_ignore_future_data(name):
             f"{name}: the shock did not reach later weights, the test would be vacuous"
 
 
-def test_fund_decisions_ignore_future_data(fmkt):
-    names = ["tsmom_12m", "faber_gtaa", "min_variance"]
-    cut = fmkt.adj.index[1300]
-    fr_full = PF.build_fund(fmkt, names, "x:ERC")
-    after = fmkt.adj.index > cut
-    adj = fmkt.adj.copy(); adj.loc[after] = adj.loc[after] * 0.4
-    vix = fmkt.vix.copy(); vix[after] = 70.0
-    shocked = Market(adj, fmkt.macro, vix, fmkt.vix3m, fmkt.spot)
-    fr_shock = PF.build_fund(shocked, names, "x:ERC")
+def test_fund_decisions_ignore_future_data(mk_rich):
+    """Whole-fund decisions (sleeves, volatility overlay, allocator) from a market whose every later input is noised."""
+    names = ["tsmom_12m", "faber_gtaa", "min_variance", "fx_carry_value", "tom_seasonality"]
+    cut = mk_rich.adj.index[2200]
+    fr_full = PF.build_fund(mk_rich, names, "x:ERC")
+    fr_shock = PF.build_fund(shock_future(mk_rich, cut, seed=9), names, "x:ERC")
     a, b = fr_full.decisions.loc[:cut].fillna(0), fr_shock.decisions.loc[:cut].fillna(0)
-    assert len(a) > 5
+    assert len(a) > 5 and (a.abs().to_numpy() > 0).any()
     pd.testing.assert_frame_equal(a, b, atol=1e-9, check_freq=False)

@@ -15,7 +15,7 @@ def venv(tmp_path_factory):
     d = tmp_path_factory.mktemp("venv")
     subprocess.run(["uv", "venv", "--python", "3.12", str(d / "v")], check=True, capture_output=True)
     py = d / "v" / "bin" / "python"
-    src = shutil.copytree(ROOT, d / "src", ignore=shutil.ignore_patterns(".git", ".venv", "data", "reports", "build", "*.egg-info", "__pycache__", ".claude"))
+    src = shutil.copytree(ROOT, d / "src", ignore=shutil.ignore_patterns(".git", ".venv", "data", "reports", "build", "*.egg-info", "__pycache__"))
     subprocess.run(["uv", "pip", "install", "--python", str(py), str(src)], check=True, capture_output=True)
     return d / "v" / "bin"
 

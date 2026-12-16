@@ -1,6 +1,6 @@
-# Round 5 frozen protocol (written before any round-5 backtest)
+# Round 5 frozen protocol
 
-Only row-count smoke tests of the new strategies had been run (no returns, no Sharpe) when this file was committed.
+Frozen protocol, committed before the run it governs. The timestamps are local git commits, not externally verified (no third-party registry or signed timestamp).
 
 ## Evaluation design
 - One walk-forward over the full available history. No train/test split. Strategies have no fitted parameters; every learning combiner

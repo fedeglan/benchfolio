@@ -19,10 +19,12 @@ def main(argv: list[str] | None = None) -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("fetch", help="download prices and macro series")
     b = sub.add_parser("backtest", help="walk-forward backtest of strategies and combiners")
-    b.add_argument("--strategies", nargs="*"); b.add_argument("--combiners", nargs="*")
+    b.add_argument("--strategies", nargs="*")
+    b.add_argument("--combiners", nargs="*")
     b.add_argument("--out", default="reports/benchfolio/results.json")
     lb = sub.add_parser("leaderboard", help="print the leaderboard (a backtest result file, or the published round-5 results)")
-    lb.add_argument("--results"); lb.add_argument("--kind", default="combiner", choices=["combiner", "strategy"])
+    lb.add_argument("--results")
+    lb.add_argument("--kind", default="combiner", choices=["combiner", "strategy"])
     lb.add_argument("--plot", help="write a PNG snapshot")
     d = sub.add_parser("daily", help="append one paper-trading day to every ledger")
     d.add_argument("--asof")
@@ -50,7 +52,8 @@ def _run(a: argparse.Namespace, cfg: Config) -> int:
         from benchfolio._engine.fund.market import fetch_aux
 
         from .ops import retry
-        retry(lambda: fetch_all(force=True)); retry(fetch_aux)
+        retry(lambda: fetch_all(force=True))
+        retry(fetch_aux)
     elif a.cmd == "backtest":
         from .backtest import Backtest
         res = Backtest(cfg).run(a.strategies, a.combiners)

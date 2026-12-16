@@ -9,7 +9,10 @@ description = "benchFolio: classic systematic strategies on a paper tracker, and
 readme = "README.md"
 requires-python = ">=3.11"
 license = {text = "MIT"}
-dependencies = ["numpy", "pandas", "scipy", "scikit-learn", "matplotlib", "yfinance", "shap", "lightgbm", "pyarrow", "requests"]
+dependencies = [
+    "numpy>=2.0", "pandas>=2.2", "scipy>=1.13", "scikit-learn>=1.5", "matplotlib>=3.8",
+    "yfinance>=0.2.40", "shap>=0.45", "lightgbm>=4.3", "pyarrow>=15", "requests>=2.31",
+]
 
 [project.scripts]
 benchfolio = "benchfolio.cli:main"
@@ -20,7 +23,7 @@ src = ["src", "tests", "scripts"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "SIM", "UP"]
-ignore = ["E701", "E702", "E741", "E731", "E501"]
+ignore = ["E501"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

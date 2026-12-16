@@ -394,7 +394,9 @@ class SantaClaus(Sleeve):
 
 # ------------------------------------------------------------------ tactical allocation
 def _m13612(P: pd.DataFrame) -> pd.DataFrame:
-    r = lambda k: P / P.shift(k) - 1
+    def r(k):
+        return P / P.shift(k) - 1
+
     return (12 * r(21) + 4 * r(63) + 2 * r(126) + r(252)) / 19.0
 
 

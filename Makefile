@@ -37,6 +37,6 @@ lint:
 	uvx ruff check src tests scripts
 
 typecheck:
-	PYTHONPATH=src uvx --with pandas-stubs --with numpy --with scipy-stubs mypy src/benchfolio --ignore-missing-imports
+	PYTHONPATH=src uvx --with pandas-stubs --with numpy --with scipy-stubs --with pytest mypy src/benchfolio tests scripts --ignore-missing-imports
 
 check: lint typecheck test

@@ -28,6 +28,15 @@ jobs:
           python-version: "3.12.12"
           cache: pip
           cache-dependency-path: requirements-daily.txt
+      - name: Restore the data and model cache (a miss only costs time; results never depend on it)
+        uses: actions/cache@v4
+        with:
+          path: |
+            data
+            .benchfolio_cache
+          key: benchfolio-cache-${{ github.run_id }}
+          restore-keys: |
+            benchfolio-cache-
       - name: Install (pinned)
         run: |
           pip install -r requirements-daily.txt

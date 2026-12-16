@@ -53,7 +53,8 @@ def test_custom_combiner_constraints_and_no_lookahead():
     w = CB.combine_at("t_sharpe_tilt", R, ctx)
     assert abs(w.sum() - 1) < 1e-9 and (w >= 0).all() and w.max() <= max(0.2, 1 / 8) + 1e-9
     # weights decided at month 90 must not move when everything after month 90 changes (the FULL shocked series is passed in)
-    R2 = R.copy(); R2.iloc[90:] = R2.iloc[90:] * 5 + 0.1
+    R2 = R.copy()
+    R2.iloc[90:] = R2.iloc[90:] * 5 + 0.1
     base = CB.walk_forward("t_sharpe_tilt", R, ctx, idx)
     shocked = CB.walk_forward("t_sharpe_tilt", R2, ctx, idx)
     pd.testing.assert_frame_equal(base.iloc[:60].loc[:idx[89]], shocked.iloc[:60].loc[:idx[89]], check_freq=False)

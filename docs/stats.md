@@ -12,10 +12,15 @@ Realised volatility is shown next to them. Leverage is not "free": scaling a str
 
 ## Effective number of bets (ENB)
 
-One definition everywhere. Take the shrunk, positive-semidefinite covariance of strategy returns from `allocators3.estimate_cov` (own volatilities,
-pairwise correlations, PSD clip, 30% shrinkage). Rotate to its principal components, compute each component's share of portfolio variance
-`p_k = w_k^2 lambda_k / sum(...)` for the weights `w`, and report `ENB = exp(-sum p_k ln p_k)` (Meucci 2009, entropy of principal-component risk shares).
-For a portfolio of one asset ENB is 1; for K uncorrelated equal-risk assets it is K. The catalogue ENB is the same function at equal weights over the 59 strategies.
+One definition everywhere: the minimum-torsion ENB (Meucci, Santangelo and Deguest 2015). Take the shrunk, positive-semidefinite covariance of strategy
+returns from `allocators3.estimate_cov` (volatilities `D`, correlation `rho`, PSD clip, 30% shrinkage). Decorrelate with the symmetric (Lowdin) transform
+`t = rho^(-1/2)`, which is the decorrelating map closest to the identity, so each factor stays attached to its own asset. The exposure to factor `k` is
+`b = rho^(1/2) D w` and its risk share is `p_k = b_k^2 / sum(b^2)`. Report `ENB = exp(-sum p_k ln p_k)`.
+For one asset ENB is 1; for K uncorrelated equal-risk assets it is K; for perfectly correlated assets it stays near 1.
+The PCA-based ENB (entropy of principal-component shares) is **not** used for any reported number: when one common factor dominates the first component
+absorbs most of the variance and the PCA entropy collapses toward 1 whatever the weights, which is a property of the basis and not of the portfolio.
+Beside the ENB every table shows the diversification ratio `sum(w_i s_i) / s_p` and the average pairwise correlation, so one number never stands alone.
+The catalogue figure is the same function at equal weights over the 59 strategies.
 
 ## Deflated Sharpe ratio (DSR)
 

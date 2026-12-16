@@ -98,7 +98,7 @@ def weekly_dates(index: pd.Index) -> pd.DatetimeIndex:
     """Last session of every week (the Friday, or the Thursday before a Friday holiday), by the session list of ``sessions_of``."""
     S = sessions_of(index)
     iso = S.isocalendar()
-    return _last_k_of_group(S, [iso["year"].to_numpy(), iso["week"].to_numpy()], 1).intersection(index)
+    return _last_k_of_group(S, [iso["year"].to_numpy(), iso["week"].to_numpy()], 1).intersection(index)  # type: ignore[arg-type]
 
 
 def month_ends(index: pd.Index) -> pd.DatetimeIndex:
@@ -106,7 +106,7 @@ def month_ends(index: pd.Index) -> pd.DatetimeIndex:
     A data-driven 'last date of the month in the index' would wrongly flag any mid-month date as a month-end when the
     data are truncated there (live), so the tail comes from the calendar."""
     S = sessions_of(index)
-    return _last_k_of_group(S, [S.year.to_numpy(), S.month.to_numpy()], 1).intersection(index)
+    return _last_k_of_group(S, [S.year.to_numpy(), S.month.to_numpy()], 1).intersection(index)  # type: ignore[arg-type]
 
 
 def month_ends_minus1(index: pd.Index) -> pd.DatetimeIndex:
@@ -114,7 +114,7 @@ def month_ends_minus1(index: pd.Index) -> pd.DatetimeIndex:
     the close of d+1 to the close of d+2) a decision here makes the book earn from the FIRST session of the next
     month, which is what calendar-window strategies (Halloween, January, ...) need."""
     S = sessions_of(index)
-    return _last_k_of_group(S, [S.year.to_numpy(), S.month.to_numpy()], 2).intersection(index)
+    return _last_k_of_group(S, [S.year.to_numpy(), S.month.to_numpy()], 2).intersection(index)  # type: ignore[arg-type]
 
 
 def eligible(adj: pd.DataFrame) -> pd.DataFrame:
@@ -254,7 +254,9 @@ class FxCarryValue(Sleeve):
         carry = pd.DataFrame({c: mkt.macro["fx"][c] - rf for c in ccys})
         value = pd.DataFrame({c: -np.log(mkt.spot[c] / mkt.spot[c].shift(1260)) for c in ccys})
         dates = month_ends(P.index)
-        z = lambda x: (x - x.mean()) / x.std() if x.notna().sum() >= 4 and x.std() > 0 else x * np.nan
+        def z(x):
+            return (x - x.mean()) / x.std() if x.notna().sum() >= 4 and x.std() > 0 else x * np.nan
+
         rows = {}
         for d in dates:
             sc = 0.5 * z(carry.loc[d]) + 0.5 * z(value.loc[d])

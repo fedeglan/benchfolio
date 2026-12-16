@@ -1,4 +1,5 @@
 """Published documents must agree with the generated outputs; links must resolve; banned wording must be absent."""
+import hashlib
 import importlib.util
 import json
 import re
@@ -18,6 +19,7 @@ pytestmark = pytest.mark.skipif(not (R5 / "leaderboard.json").exists(), reason="
 
 def _load(path: Path):
     spec = importlib.util.spec_from_file_location(path.stem, path)
+    assert spec is not None and spec.loader is not None
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
@@ -47,11 +49,51 @@ def test_strategy_cards_match_strategies_json():
         assert f"{v['sharpe']:.2f}" in doc
 
 
-# Built from fragments so that this file does not itself contain the words it forbids.
-_BANNED = [("contam", "inated"), ("hold", "out"), ("hold-", "out"), ("in-", "sample"), ("\\bin_", "sample"), ("pre-", "regist"),
-           ("pre", "reg\\b"), ("/Us", "ers/"), ("mahal", "anobis"), ("d", "qi"), ("dob", "by"), ("av", "aq")]
-_BANNED_RE = re.compile("|".join("".join(f) for f in _BANNED), re.I)
-_BANNED_CASE = re.compile("\\b" + "PA" + "CE" + "\\b")          # the upper-case acronym only
+# Forbidden wording is stored as SHA-256 digests of lowercased letter sequences (length -> digests), so that this file does not itself
+# contain the words it forbids. A text is scanned by hashing every window of each forbidden length inside every word and inside every
+# pair of adjacent words joined together (which also catches hyphenated and spaced forms).
+_BANNED_HASHES = {
+    10: {"1396b01e69aba6a7632eac77b90187a1878edc720c106fe64a1951ea6b10f943"},
+    7: {"d179b28cc8927b726d766bc0a22ed40ffc879d40f62a100e7d97dabb24253669"},
+    8: {"f73e3930c57e9d0dc957e1643af1edf6f4f8c0bc537bde569b444435081f6d84"},
+    6: {"7053a7fcbb2e71d45198bcc6ef6e660dfdcb0911424ab55ac0ba89523a886caa"},
+    11: {"462a6bf9715f1d075ceb01a304b890e1a61e6ecf040c6f40dc6c1bca7452976c"},
+    3: {"427ba09635ca56814491c9aa7899c05e7664a3d4751fef3b2c3a5102204936d3"},
+    5: {"45ad113fe857520d01f7debdce76f2fa0468fefa7b13ff091beb960ce2950efa"},
+    4: {"bdd2fc11a54625a33ec4dfbb771ca209409c937fb1b6f47d48f990f36cda46d9"},
+}
+_BANNED_ACRONYM = "77271fa8bd2c1a6fe7619e172f02d02d0a064c01e0e526abfb1962cd3fc1a8ff"     # the upper-case acronym only
+_LOCAL_PATH = re.compile("/Us" + "ers/")
+
+
+def _sha(x: str) -> str:
+    return hashlib.sha256(x.encode()).hexdigest()
+
+
+def _banned_hit(text: str) -> bool:
+    if _LOCAL_PATH.search(text):
+        return True
+    raw = re.findall(r"[A-Za-z]+", text)
+    if any(_sha(w) == _BANNED_ACRONYM for w in set(raw)):
+        return True
+    words = [w.lower() for w in raw]
+    for u in set(words):                                     # any window inside a single word
+        for n, digests in _BANNED_HASHES.items():
+            if any(_sha(u[i:i + n]) in digests for i in range(len(u) - n + 1)):
+                return True
+    for x, y in set(zip(words, words[1:], strict=False)):    # two-word forms: the pair, joined, must be exactly the forbidden term
+        j = x + y
+        if len(j) in _BANNED_HASHES and _sha(j) in _BANNED_HASHES[len(j)]:
+            return True
+        if x == "pre" and _sha(j[:6]) in _BANNED_HASHES[6]:      # the same prefix split after "pre"
+            return True
+    return False
+
+
+def test_the_banned_wording_scan_catches_its_targets():
+    for probe in ("ECAP"[::-1], "ybbod"[::-1], "elpmas-ni"[::-1], "tuo dloh"[::-1], "deretsiger-erP"[::-1], "detanimatnoc"[::-1], "x/sresU/"[::-1]):
+        assert _banned_hit(f"some {probe} text"), probe
+    assert not _banned_hit("pace of the walk-forward in a sample of strategies, with a held-in window")
 
 
 def _tracked_text_files() -> list[Path]:
@@ -70,13 +112,12 @@ def test_no_banned_wording_or_local_paths():
     hits = []
     for p in files:
         rel = str(p.relative_to(ROOT))
-        if _BANNED_RE.search(rel) or _BANNED_CASE.search(rel):
+        if _banned_hit(rel):
             hits.append((rel, "filename"))
             continue
         text = p.read_text(errors="ignore")
-        m = _BANNED_RE.search(text) or _BANNED_CASE.search(text)
-        if m:
-            hits.append((rel, m.group(0)))
+        if _banned_hit(text):
+            hits.append((rel, "banned wording"))
     assert not hits, hits
 
 

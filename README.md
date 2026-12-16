@@ -32,7 +32,7 @@ The Model Confidence Set at 90%, run on volatility-matched returns so that lever
 the three best are `crypto_trend` (0.95), `paa` (0.81), `permanent_portfolio` (0.75).
 The catalogue is not as diversified as its size suggests: the effective number of bets of the 1/N portfolio is 2.14 (Meucci entropy of principal-component risk shares, [docs/stats.md](docs/stats.md)) and the equal-weight catalogue has
 2.1 effective bets for 59 strategies.
-The flagship, chosen by a rule fixed before any round-5 backtest (default ERC; switch only if score >= ERC + 0.10 and paired p < 0.10 versus ERC; score = Sharpe - 0.02 x turnover),
+The flagship, chosen by a rule committed before the run it governs (local git timestamps, not externally verified) (default ERC; switch only if score >= ERC + 0.10 and paired p < 0.10 versus ERC; score = Sharpe - 0.02 x turnover),
 is **ERC**. No combiner met the switch condition, so the default stands; it is not claimed to beat 1/N (p = 0.20).
 
 Top five by net Sharpe (full table below):

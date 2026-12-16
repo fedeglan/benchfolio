@@ -83,9 +83,11 @@ class Config:
                 importlib.import_module(m)
             yield self
         finally:
-            _pf.LIMITS.clear(); _pf.LIMITS.update(saved[0])
+            _pf.LIMITS.clear()
+            _pf.LIMITS.update(saved[0])
             _c.BORROW_BPS_PER_YEAR, _c.SEED, _cb.SEED = saved[1], saved[3], saved[4]
-            _c.COST_BPS.clear(); _c.COST_BPS.update(saved[2])
+            _c.COST_BPS.clear()
+            _c.COST_BPS.update(saved[2])
             _ACTIVE.release()
 
 

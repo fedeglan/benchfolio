@@ -50,7 +50,9 @@ def inverse_vol(sig, C, S, mu):
 
 def erc(sig, C, S, mu):
     n = len(sig)
-    f = lambda x: 0.5 * x @ S @ x - np.log(x).sum() / n
+    def f(x):
+        return 0.5 * x @ S @ x - np.log(x).sum() / n
+
     x = minimize(f, np.full(n, 1.0 / np.sqrt(np.trace(S))), bounds=[(1e-8, None)] * n, method="L-BFGS-B").x
     return _cap(x / x.sum(), cap_for(n))
 
@@ -86,7 +88,9 @@ def hrp(sig, C, S, mu):
 
 def mv(sig, C, S, mu):
     n = len(sig)
-    obj = lambda x: -(x @ mu) + 0.5 * RISK_AVERSION * x @ S @ x
+    def obj(x):
+        return -(x @ mu) + 0.5 * RISK_AVERSION * x @ S @ x
+
     cap = cap_for(n)
     x = minimize(obj, np.full(n, 1.0 / n), bounds=[(0, cap)] * n, constraints=[{"type": "eq", "fun": lambda x: x.sum() - 1}],
                  method="SLSQP").x
@@ -95,7 +99,9 @@ def mv(sig, C, S, mu):
 
 def mdp(sig, C, S, mu):
     n = len(sig)
-    obj = lambda x: -(x @ sig) / np.sqrt(max(x @ S @ x, 1e-14))
+    def obj(x):
+        return -(x @ sig) / np.sqrt(max(x @ S @ x, 1e-14))
+
     cap = cap_for(n)
     x = minimize(obj, np.full(n, 1.0 / n), bounds=[(0, cap)] * n, constraints=[{"type": "eq", "fun": lambda x: x.sum() - 1}],
                  method="SLSQP").x

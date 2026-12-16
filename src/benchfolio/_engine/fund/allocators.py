@@ -44,7 +44,9 @@ def inverse_vol(R: pd.DataFrame) -> np.ndarray:
 def risk_parity(R: pd.DataFrame) -> np.ndarray:
     S = LedoitWolf().fit(R.to_numpy()).covariance_
     n = S.shape[0]
-    f = lambda x: 0.5 * x @ S @ x - (np.log(x)).sum() / n
+    def f(x):
+        return 0.5 * x @ S @ x - (np.log(x)).sum() / n
+
     x = minimize(f, np.full(n, 1.0 / np.sqrt(np.trace(S) / n * n)), bounds=[(1e-6, None)] * n, method="L-BFGS-B").x
     return _cap(x / x.sum())
 
@@ -90,7 +92,9 @@ def shrunk_mv(R: pd.DataFrame, shrink_mu: float = 0.75) -> np.ndarray:
     mu = (1 - shrink_mu) * mu + shrink_mu * mu.mean()
     S = LedoitWolf().fit(R.to_numpy()).covariance_ * 12
     n = len(mu)
-    obj = lambda x: -(x @ mu) + 0.5 * 4.0 * x @ S @ x        # risk aversion 4
+    def obj(x):  # risk aversion 4
+        return -(x @ mu) + 0.5 * 4.0 * x @ S @ x
+
     cons = [{"type": "eq", "fun": lambda x: x.sum() - 1}]
     x = minimize(obj, np.full(n, 1.0 / n), bounds=[(0, MAX_W if n * MAX_W >= 1 else 1)] * n, constraints=cons,  # type: ignore[call-overload]
                  method="SLSQP").x
