@@ -2,12 +2,12 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from spl import config as C
-from spl.fund import allocators as A
-from spl.fund import engine as E
-from spl.fund import live_run as L
-from spl.fund import portfolio as PF
-from spl.fund import sleeves as S
+from benchfolio._engine import config as C
+from benchfolio._engine.fund import allocators as A
+from benchfolio._engine.fund import engine as E
+from benchfolio._engine.fund import live_run as L
+from benchfolio._engine.fund import portfolio as PF
+from benchfolio._engine.fund import sleeves as S
 
 NEW_SLEEVES = ["ts_trend", "st_reversal", "risk_parity", "fx_carry_value", "vix_carry"]
 
@@ -29,7 +29,7 @@ def test_sleeve_targets_use_only_past_data(fmkt, name):
 @pytest.mark.parametrize("name", NEW_SLEEVES)
 def test_sleeve_ignores_future_shocks(fmkt, name):
     """Overwriting every price/VIX/FX value after the cut must not change rows on or before the cut."""
-    from spl.fund.market import Market
+    from benchfolio._engine.fund.market import Market
     cut = fmkt.adj.index[1500]
     after = fmkt.adj.index > cut
     adj = fmkt.adj.copy(); adj.loc[after] = adj.loc[after] * 3.0
@@ -139,17 +139,35 @@ def test_daily_append_is_idempotent_and_append_only(fmkt, tmp_path):
 
 
 def test_live_nav_matches_backtest_engine(fmkt, tmp_path):
-    """Live fills of the same decisions reproduce the batch simulation's net return (same engine logic)."""
-    cfg = {"sleeves": ["risk_parity"], "allocator": "IV"}
+    """The live ledger (day by day, positions drifting, trades back to target) reproduces the batch simulation exactly."""
+    cfg = {"sleeves": ["risk_parity", "ts_trend"], "allocator": "IV"}
     idx = fmkt.adj.index
-    start, end = idx[1500], idx[1530]
-    L.run(fmkt, cfg, start, root=tmp_path, log=lambda *_: None)
-    L.run(fmkt, cfg, end, root=tmp_path, log=lambda *_: None)
+    fr_all = PF.build_fund(fmkt, cfg["sleeves"], "IV")
+    decs = fr_all.decisions.index
+    start = decs[decs >= idx[1400]][0]                                # inception on a decision date
+    end = idx[idx.get_loc(start) + 80]
+    L.run(fmkt, {**cfg, "_fr": fr_all}, start, root=tmp_path, log=lambda *_: None)
+    for d in idx[(idx > start) & (idx <= end)]:                      # one day at a time, as the scheduled job runs
+        L.run(fmkt, {**cfg, "_fr": fr_all}, d, root=tmp_path, log=lambda *_: None)
     live = pd.read_csv(tmp_path / "nav.csv", parse_dates=["date"]).set_index("date")
-    fr = PF.build_fund(fmkt.truncate(end), cfg["sleeves"], "IV")
-    # decisions logged in live must equal the batch decision in force at each date
+    D = fr_all.decisions.loc[start:end]
+    sim = E.simulate(D, fmkt.truncate(end))
+    got = live["ret"].iloc[1:]
+    np.testing.assert_allclose(got.to_numpy(), sim["net"].reindex(got.index).to_numpy(), atol=1e-10)
+    np.testing.assert_allclose(live["cost"].iloc[1:].to_numpy(), sim["cost"].reindex(got.index).to_numpy(), atol=1e-12)
+    np.testing.assert_allclose(live["turnover"].iloc[1:].to_numpy(), sim["turnover"].reindex(got.index).to_numpy(), atol=1e-10)
+    assert live["cost"].iloc[1:].sum() > 0 and (live["turnover"].iloc[1:] > 0).sum() >= 2     # drift is traded back, not only target changes
+    sp = pd.read_csv(tmp_path / "sleeve_pnl.csv", parse_dates=["date"]).groupby("date")["pnl"].sum()
+    np.testing.assert_allclose(sp.reindex(got.index).to_numpy(), (live["ret"].iloc[1:] ).to_numpy(), atol=1e-10)   # sleeve P&L adds up
     dec = pd.read_csv(tmp_path / "decisions.csv", parse_dates=["decision_date"])
     for d, g in dec.groupby("decision_date"):
-        batch = fr.decisions.loc[:d].iloc[-1]
-        got = g.set_index("ticker")["weight"].reindex(batch.index).fillna(0.0)
-        np.testing.assert_allclose(got.to_numpy(), batch.to_numpy(), atol=1e-8)
+        batch = fr_all.decisions.loc[d]
+        got_w = g.set_index("ticker")["weight"].reindex(batch.index).fillna(0.0)
+        np.testing.assert_allclose(got_w.to_numpy(), batch.to_numpy(), atol=1e-8)
+    assert set(pd.to_datetime(dec["decision_date"])) <= set(fr_all.decisions.index)       # decisions logged only on decision dates
+    # one catch-up run in a fresh ledger gives byte-identical files to the day-by-day run
+    other = tmp_path / "catchup"
+    L.run(fmkt, {**cfg, "_fr": fr_all}, start, root=other, log=lambda *_: None)
+    L.run(fmkt, {**cfg, "_fr": fr_all}, end, root=other, log=lambda *_: None)
+    for name in ("nav", "positions", "trades", "decisions", "sleeve_pnl"):
+        assert (other / f"{name}.csv").read_bytes() == (tmp_path / f"{name}.csv").read_bytes(), name

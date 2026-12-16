@@ -1,6 +1,6 @@
 # xasset_ml: gate v1 FAILED; tier: fail
 
-Trend + carry + LightGBM layer (research). Pre-registration: `prereg/xasset_ml.md` (retroactive).
+Trend + carry + LightGBM layer (research). Frozen protocol: `protocols/xasset_ml.md` (retroactive).
 Window 2009-02-03 to 2026-12-15 (214 months), net of costs, excess of cash.
 
 | Metric | Value |

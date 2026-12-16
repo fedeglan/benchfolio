@@ -3,24 +3,24 @@ Outputs reports/round5/*.json, corr csv, heatmap/dendrogram. Parallel over strat
 import json
 import multiprocessing as mp
 import pickle
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-from spl import config as C
-from spl import metrics as M
-from spl.fund import allocators3 as A3
-from spl.fund import combiners as CB
-from spl.fund import engine as E
-from spl.fund import portfolio as PF
-from spl.fund import sleeves as S
-from spl.fund.catalogue import CATALOGUE, FAMILY, PARENT
-from spl.fund.market import load_market
-from spl.fund.mcs import mcs
+from benchfolio._engine import config as C
+from benchfolio._engine import metrics as M
+from benchfolio._engine.fund import allocators3 as A3
+from benchfolio._engine.fund import combiners as CB
+from benchfolio._engine.fund import engine as E
+from benchfolio._engine.fund import portfolio as PF
+from benchfolio._engine.fund import sleeves as S
+from benchfolio._engine.fund.catalogue import CATALOGUE, FAMILY, PARENT
+from benchfolio._engine.fund.market import load_market
+from benchfolio._engine.fund.mcs import mcs
 
-OUT = C.ROOT / "reports" / "round5"
+OUT = C.reports_dir() / "round5"
 CACHE = OUT / "_cache.pkl"
-N_TRIALS, N_TRIALS_LOW = 95, 79
 MKT = TG = None
 
 
@@ -37,15 +37,46 @@ def _comb(name):
     return name, sim, sim2, fr.alloc
 
 
+VM_TARGET = 0.10          # common annual volatility used to compare strategies at equal risk (ex post)
+
+
 def stats(sim, a, b=None, sim2=None):
+    """Net statistics over [a, b]. ``vm`` restates return, drawdown, turnover and cost drag at a common 10% volatility
+    (the whole net return stream, costs included, scaled by 10% / realised volatility), so rankings compare equal risk."""
     r = sim.loc[a:b]
     m = E.monthly(r["net"])
     lo, hi = M.bootstrap_sharpe_ci(m.values, seed=C.SEED)
-    out = {"sharpe": M.sharpe(m), "ci": [lo, hi], "ann_return": M.ann_return(m), "ann_vol": M.ann_vol(m), "max_dd": M.max_drawdown(m),
-           "turnover": float(r["turnover"].mean() * 252), "n_months": int(len(m))}
+    vol = M.ann_vol(m)
+    k = VM_TARGET / vol if vol > 0 else 0.0
+    turnover = float(r["turnover"].mean() * 252)
+    cost = float((r["cost"] + r["borrow"]).mean() * 252)
+    out = {"sharpe": M.sharpe(m), "ci": [lo, hi], "ann_return": M.ann_return(m), "ann_vol": vol, "max_dd": M.max_drawdown(m),
+           "turnover": turnover, "cost_drag": cost, "n_months": int(len(m)), "risk_scale": float(k),
+           "vm": {"ann_return": M.ann_return(m * k), "max_dd": M.max_drawdown(m * k), "turnover": turnover * k, "cost_drag": cost * k}}
     if sim2 is not None:
         out["sharpe_2x_cost"] = M.sharpe(E.monthly(sim2.loc[a:b, "net"]))
     return out
+
+
+def prior_trials() -> tuple[list[float], list[float]]:
+    """Annual Sharpe ratios of every strategy and every combiner evaluated in rounds 1-4 (other windows; see docs/research-log.md).
+    Each file is one evaluation; repeated evaluations of the same strategy on another window count as separate trials."""
+    rep = C.reports_dir()
+
+    def load(rel):
+        p_ = rep / rel
+        return json.loads(Path(p_).read_text()) if p_.exists() else {}
+    strat = [load(f"gate/{n}.json").get("sharpe") for n in ("xasset_baseline", "xasset_ml", "ts_trend", "vix_carry", "st_reversal",
+                                                          "risk_parity", "fx_carry_value")]
+    for rd in ("round2", "round3"):
+        strat += [json.loads(Path(f_).read_text()).get("sharpe") for f_ in sorted((rep / rd).glob("gate_*.json"))]
+    strat += [v.get("sharpe") for v in load("round4/strategies_selection_window.json").values()]
+    comb = [v.get("sharpe") for v in load("allocators_all_candidates.json").get("results", {}).values()]
+    comb += [v.get("sharpe_common_window") for v in load("round2/allocators_selection_window.json").get("results", {}).values()]
+    comb += [v.get("sharpe") for v in load("round3/allocators_selection_window.json").get("results", {}).values()]
+    comb += [v.get("sharpe") for v in load("round4/leaderboard_selection_window.json").get("results", {}).values()]
+    keep = lambda xs: [float(x) for x in xs if x is not None and np.isfinite(x)]
+    return keep(strat), keep(comb)
 
 
 if __name__ == "__main__":
@@ -63,17 +94,17 @@ if __name__ == "__main__":
     print("window", START.date(), END.date(), flush=True)
     strat = {n: {"family": FAMILY[n], "variant_of": PARENT[n], "start": str(sact[n].index[0].date()),
                  **stats(solo[n], max(START, sact[n].index[0]), END)} for n in CATALOGUE}
-    json.dump(strat, open(OUT / "strategies.json", "w"), indent=1, default=float)
+    Path(OUT / "strategies.json").write_text(json.dumps(strat, indent=1, default=float))
     mret.loc[START:].corr(min_periods=36).round(3).to_csv(OUT / "strategy_corr.csv")
     with ctx.Pool(7) as pool:
         out = pool.map(_comb, CB.ALL_COMBINERS)
     sims = {n: (s1, s2) for n, s1, s2, _ in out}
     W = {n: a for n, _, _, a in out}
-    pickle.dump({"sims": sims, "W": W, "solo": solo}, open(CACHE, "wb"))
+    Path(CACHE).write_bytes(pickle.dumps({"sims": sims, "W": W, "solo": solo}))
     res = {}
     for n in CB.ALL_COMBINERS:
         st = stats(sims[n][0], START, END, sims[n][1])
-        st["score"] = st["sharpe"] - 0.02 * st["turnover"]
+        st["score"] = st["sharpe"] - 0.02 * st["vm"]["turnover"]       # turnover compared at equal risk
         wm = W[n].loc[START:].mean()
         st.update(A3.enb_and_dr(wm[wm > 0], mret.loc[START:]))
         res[n] = st
@@ -85,41 +116,51 @@ if __name__ == "__main__":
         if n != "ERC":
             d, ci, p = M.paired_bootstrap_sharpe_diff(r[n].values, r["ERC"].values, seed=C.SEED)
             res[n].update({"diff_vs_ERC": d, "p_vs_ERC": p})
-    # DSR over all configurations tried
-    prior = []
-    for rd, names in [("gate", ["xasset_baseline", "xasset_ml", "ts_trend", "vix_carry", "st_reversal", "risk_parity", "fx_carry_value"]),
-                      ("round2", ["ts_trend_v2", "sector_mom", "low_beta", "tom_seasonality", "crypto_trend", "bond_carry", "cmdty_mom"]),
-                      ("round3", ["dual_mom", "faber_gtaa", "quality_spread", "size_trend", "value_trend", "em_dm_mom", "gold_real", "curve_slope",
-                                  "credit_trend", "crypto_xs", "vix_volscaled", "pairs_rev"])]:
-        for n in names:
-            p_ = C.ROOT / "reports" / rd / (f"{n}.json" if rd == "gate" else f"gate_{n}.json")
-            if p_.exists():
-                prior.append(json.load(open(p_)).get("sharpe"))
-    trial = np.array([t for t in prior + [strat[n]["sharpe"] for n in CATALOGUE] + [res[n]["sharpe"] for n in res] if t is not None and np.isfinite(t)])
-    for n in res:
-        for key, nt in (("dsr", N_TRIALS), ("dsr_n79", N_TRIALS_LOW)):
-            res[n][key] = M.deflated_sharpe(r[n].values, trial / np.sqrt(12), n_trials=nt)["dsr"]
     names = list(res)
-    L = -np.column_stack([r[n].values for n in names])
-    pv, keep = mcs(L, alpha=0.10, seed=C.SEED)
+    # Deflated Sharpe, one family at a time. The benchmark SR0 is the expected maximum Sharpe over the N trials of the family
+    # that was actually searched, with the cross-trial variance of that family only (strategies and combiners are never mixed).
+    prior_s, prior_c = prior_trials()
+    comb_trials = np.array(prior_c + [res[n]["sharpe"] for n in names])
+    strat_trials = np.array(prior_s + [strat[n]["sharpe"] for n in CATALOGUE])
+    for n in names:
+        d = M.deflated_sharpe(r[n].values, comb_trials / np.sqrt(12), n_trials=len(comb_trials))
+        d16 = M.deflated_sharpe(r[n].values, np.array([res[k]["sharpe"] for k in names]) / np.sqrt(12), n_trials=len(names))
+        res[n].update({"dsr": d["dsr"], "sr0_annual": d["sr0_annual"], "dsr_round_only": d16["dsr"], "sr0_round_only_annual": d16["sr0_annual"]})
+    for n in CATALOGUE:
+        mm = mret[n].loc[max(START, sact[n].index[0]):].dropna()
+        d = M.deflated_sharpe(mm.values, strat_trials / np.sqrt(12), n_trials=len(strat_trials))
+        strat[n].update({"dsr": d["dsr"], "sr0_annual": d["sr0_annual"]})
+    Path(OUT / "strategies.json").write_text(json.dumps(strat, indent=1, default=float))
+    dsr_spec = {"combiner_family": {"n_trials": len(comb_trials), "of_which_this_round": len(names), "sharpe_std_annual": float(np.std(comb_trials, ddof=1)),
+                                    "sr0_annual": res[names[0]]["sr0_annual"]},
+                "strategy_family": {"n_trials": len(strat_trials), "of_which_this_round": len(CATALOGUE),
+                                    "sharpe_std_annual": float(np.std(strat_trials, ddof=1)), "sr0_annual": strat[CATALOGUE[0]]["sr0_annual"]}}
+    # Model Confidence Set on volatility-matched returns: raw returns would rank leverage, not skill.
+    Rvm = np.column_stack([r[n].values * res[n]["risk_scale"] for n in names])
+    pv, keep = mcs(-Rvm, alpha=0.10, seed=C.SEED)
     for i, n in enumerate(names):
         res[n]["mcs_p"], res[n]["in_mcs90"] = float(pv[i]), bool(keep[i])
+    pv_raw, keep_raw = mcs(-np.column_stack([r[n].values for n in names]), alpha=0.10, seed=C.SEED)
+    mcs_raw = {"retained": int(keep_raw.sum()), "retained_names": [n for n, k_ in zip(names, keep_raw, strict=True) if k_],
+               "corr_vol_mean": float(np.corrcoef([res[n]["ann_vol"] for n in names], [res[n]["ann_return"] for n in names])[0, 1])}
     qual = [n for n in res if n != "ERC" and res[n]["score"] >= res["ERC"]["score"] + 0.10 and res[n]["p_vs_ERC"] < 0.10]
     flagship = max(qual, key=lambda n: res[n]["score"]) if qual else "ERC"
-    # subperiods (descriptive robustness): 5-year blocks and 2023+
-    edges = list(pd.date_range(START, END, freq="5YS"))
-    blocks = [(a, min(a + pd.DateOffset(years=5) - pd.Timedelta(days=1), END)) for a in edges] + [(pd.Timestamp("2023-01-01"), END)]
+    # effective number of bets: ONE definition (Meucci entropy of principal-component risk shares on the shrunk, PSD covariance)
+    cat_w = pd.Series(1.0 / len(CATALOGUE), index=CATALOGUE)
+    catalogue_enb = A3.enb_and_dr(cat_w, mret.loc[START:])
+    # subperiods (descriptive robustness): consecutive 5-year blocks from the first walk-forward month, plus 2023+
+    edges = list(pd.date_range(START, END, freq=pd.DateOffset(years=5)))
+    blocks = [(a, min(a + pd.DateOffset(years=5) - pd.Timedelta(days=1), END)) for a in edges]
     sub = {}
-    for a, b in blocks:
-        lab = f"{a.year}-{b.year}" if a.year != 2023 or b != END or a != edges[-1] else "2023+"
-        if a == pd.Timestamp("2023-01-01"):
-            lab = "recent 2023+"
+    for a, b in blocks + [(pd.Timestamp("2023-01-01"), END)]:
+        lab = "recent 2023+" if a == pd.Timestamp("2023-01-01") else f"{a.year}-{b.year}"
         sub[lab] = {n: M.sharpe(E.monthly(sims[n][0].loc[a:b, "net"])) for n in names}
         sub[lab]["_strategies_median"] = float(np.nanmedian([M.sharpe(E.monthly(sact[s]["net"].loc[a:b])) for s in CATALOGUE
                                                               if len(sact[s].loc[a:b]) > 126]))
-    json.dump({"window": [str(START.date()), str(END.date())], "n_trials": N_TRIALS, "n_strategies": len(CATALOGUE), "results": res,
-               "qualifiers": qual, "flagship": flagship, "subperiods": sub}, open(OUT / "leaderboard.json", "w"), indent=1, default=float)
-    json.dump({"round": 5, "strategies": CATALOGUE, "flagship": "x:" + flagship, "combiners": ["x:" + n for n in CB.ALL_COMBINERS],
-               "n_trials": N_TRIALS, "limits": PF.LIMITS}, open(OUT / "frozen_config.json", "w"), indent=1)
-    print(pd.DataFrame(res).T[["sharpe", "max_dd", "turnover", "enb", "p_vs_EW", "dsr", "mcs_p", "in_mcs90", "score"]].to_string(float_format=lambda x: f"{x:.2f}"))
-    print("flagship", flagship, qual)
+    Path(OUT / "leaderboard.json").write_text(json.dumps({"window": [str(START.date()), str(END.date())], "n_strategies": len(CATALOGUE), "results": res, "dsr_spec": dsr_spec,
+               "mcs_raw_returns": mcs_raw, "catalogue_enb": catalogue_enb, "vol_target_matched": VM_TARGET, "limits": PF.LIMITS,
+               "qualifiers": qual, "flagship": flagship, "subperiods": sub}, indent=1, default=float))
+    Path(OUT / "frozen_config.json").write_text(json.dumps({"round": 5, "strategies": CATALOGUE, "flagship": "x:" + flagship, "combiners": ["x:" + n for n in CB.ALL_COMBINERS],
+               "limits": PF.LIMITS}, indent=1))
+    print(pd.DataFrame(res).T[["sharpe", "ann_vol", "max_dd", "turnover", "enb", "p_vs_EW", "dsr", "mcs_p", "in_mcs90", "score"]].to_string(float_format=lambda x: f"{x:.2f}"))
+    print("flagship", flagship, qual, "| MCS on raw returns retains", mcs_raw["retained"])

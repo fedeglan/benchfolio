@@ -4,11 +4,11 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-from spl import metrics as M
-from spl.fund import engine as E
-from spl.fund import portfolio as PF
-from spl.fund import sleeves as S
-from spl.fund.market import Market, load_market
+from benchfolio._engine import metrics as M
+from benchfolio._engine.fund import engine as E
+from benchfolio._engine.fund import portfolio as PF
+from benchfolio._engine.fund import sleeves as S
+from benchfolio._engine.fund.market import Market, load_market
 
 from .config import Config
 from .registry import BUILTIN_STRATEGIES, list_combiners
@@ -17,11 +17,11 @@ from .registry import BUILTIN_STRATEGIES, list_combiners
 class Backtest:
     """Run strategies and combiners through the same overlay (vol target, caps, costs).
 
-    ``bt = Backtest(); res = bt.run(); res.table``. Combiners trade the strategy ``book`` (default: the 15 built-ins).
+    ``bt = Backtest(); res = bt.run(); res.table``. Combiners trade the strategy ``book`` (default: the built-in catalogue (BUILTIN_STRATEGIES)).
     """
 
     def __init__(self, config: Config | None = None, market: Market | None = None, book: list[str] | None = None):
-        self.cfg = (config or Config()).apply()
+        self.cfg = config or Config()
         self.mkt = market if market is not None else load_market()
         if self.cfg.end:
             self.mkt = self.mkt.truncate(self.cfg.end)
@@ -47,6 +47,10 @@ class Backtest:
 
     def run(self, strategies: list[str] | None = None, combiners: list[str] | None = None) -> BacktestResult:
         """Walk-forward backtest of the given strategies and combiners (default: all registered); returns a BacktestResult."""
+        with self.cfg.using():
+            return self._run(strategies, combiners)
+
+    def _run(self, strategies: list[str] | None, combiners: list[str] | None) -> BacktestResult:
         strategies = list(self.book if strategies is None else strategies)
         combiners = list_combiners() if combiners is None else list(combiners)
         tg = self._tg(sorted(set(strategies) | set(self.book)))

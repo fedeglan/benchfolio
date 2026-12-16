@@ -5,8 +5,9 @@ end = ""                    # empty = all available data
 seed = 42
 
 [risk]
-vol_target = 0.10           # annualised portfolio volatility target
-gross_max = 3.0
+vol_target = 0.10           # ex-ante annualised volatility target (trailing 63 days)
+scale_max = 6.0             # leverage cap on the volatility scale
+gross_max = 5.0
 net_min = -0.5
 net_max = 1.5
 asset_max = 0.5

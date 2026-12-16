@@ -5,8 +5,8 @@ import pytest
 
 from benchfolio import Tracker
 from benchfolio import ops as O
-from spl import config as C
-from spl.fund.market import Market
+from benchfolio._engine import config as C
+from benchfolio._engine.fund.market import Market
 
 
 def _mkt(end="2014-12-31"):

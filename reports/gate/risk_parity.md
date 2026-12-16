@@ -1,6 +1,6 @@
 # risk_parity: gate v1 FAILED; tier: provisional
 
-Defensive risk parity across asset classes. Pre-registration: `prereg/risk_parity.md` (written before the backtest).
+Defensive risk parity across asset classes. Frozen protocol: `protocols/risk_parity.md` (written before the backtest).
 Window 2001-01-03 to 2026-12-15 (311 months), net of costs, excess of cash.
 
 | Metric | Value |

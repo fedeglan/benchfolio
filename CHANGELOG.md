@@ -16,7 +16,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Dates are ISO.
 ### Changed
 - Evaluation is one full-history walk-forward (2004-01-30 to 2026-12-15) with 5-year and recent-period subperiod views; there is no train/test split.
 - README, tearsheet and `track_record/summary.json` are generated from `reports/round5/` (`make readme`, `make report`).
-- Flagship by the unchanged pre-registered rule: LW_MV. Deflated Sharpe counts 95 trials.
+- Flagship by the unchanged frozen in advance rule: LW_MV. Deflated Sharpe counts 95 trials.
 - Default evaluation start in `benchfolio.toml` is now 2004-01-30.
 - `requirements.txt` is pinned.
 

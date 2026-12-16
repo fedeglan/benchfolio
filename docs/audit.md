@@ -11,7 +11,7 @@ Scope: every registered strategy and combiner, checked by reading the code and b
 ## Combiners (16)
 - EW, IV, ERC, HRP, NCO (Marchenko-Pastur denoising), LW_MV/MV (shrinkage), BL, CVAR, MDP, DRO: functions of the strategy-return history up to the allocation month only.
 - EG and ONS are online learners: the weights at month t depend on returns up to t-1.
-- GBM and E2E refit every 12 months on rows up to t-2 (purge and embargo); features are rolling and causal. HMM refits a 2-component Gaussian mixture on the expanding history at each date.
+- GBM and E2E refit every 12 months. The training labels are next-month returns that end strictly before the decision month (rows up to t-2 when t is the latest observed month, a one-month gap; no longer purge is implemented). Features are rolling and causal. HMM refits a 2-component Gaussian mixture on the expanding history at each date.
 - Test: `tests/test_round4.py` shocks all future strategy returns and requires the weights at earlier dates to be unchanged, once per combiner.
 
 ## Findings
@@ -21,4 +21,4 @@ Nothing was found that uses full-sample information in a strategy or a combiner,
 2. **The strategy set and universe were informed by rounds 1-4** (which strategies existed, which ETFs were available). The trial count in the Deflated Sharpe (95) is a partial correction.
 3. **A diagnostic in round 4** (purged-CV rank IC of the GBM features, `scripts/run_round4.py`) was computed over the whole 2008-2022 window. It is a report only; it never fed a weight.
 4. **ETF survivorship** and value proxies based on price reversal (no free point-in-time valuations).
-5. **The window start** (first month with 20 strategies each having 36 months of data) is a data-availability rule, fixed in `prereg/round5/`.
+5. **The window start** (first month with 20 strategies each having 36 months of data) is a data-availability rule, fixed in `protocols/round5/`.

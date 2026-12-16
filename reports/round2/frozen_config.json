@@ -18,7 +18,7 @@
   "vol_class_net_max": 0.25,
   "crypto_class_net_max": 0.25
  },
- "frozen_on": "after in-sample admission",
- "gate": "prereg/round2/gate_v2.json",
+ "frozen_on": "after selection-window admission",
+ "gate": "protocols/round2/gate_v2.json",
  "n_trials": 14
 }

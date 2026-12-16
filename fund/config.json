@@ -142,7 +142,7 @@
   "yc_equity_timing"
  ],
  "allocator": "x:LW_MV",
- "gate_status": "Catalogue and flagship frozen by the pre-registered rule (prereg/round5); no strategy was tuned or removed after seeing results.",
+ "gate_status": "Catalogue and flagship frozen by the frozen in advance rule (protocols/round5); no strategy was tuned or removed after seeing results.",
  "limits": {
   "vol_target": 0.1,
   "scale_min": 0.25,

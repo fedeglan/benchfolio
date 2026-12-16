@@ -4,10 +4,10 @@ import pytest
 
 import benchfolio as bf
 from benchfolio import cli
-from spl.fund import combiners as CB
-from spl.fund import observatory as OB
-from spl.fund import portfolio as PF
-from spl.fund import sleeves as S
+from benchfolio._engine.fund import combiners as CB
+from benchfolio._engine.fund import observatory as OB
+from benchfolio._engine.fund import portfolio as PF
+from benchfolio._engine.fund import sleeves as S
 from test_round2 import mk2  # noqa: F401
 from test_round3 import mk3  # noqa: F401
 
@@ -48,14 +48,17 @@ def test_custom_strategy_targets_are_causal(mk3):
 def test_custom_combiner_constraints_and_no_lookahead():
     rng = np.random.default_rng(1)
     idx = pd.date_range("2005-01-31", periods=120, freq="ME")
-    R = pd.DataFrame(rng.standard_normal((120, 6)) * 0.02 + 0.004, index=idx, columns=list("abcdef"))
+    R = pd.DataFrame(rng.standard_normal((120, 8)) * 0.02 + 0.004, index=idx, columns=list("abcdefgh"))
     ctx = pd.DataFrame(0.0, index=idx, columns=["x"])
     w = CB.combine_at("t_sharpe_tilt", R, ctx)
-    assert abs(w.sum() - 1) < 1e-9 and (w >= 0).all() and w.max() <= 0.2 + 1e-9
-    R2 = R.copy(); R2.iloc[90:] *= 5
-    w2 = CB.combine_at("t_sharpe_tilt", R2.iloc[:90], ctx.iloc[:90])
-    w1 = CB.combine_at("t_sharpe_tilt", R.iloc[:90], ctx.iloc[:90])
-    pd.testing.assert_series_equal(w1, w2)
+    assert abs(w.sum() - 1) < 1e-9 and (w >= 0).all() and w.max() <= max(0.2, 1 / 8) + 1e-9
+    # weights decided at month 90 must not move when everything after month 90 changes (the FULL shocked series is passed in)
+    R2 = R.copy(); R2.iloc[90:] = R2.iloc[90:] * 5 + 0.1
+    base = CB.walk_forward("t_sharpe_tilt", R, ctx, idx)
+    shocked = CB.walk_forward("t_sharpe_tilt", R2, ctx, idx)
+    pd.testing.assert_frame_equal(base.iloc[:60].loc[:idx[89]], shocked.iloc[:60].loc[:idx[89]], check_freq=False)
+    assert len(base.loc[:idx[89]]) > 40
+    assert not np.allclose(base.loc[idx[100]], shocked.loc[idx[100]])      # the shock does reach later weights
 
 
 def test_custom_entities_flow_into_live_ledgers(mk3, tmp_path):
@@ -70,16 +73,21 @@ def test_custom_entities_flow_into_live_ledgers(mk3, tmp_path):
     assert (tmp_path / "combiners" / "t_sharpe_tilt" / "nav.csv").exists()
 
 
-def test_config_applies(tmp_path):
+def test_config_applies_inside_the_block_only(tmp_path):
+    from benchfolio._engine import config as C
     p = tmp_path / "c.toml"
     p.write_text('[risk]\nvol_target = 0.08\n[costs]\nborrow_bps_per_year = 60.0\n')
-    old = (PF.LIMITS["vol_target"], __import__("spl.config", fromlist=["x"]).BORROW_BPS_PER_YEAR)
-    try:
-        bf.Config.load(p).apply()
-        assert PF.LIMITS["vol_target"] == 0.08
-    finally:
-        PF.LIMITS["vol_target"] = old[0]
-        __import__("spl.config", fromlist=["x"]).BORROW_BPS_PER_YEAR = old[1]
+    before = (dict(PF.LIMITS), C.BORROW_BPS_PER_YEAR, dict(C.COST_BPS), C.SEED)
+    with bf.Config.load(p).using():
+        assert PF.LIMITS["vol_target"] == 0.08 and C.BORROW_BPS_PER_YEAR == 60.0
+    assert (dict(PF.LIMITS), C.BORROW_BPS_PER_YEAR, dict(C.COST_BPS), C.SEED) == before
+
+
+def test_config_restores_even_on_error():
+    cfg = bf.Config(risk={"vol_target": 0.05})
+    with pytest.raises(RuntimeError), cfg.using():
+        raise RuntimeError("boom")
+    assert PF.LIMITS["vol_target"] == 0.10
 
 
 def test_cli_list_and_leaderboard(capsys, tmp_path):

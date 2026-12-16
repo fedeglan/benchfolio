@@ -4,12 +4,16 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
+from benchfolio._engine import config as C
+
 from .config import Config
 
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="benchfolio", description="benchFolio: classic strategies tracked live, N ways to combine them. "
                                  "Paper trading only, not investment advice.")
+    ap.add_argument("--root", help="working directory holding data/, reports/ and track_record/ "
+                    "(default: $BENCHFOLIO_HOME, then the current directory)")
     ap.add_argument("--config", default="benchfolio.toml", help="TOML config (default: ./benchfolio.toml if present)")
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("fetch", help="download prices and macro series")
@@ -20,21 +24,24 @@ def main(argv: list[str] | None = None) -> int:
     lb.add_argument("--results"); lb.add_argument("--kind", default="combiner", choices=["combiner", "strategy"])
     lb.add_argument("--plot", help="write a PNG snapshot")
     d = sub.add_parser("daily", help="append one paper-trading day to every ledger")
-    d.add_argument("--root"); d.add_argument("--asof")
+    d.add_argument("--asof")
     sub.add_parser("report", help="regenerate summary.json and the tearsheet from ledgers and published results")
-    v = sub.add_parser("verify", help="check that committed ledger history is unchanged (append-only manifest)")
-    v.add_argument("--root")
+    sub.add_parser("verify", help="check that committed ledger history is unchanged (append-only manifest)")
     sub.add_parser("list", help="list registered strategies and combiners")
     a = ap.parse_args(argv)
-    cfg = Config.load(a.config).apply()
+    cfg = Config.load(a.config)
+    with C.using_home(a.root), cfg.using():
+        return _run(a, cfg)
 
+
+def _run(a: argparse.Namespace, cfg: Config) -> int:
     if a.cmd == "list":
         from .registry import list_combiners, list_strategies
         print("strategies:", ", ".join(list_strategies()))
         print("combiners: ", ", ".join(list_combiners()))
     elif a.cmd == "fetch":
-        from spl.data import fetch_all
-        from spl.fund.market import fetch_aux
+        from benchfolio._engine.data import fetch_all
+        from benchfolio._engine.fund.market import fetch_aux
 
         from .ops import retry
         retry(lambda: fetch_all(force=True)); retry(fetch_aux)
@@ -55,18 +62,15 @@ def main(argv: list[str] | None = None) -> int:
             print("wrote", lbd.plot(a.plot))
     elif a.cmd == "daily":
         from .tracker import Tracker
-        out = Tracker(a.root).daily(a.asof)
+        out = Tracker().daily(a.asof)
         print(f"daily: {out['status']} ({out['rows']} rows)")
     elif a.cmd == "verify":
-        from spl import config as C
-
         from .ops import verify_history
-        print("ledger files verified:", verify_history(a.root or C.ROOT / "track_record"))
+        print("ledger files verified:", verify_history(C.track_record_dir()))
     elif a.cmd == "report":
-        from spl import config as C
-        from spl.fund import obs_reporting as RP
-        RP.write_summary(C.ROOT / "track_record")
-        print("wrote", RP.write_tearsheet(C.ROOT / "track_record"))
+        from benchfolio._engine.fund import obs_reporting as RP
+        RP.write_summary(C.track_record_dir())
+        print("wrote", RP.write_tearsheet(C.track_record_dir()))
     return 0
 
 

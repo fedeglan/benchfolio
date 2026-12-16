@@ -88,7 +88,7 @@ The same walk-forward, cut into 5-year blocks and a recent-period block (2023+).
   data available at each rebalance (expanding window; GBM and E2E refit every 12 months with a 2-month purge). The audit is in [docs/audit.md](docs/audit.md); a look-ahead test runs for every registered strategy and combiner.
 - Combiners see only strategy net returns up to the allocation date. Eligibility: >= 36 months. Cap max(15%, 1/n). Covariance: own volatilities, pairwise correlations, PSD clip, 30% shrinkage.
 - Universe: free data only; each ETF enters on its own inception date, nothing backfilled ([docs/universe.md](docs/universe.md)).
-- Pre-registered in `prereg/round5/` before any round-5 backtest: catalogue, window rule, flagship rule, trial count (95), MCS specification.
+- Frozen protocol in `protocols/round5/`, committed before the round-5 run: catalogue, window rule, flagship rule, trial count (95), MCS specification.
 
 ## Strategy catalogue (59)
 
@@ -142,14 +142,14 @@ The daily GitHub workflow is written and tested but not active; see [docs/operat
 
 ## History
 
-Rounds 1 to 4 (a single gate, then three expansions of the strategy set) are kept in [docs/research-log.md](docs/research-log.md); their pre-registrations and reports remain under `prereg/` and `reports/`.
+Rounds 1 to 4 (a single gate, then three expansions of the strategy set) are kept in [docs/research-log.md](docs/research-log.md); their frozen protocols and reports remain under `protocols/` and `reports/`.
 
 ## Limitations
 
 - The strategy set, the universe and several design choices were made after seeing results of earlier rounds (see the research log), so the full-history numbers carry selection effects. They are covered only partly by the trial count (95), which may still understate the real search. The flagship is selected on the same history it is reported on. The live record is the only evidence free of both effects, and it is short.
 - ETF universe has survivorship (funds closed earlier are absent); value strategies use price-reversal proxies, not valuations; crypto has a short history (2015+) and survivorship; shorts are assumed borrowable at 50 bps.
 - tail_hedge (VIXY, from 2011) decays by construction. Several catalogue strategies have negative Sharpe over this history and are kept: nothing was removed after the results.
-- DRO is the Wasserstein expected-loss form, not full DRO-CVaR. No drawdown-constrained optimiser, no nonlinear shrinkage. E2E and ONS are simple versions with pre-registered hyperparameters.
+- DRO is the Wasserstein expected-loss form, not full DRO-CVaR. No drawdown-constrained optimiser, no nonlinear shrinkage. E2E and ONS are simple versions with frozen in advance hyperparameters.
 - Fills at next close, daily ETF data, assumed costs; no market impact model. The most recent bar may be provisional.
 
 ## Reproduce

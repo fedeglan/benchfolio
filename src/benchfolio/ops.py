@@ -8,7 +8,7 @@ import hashlib
 import json
 import time
 from collections.abc import Callable
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import pandas as pd
@@ -39,7 +39,7 @@ def retry(fn: Callable, tries: int = 4, base: float = 5.0, sleep: Callable[[floa
 
 def trading_days(start, end) -> pd.DatetimeIndex:
     """NYSE sessions between two dates (rule-based holiday calendar; no early-close handling)."""
-    from spl.fund.sleeves5 import nyse_holidays
+    from benchfolio._engine.fund.sleeves import nyse_holidays
     d = pd.bdate_range(pd.Timestamp(start), pd.Timestamp(end))
     return d.difference(nyse_holidays(d[0] - pd.Timedelta(days=7), d[-1] + pd.Timedelta(days=7))) if len(d) else d
 
@@ -100,7 +100,7 @@ def log_run(root: str | Path, asof, status: str, detail: str = "", rows: int = 0
     root = Path(root)
     root.mkdir(parents=True, exist_ok=True)
     p = root / RUN_LOG
-    line = f"{datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')},{asof},{status},{rows},{detail.replace(',', ';')[:160]}\n"
+    line = f"{datetime.now(UTC).strftime('%Y-%m-%dT%H:%M:%SZ')},{asof},{status},{rows},{detail.replace(',', ';')[:160]}\n"
     if not p.exists():
         p.write_text("utc,asof,status,rows,detail\n")
     with open(p, "a") as f:

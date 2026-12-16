@@ -6,16 +6,16 @@ Both are registered by name and then flow through Backtest, Leaderboard and Trac
 """
 from __future__ import annotations
 
-from typing import Callable
+from collections.abc import Callable
 
 import numpy as np
 import pandas as pd
 
-from spl.fund import combiners as _cb
-from spl.fund import sleeves as _sl
-from spl.fund.catalogue import CATALOGUE
-from spl.fund.catalogue import card as _card
-from spl.fund.market import Market
+from benchfolio._engine.fund import combiners as _cb
+from benchfolio._engine.fund import sleeves as _sl
+from benchfolio._engine.fund.catalogue import CATALOGUE
+from benchfolio._engine.fund.catalogue import card as _card
+from benchfolio._engine.fund.market import Market
 
 BUILTIN_STRATEGIES: list[str] = list(CATALOGUE)
 BUILTIN_COMBINERS: list[str] = list(_cb.ALL_COMBINERS)
@@ -74,7 +74,7 @@ def register_combiner(obj: type[Combiner] | Combiner | Callable[[pd.DataFrame], 
         raise ValueError("a combiner needs a non-empty name")
     if nm in BUILTIN_COMBINERS:
         raise ValueError(f"{nm!r} is a built-in combiner")
-    _cb.STATIC[nm] = lambda R, _fn=fn: np.asarray(_fn(R), float)
+    _cb.STATIC[nm] = lambda R, _fn=fn: np.asarray(_fn(R), float)  # type: ignore[assignment,misc]
     return obj
 
 

@@ -1,21 +1,22 @@
 """Write README.md with every number read from reports/round5 (nothing typed by hand)."""
 import json
+from pathlib import Path
 
 import pandas as pd
 
-from spl import config as C
-from spl.fund.catalogue import CATALOGUE, DISTINCT, PARENT, families
+from benchfolio._engine import config as C
+from benchfolio._engine.fund.catalogue import CATALOGUE, DISTINCT, PARENT, families
 
-R5 = C.ROOT / "reports" / "round5"
+R5 = C.reports_dir() / "round5"
 f2 = lambda x: f"{x:.2f}"
 
 
 def render() -> str:
     """Return the README text; every number is read from reports/round5."""
-    lb = json.load(open(R5 / "leaderboard.json"))
-    st = json.load(open(R5 / "strategies.json"))
-    enb = json.load(open(R5 / "catalogue_enb.json"))
-    res, sub = lb["results"], lb["subperiods"]
+    lb = json.loads(Path(R5 / "leaderboard.json").read_text())
+    st = json.loads(Path(R5 / "strategies.json").read_text())
+    enb = json.loads(Path(R5 / "catalogue_enb.json").read_text())
+    res, sub, ds = lb["results"], lb["subperiods"], lb["dsr_spec"]
     r = pd.DataFrame(res).T.astype({"sharpe": float, "p_vs_EW": float, "dsr": float, "enb": float})
     top = r.sort_values("sharpe", ascending=False).head(5)
     ew, fl = res["EW"], lb["flagship"]
@@ -29,16 +30,16 @@ def render() -> str:
     sigtxt = (f"{len(worse)} combiners differ significantly from 1/N (p < 0.10), all of them for the worse ({', '.join(worse)})." if worse and not better
               else f"Significant differences from 1/N (p < 0.10): better {better or 'none'}, worse {worse or 'none'}.")
     lines = [f"| {n} | {f2(v['sharpe'])} ({f2(v['ci'][0])} to {f2(v['ci'][1])}) | {'-' if n == 'EW' else f2(v['p_vs_EW'])} | {f2(v['dsr'])} | {v['mcs_p']:.2f} | "
-             f"{'yes' if v['in_mcs90'] else 'no'} | {v['max_dd']:.1%} | {f2(v['sharpe_2x_cost'])} |" for n, v in
+             f"{'yes' if v['in_mcs90'] else 'no'} | {v['ann_vol']:.1%} | {v['vm']['ann_return']:.1%} | {v['vm']['max_dd']:.1%} | {v['vm']['turnover']:.1f} | {v['vm']['cost_drag']:.2%} | {f2(v['sharpe_2x_cost'])} |" for n, v in
              sorted(res.items(), key=lambda kv: -kv[1]["sharpe"])]
     cols = ["EW", "ERC", fl.split(":")[1] if ":" in fl else fl]
     cols = list(dict.fromkeys(cols + [top.index[0]]))
     subrows = [f"| {lab} | " + " | ".join(f2(d[c]) for c in cols) + f" | {f2(d['_strategies_median'])} |" for lab, d in sub.items()]
     famrows = [f"| {k.replace('_', ' ')} | {v} | " + ", ".join(f"`{n}`" for n in families()[k] if PARENT[n] is None) + " |" for k, v in fam.items()]
-    t = f"""# benchFolio: {len(CATALOGUE)} classic systematic strategies, tracked live, and 16 ways to combine them
+    t = f"""# benchFolio: {len(CATALOGUE)} classic systematic strategies on a paper tracker, and 16 ways to combine them
 
-**benchFolio** (Benchmark Portfolio) tracks {len(CATALOGUE)} published systematic strategies ({len(DISTINCT)} distinct ideas, the rest declared variants) on open data,
-each as its own paper NAV, and benchmarks 16 portfolio-construction methods (1/N, ERC, HRP, Ledoit-Wolf MV, Black-Litterman, CVaR, Wasserstein-robust, online
+**benchFolio** (Benchmark Portfolio) evaluates {len(CATALOGUE)} published systematic strategies ({len(DISTINCT)} distinct ideas, the rest declared variants) on open data,
+each as its own paper NAV (backtest, plus a paper tracker whose record starts at its first scheduled run), and benchmarks 16 portfolio-construction methods (1/N, ERC, HRP, Ledoit-Wolf MV, Black-Litterman, CVaR, Wasserstein-robust, online
 learners, gradient boosting, an end-to-end Sharpe policy, a regime model) against each other. The whole history is evaluated as one walk-forward, with
 honest statistics (bootstrap CIs, paired tests against 1/N, Deflated Sharpe, Model Confidence Set).
 
@@ -64,11 +65,11 @@ Python API: `Strategy`, `Combiner`, `register_strategy`, `register_combiner`, `B
 
 **One walk-forward, {lb['window'][0]} to {lb['window'][1]} ({top['sharpe'].size and res['EW']['n_months']} months, from the first month with at least 20 strategies having 36 months of history).**
 {verdict} The best Sharpe is {top.index[0]} at {f2(top['sharpe'].iloc[0])} against {f2(ew['sharpe'])} for 1/N (paired-bootstrap p = {f2(top['p_vs_EW'].iloc[0]) if top.index[0] != 'EW' else '-'});
-{sigtxt} The Deflated Sharpe with {lb['n_trials']} trials is at most {f2(r['dsr'].max())} for any combiner.
-The Model Confidence Set at 90% keeps {n_mcs} of 16 combiners, so the data cannot separate most of them. {n_pos} of {len(CATALOGUE)} strategies have a positive net Sharpe on their own;
+{sigtxt} The Deflated Sharpe of the combiner family ({ds['combiner_family']['n_trials']} trials, variance of that family) is at most {f2(r['dsr'].max())} for any combiner.
+The Model Confidence Set at 90%, run on volatility-matched returns so that leverage is not rewarded, keeps {n_mcs} of 16 combiners; on raw returns it would keep {lb['mcs_raw_returns']['retained']}. {n_pos} of {len(CATALOGUE)} strategies have a positive net Sharpe on their own;
 the three best are {', '.join(f'`{n}` ({f2(v)})' for n, v in best_s.items())}.
-The catalogue is not as diversified as its size suggests: the effective number of bets of the 1/N portfolio is {f2(ew['enb'])} (principal-component entropy) and the catalogue's
-correlation matrix has {enb['effective_bets_equal_weight_correlation_pca']:.1f} effective bets for {enb['n_strategies']} strategies.
+The catalogue is not as diversified as its size suggests: the effective number of bets of the 1/N portfolio is {f2(ew['enb'])} (Meucci entropy of principal-component risk shares, [docs/stats.md](docs/stats.md)) and the equal-weight catalogue has
+{enb['effective_bets_equal_weight']:.1f} effective bets for {enb['n_strategies']} strategies.
 The flagship, chosen by a rule fixed before any round-5 backtest (default ERC; switch only if score >= ERC + 0.10 and paired p < 0.10 versus ERC; score = Sharpe - 0.02 x turnover),
 is **{fl}**. It qualified because ERC scored low here, not because it beats 1/N (p = {f2(res[fl.split(':')[-1]]['p_vs_EW'])}).
 
@@ -80,8 +81,8 @@ Top five by net Sharpe (full table below):
 
 ### Full combiner table
 
-| Combiner | Sharpe (95% CI) | p vs 1/N | DSR (N={lb['n_trials']}) | MCS p | In 90% MCS | Max DD | Sharpe at 2x cost |
-|---|---|---|---|---|---|---|---|
+| Combiner | Sharpe (95% CI) | p vs 1/N | DSR (N={ds['combiner_family']['n_trials']}) | MCS p | In 90% MCS | Ann. vol | Return @10% vol | Max DD @10% vol | Turnover @10% vol | Cost drag @10% vol | Sharpe at 2x cost |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
 """ + "\n".join(lines) + f"""
 
 ### Robustness by subperiod (descriptive)
@@ -96,12 +97,12 @@ The same walk-forward, cut into 5-year blocks and a recent-period block (2023+).
 
 - Daily adjusted closes for ETFs, FX, crypto and the VIX complex, excess of cash. A decision at close d is filled at close d+1; P&L on day t uses positions held from t-1.
 - Costs by bucket (one-way bps), borrow 50 bps/yr on shorts, netting across strategies before trading.
-- Every strategy runs alone through the same overlay as the combiners: 10% volatility target (monthly re-estimate, scale 0.25-2.0), gross <= 3, net -0.5..1.5, per-asset <= 0.5, class limits.
+- Every strategy runs alone through the same overlay as the combiners: ex-ante 10% volatility target (monthly re-estimate, scale cap {lb['limits']['scale_max']:g}x), gross <= {lb['limits']['gross_max']:g}, net -0.5..1.5, per-asset <= 0.5, class limits. The target is not always reached because the net, per-asset and class limits bind: the realised volatility is in the table, and return, drawdown, turnover and cost drag are shown at an equal 10% ex-post volatility so that rows compare risk, not leverage.
 - **No train/test split.** Strategies are rules with fixed literature-default parameters; nothing is fitted on the sample. Every learning combiner (GBM, E2E, EG, ONS, HMM, BL, NCO, shrinkage, DRO) estimates only from
-  data available at each rebalance (expanding window; GBM and E2E refit every 12 months with a 2-month purge). The audit is in [docs/audit.md](docs/audit.md); a look-ahead test runs for every registered strategy and combiner.
+  data available at each rebalance (expanding window; GBM and E2E refit every 12 months on labels that end strictly before the decision month, a one-month gap; no longer purge is implemented). The audit is in [docs/audit.md](docs/audit.md); a look-ahead test runs for every registered strategy and combiner.
 - Combiners see only strategy net returns up to the allocation date. Eligibility: >= 36 months. Cap max(15%, 1/n). Covariance: own volatilities, pairwise correlations, PSD clip, 30% shrinkage.
 - Universe: free data only; each ETF enters on its own inception date, nothing backfilled ([docs/universe.md](docs/universe.md)).
-- Pre-registered in `prereg/round5/` before any round-5 backtest: catalogue, window rule, flagship rule, trial count ({lb['n_trials']}), MCS specification.
+- Frozen protocol in `protocols/round5/`, committed before the round-5 run: catalogue, window rule, flagship rule, MCS specification; amended before the re-run in `protocols/round5/AMENDMENT.md`.
 
 ## Strategy catalogue ({len(CATALOGUE)})
 
@@ -132,27 +133,27 @@ Cards: [docs/combiners.md](docs/combiners.md).
 | DRO | Wasserstein-robust expected-loss form (not full DRO-CVaR) | Mohajerin Esfahani-Kuhn 2018 |
 | EG | Exponentiated gradient (online learning) | Helmbold-Schapire-Singer-Warmuth 1998 |
 | ONS | Online Newton step | Agarwal-Hazan-Kale-Schapire 2006 |
-| GBM | Gradient-boosting meta-allocator, purged/embargoed refit, tilts ERC | Lopez de Prado 2018; Friedman 2001 |
+| GBM | Gradient-boosting meta-allocator, annual refit with a one-month label gap, tilts ERC | Lopez de Prado 2018; Friedman 2001 |
 | E2E | End-to-end Sharpe-trained linear softmax policy (numpy Adam) | Zhang-Zohren-Roberts 2020 |
 | HMM | Two-component Gaussian-mixture regime allocator | Hamilton 1989; Ang-Bekaert 2002 |
 
 Correlations and clustering: ![corr](reports/figures/strategy_corr_clustered.png) ![dendrogram](reports/figures/strategy_dendrogram.png)
 
-## Live record
+## Paper tracker
 
-`track_record/` holds one append-only ledger per strategy and per combiner, counted from each ledger's inception date. Backtest and live numbers are separate evidence and are never combined.
+Paper tracker ready; the record starts on the first scheduled run. `track_record/` will hold one append-only ledger per strategy and per combiner, counted from each ledger's inception date, on the same excess-of-cash basis as the backtest. Until real rows exist there is no live record, and backtest and live numbers are never combined.
 The daily GitHub workflow is written and tested but not active; see [docs/operations.md](docs/operations.md).
 
 ## History
 
-Rounds 1 to 4 (a single gate, then three expansions of the strategy set) are kept in [docs/research-log.md](docs/research-log.md); their pre-registrations and reports remain under `prereg/` and `reports/`.
+Rounds 1 to 4 (a single gate, then three expansions of the strategy set) are kept in [docs/research-log.md](docs/research-log.md); their frozen protocols and reports remain under `protocols/` and `reports/`.
 
 ## Limitations
 
-- The strategy set, the universe and several design choices were made after seeing results of earlier rounds (see the research log), so the full-history numbers carry selection effects. They are covered only partly by the trial count ({lb['n_trials']}), which may still understate the real search. The flagship is selected on the same history it is reported on. The live record is the only evidence free of both effects, and it is short.
+- The strategy set, the universe and several design choices were made after seeing results of earlier rounds (see the research log), so the full-history numbers carry selection effects. They are covered only partly by the trial counts ({ds['combiner_family']['n_trials']} combiners, {ds['strategy_family']['n_trials']} strategies), which may still understate the real search. The flagship is selected on the same history it is reported on. The live record is the only evidence free of both effects, and it is short.
 - ETF universe has survivorship (funds closed earlier are absent); value strategies use price-reversal proxies, not valuations; crypto has a short history (2015+) and survivorship; shorts are assumed borrowable at 50 bps.
 - tail_hedge (VIXY, from 2011) decays by construction. Several catalogue strategies have negative Sharpe over this history and are kept: nothing was removed after the results.
-- DRO is the Wasserstein expected-loss form, not full DRO-CVaR. No drawdown-constrained optimiser, no nonlinear shrinkage. E2E and ONS are simple versions with pre-registered hyperparameters.
+- DRO is the Wasserstein expected-loss form, not full DRO-CVaR. No drawdown-constrained optimiser, no nonlinear shrinkage. E2E and ONS are simple versions with frozen in advance hyperparameters.
 - Fills at next close, daily ETF data, assumed costs; no market impact model. The most recent bar may be provisional.
 
 ## Reproduce
@@ -169,7 +170,7 @@ python scripts/make_readme.py
 
 
 def main() -> None:
-    (C.ROOT / "README.md").write_text(render())
+    (C.home() / "README.md").write_text(render())
 
 
 if __name__ == "__main__":

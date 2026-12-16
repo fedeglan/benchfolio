@@ -1,15 +1,14 @@
 """Round-2 sleeves: causality (truncation + future shock), calendar logic of the turn-of-month sleeve,
-crypto/limit constraints, leave-one-out marginal test, in-sample/holdout separation."""
+crypto/limit constraints, leave-one-out marginal test, """
 import numpy as np
 import pandas as pd
 import pytest
 
-from spl import config as C
-from spl.fund import engine as E
-from spl.fund import gate2 as G
-from spl.fund import portfolio as PF
-from spl.fund import sleeves2 as S2
-from spl.fund.market import Market, asset_class, cost_bps
+from benchfolio._engine import config as C
+from benchfolio._engine.fund import engine as E
+from benchfolio._engine.fund import portfolio as PF
+from benchfolio._engine.fund import sleeves2 as S2
+from benchfolio._engine.fund.market import Market, asset_class, cost_bps
 
 
 @pytest.fixture(scope="module")
@@ -75,20 +74,3 @@ def test_crypto_costs_and_class_limit():
     F = pd.Series({"BTC-USD": 0.4, "ETH-USD": 0.4, "SPY": 0.3})
     f = PF.apply_limits(F)
     assert abs((F * f)[["BTC-USD", "ETH-USD"]].sum()) <= PF.LIMITS["crypto_class_net_max"] + 1e-9
-
-
-def test_leave_one_out_marginal_sign():
-    rng = np.random.default_rng(0)
-    idx = pd.date_range("2005-01-31", periods=120, freq="ME")
-    a = pd.Series(rng.standard_normal(120) * 0.03 + 0.006, index=idx)
-    b = pd.Series(rng.standard_normal(120) * 0.03 + 0.006, index=idx)          # independent, same Sharpe
-    junk = pd.Series(rng.standard_normal(120) * 0.03 - 0.004, index=idx)       # independent, negative drift
-    m = G.leave_one_out(pd.DataFrame({"a": a, "b": b, "junk": junk}))["marginal"]
-    assert m["junk"] < 0 and m["a"] > m["junk"] and m["b"] > m["junk"]
-
-
-def test_in_sample_market_has_no_holdout_rows(mk2):
-    big = pd.bdate_range("2020-01-01", "2024-12-31")
-    mm = Market(pd.DataFrame(1.0, index=big, columns=["SPY"]), {"rf": pd.Series(0.0, index=big)}, pd.Series(0.0, index=big),
-                pd.Series(0.0, index=big), pd.DataFrame(0.0, index=big, columns=["EUR"]))
-    assert mm.truncate(G.IS_END).adj.index.max() <= G.IS_END and G.HO_START == G.IS_END + pd.Timedelta(days=1)

@@ -1,6 +1,6 @@
 # Combiner cards (16)
 
-All combiners are walk-forward (past data only), share the same caps (max(15%, 1/n)), volatility target and cost model, and are pre-registered in `prereg/round4/combiners.json` (unchanged in round 5). Every combiner counts as a trial in the Deflated Sharpe (N=95 with the catalogue).
+All combiners are walk-forward (past data only), share the same caps (max(15%, 1/n)), volatility target and cost model, and are frozen in advance in `protocols/round4/combiners.json` (unchanged in round 5). Every combiner counts as a trial in the Deflated Sharpe (N=95 with the catalogue).
 
 | Name | Method | Reference |
 |---|---|---|
@@ -17,6 +17,6 @@ All combiners are walk-forward (past data only), share the same caps (max(15%, 1
 | DRO | Wasserstein-robust expected-loss form (not full DRO-CVaR) | Mohajerin Esfahani-Kuhn 2018 |
 | EG | Exponentiated gradient (online learning) | Helmbold-Schapire-Singer-Warmuth 1998 |
 | ONS | Online Newton step | Agarwal-Hazan-Kale-Schapire 2006 |
-| GBM | Gradient-boosting meta-allocator, purged/embargoed refit, tilts ERC | Lopez de Prado 2018 (purged CV); Friedman 2001 |
+| GBM | Gradient-boosting meta-allocator, annual refit with a one-month label gap, tilts ERC | Lopez de Prado 2018 (purged CV); Friedman 2001 |
 | E2E | End-to-end Sharpe-trained linear softmax policy (numpy Adam) | Zhang-Zohren-Roberts 2020 |
 | HMM | Two-component Gaussian-mixture regime allocator | Hamilton 1989; Ang-Bekaert 2002 |

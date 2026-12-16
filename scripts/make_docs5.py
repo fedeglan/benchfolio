@@ -1,6 +1,7 @@
 """Generate docs/universe.md, docs/strategies.md, docs/img/leaderboard.png and the correlation figures from reports/round5."""
 import json
 import pickle
+from pathlib import Path
 
 import matplotlib
 import numpy as np
@@ -11,12 +12,12 @@ import matplotlib.pyplot as plt
 from scipy.cluster.hierarchy import dendrogram, leaves_list, linkage
 from scipy.spatial.distance import squareform
 
+from benchfolio._engine import config as C
+from benchfolio._engine.fund.catalogue import CATALOGUE, card, families
+from benchfolio._engine.fund.market import load_market
 from benchfolio.leaderboard import Leaderboard
-from spl import config as C
-from spl.fund.catalogue import CATALOGUE, card, families
-from spl.fund.market import load_market
 
-R5, FIG, DOCS = C.ROOT / "reports" / "round5", C.ROOT / "reports" / "figures", C.ROOT / "docs"
+R5, FIG, DOCS = C.reports_dir() / "round5", C.reports_dir() / "figures", C.home() / "docs"
 
 if __name__ == "__main__":
     FIG.mkdir(parents=True, exist_ok=True)
@@ -33,9 +34,9 @@ if __name__ == "__main__":
     rows += ["", f"Last bar: {mkt.adj.index[-1].date()}. Survivorship: the ETFs listed are those alive today; funds closed earlier are absent."]
     (DOCS / "universe.md").write_text("\n".join(rows) + "\n")
     # strategy cards by family
-    st = json.load(open(R5 / "strategies.json"))
+    st = json.loads(Path(R5 / "strategies.json").read_text())
     L = ["# Strategy catalogue", "", f"{len(CATALOGUE)} strategies in {len(families())} families; variants are listed under their parent and are not distinct ideas. "
-         "Each strategy uses fixed literature-default parameters and no per-strategy tuning. Cards are generated from `spl/fund/catalogue.py` and the strategy classes.", ""]
+         "Each strategy uses fixed literature-default parameters and no per-strategy tuning. Cards are generated from `benchfolio/_engine/fund/catalogue.py` and the strategy classes.", ""]
     for fam, names in families().items():
         L += [f"## {fam.replace('_', ' ')}", ""]
         for n in names:
@@ -67,11 +68,10 @@ if __name__ == "__main__":
     ax.set_title("Hierarchical clustering of strategies (distance = sqrt((1-rho)/2))")
     fig.tight_layout(); fig.savefig(FIG / "strategy_dendrogram.png", dpi=110); plt.close(fig)
     # effective bets of the catalogue (equal weight) and NAV of flagship vs 1/N
-    lb = json.load(open(R5 / "leaderboard.json"))
-    ev = np.linalg.eigvalsh(cm.values.clip(-1, 1)); ev = ev[ev > 1e-9]; p = ev / ev.sum()
-    enb = float(np.exp(-(p * np.log(p)).sum()))
-    json.dump({"effective_bets_equal_weight_correlation_pca": enb, "n_strategies": len(cm)}, open(R5 / "catalogue_enb.json", "w"))
-    cache = pickle.load(open(R5 / "_cache.pkl", "rb"))
+    lb = json.loads(Path(R5 / "leaderboard.json").read_text())
+    enb = float(lb["catalogue_enb"]["enb"])          # same definition as the combiner table (allocators3.enb_and_dr)
+    Path(R5 / "catalogue_enb.json").write_text(json.dumps({"effective_bets_equal_weight": enb, "n_strategies": len(cm)}))
+    cache = pickle.loads(Path(R5 / "_cache.pkl").read_bytes())
     fl = lb["flagship"]
     fig, ax = plt.subplots(figsize=(7, 3.2))
     for n, lab in [(fl, f"flagship {fl}"), ("EW", "1/N")]:

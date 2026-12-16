@@ -1,35 +1,15 @@
 """Round 5: every catalogue strategy is registered, carded, causal (truncation + future shock on prices, VIX and macro)."""
-import numpy as np
 import pandas as pd
 import pytest
 
 from benchfolio import list_strategies
-from spl import config as C
-from spl.fund import sleeves as S
-from spl.fund.catalogue import CATALOGUE, DISTINCT, FAMILY, PARENT, card, families
-from spl.fund.market import Market
-from spl.fund.sleeves5 import nyse_holidays
+from benchfolio._engine.fund import sleeves as S
+from benchfolio._engine.fund.catalogue import CATALOGUE, DISTINCT, FAMILY, PARENT, card, families
+from benchfolio._engine.fund.market import Market
+from benchfolio._engine.fund.sleeves5 import nyse_holidays
 
 ASOF = pd.Timestamp("2012-06-29")
 SYNTH_EMPTY = {"fx_carry_value"}   # needs real FRED spot-FX history; its causality is covered by tests/test_lookahead.py
-
-
-@pytest.fixture(scope="module")
-def mk2():
-    """Synthetic market 2002-2014 (long enough for the 5-year reversal strategies); no network, no data files."""
-    rng = np.random.default_rng(7)
-    idx = pd.bdate_range("2002-01-01", "2014-12-31")
-    n = len(idx)
-    tk = C.TICKERS + C.AUX_TICKERS
-    vol = rng.uniform(0.006, 0.02, len(tk))
-    adj = pd.DataFrame(100 * np.exp(np.cumsum(rng.standard_normal((n, len(tk))) * vol + 0.0003, 0)), index=idx, columns=tk)
-    adj.loc[:"2009-12-31", ["BTC-USD", "ETH-USD"]] = np.nan
-    curve = pd.DataFrame({m: 0.01 + 0.002 * i for i, m in enumerate(sorted(C.FRED_DAILY.values()))}, index=idx)
-    rf = curve[0.25]
-    macro = {"curve": curve, "rf": rf, "baa": rf * 0, "fx": pd.DataFrame(0.01, index=idx, columns=list(C.FRED_FX_RATES)),
-             "real10": pd.Series(0.01 + 0.002 * np.sin(np.arange(n) / 90.0), index=idx)}
-    z = pd.Series(18.0, index=idx)
-    return Market(adj, macro, z, z + 1, pd.DataFrame(1.0, index=idx, columns=list(C.FRED_SPOT)))
 
 
 def test_catalogue_size_and_taxonomy():

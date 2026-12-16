@@ -1,0 +1,271 @@
+"""Strategy sleeves. Common interface:
+
+    sleeve.targets(mkt) -> DataFrame of DECISION rows (index = signal dates d, columns = tickers),
+    each row computed only from data dated <= d (tested by truncation). Rows are vol-scaled to the
+    sleeve's own risk target. Execution/costs are handled by `engine`.
+
+Parameters are fixed in protocols/<sleeve>.md and are not tuned.
+"""
+from __future__ import annotations
+
+from functools import lru_cache
+from typing import cast
+
+import numpy as np
+import pandas as pd
+from pandas.tseries.holiday import (
+    AbstractHolidayCalendar,
+    GoodFriday,
+    Holiday,
+    USLaborDay,
+    USMartinLutherKingJr,
+    USMemorialDay,
+    USPresidentsDay,
+    USThanksgivingDay,
+    nearest_workday,
+)
+
+from .. import config as C
+from .market import Market
+
+ANN = 252
+
+
+# ---------------------------------------------------------------- helpers
+def weekly_dates(index: pd.Index) -> pd.DatetimeIndex:
+    """Fridays present in the index. Calendar rule, so it is identical on truncated (live) and full data."""
+    index = cast(pd.DatetimeIndex, index)
+    return index[index.day_of_week == 4]
+
+
+class _NyseCal(AbstractHolidayCalendar):
+    """NYSE full-day holidays by rule (known years in advance). Ad-hoc closures are not modelled."""
+    rules = [Holiday("NewYear", month=1, day=1, observance=nearest_workday), USMartinLutherKingJr, USPresidentsDay, GoodFriday,
+             USMemorialDay, Holiday("Juneteenth", month=6, day=19, start_date="2022-01-01", observance=nearest_workday),
+             Holiday("July4", month=7, day=4, observance=nearest_workday), USLaborDay, USThanksgivingDay,
+             Holiday("Christmas", month=12, day=25, observance=nearest_workday)]
+
+
+@lru_cache(maxsize=4)
+def nyse_holidays(start: str = "1999-01-01", end: str = "2035-12-31") -> pd.DatetimeIndex:
+    return _NyseCal().holidays(start, end)
+
+
+@lru_cache(maxsize=1)
+def nyse_bday() -> pd.offsets.CustomBusinessDay:
+    """One NYSE trading day, as a pandas offset."""
+    return pd.offsets.CustomBusinessDay(holidays=nyse_holidays())  # type: ignore[arg-type]
+
+
+def month_ends(index: pd.Index) -> pd.DatetimeIndex:
+    """Last NYSE trading day of each month, by calendar rule: the next NYSE session falls in another month.
+    A data-driven 'last date of the month in the index' would wrongly flag any mid-month date as a
+    month-end when the data are truncated there (live), so it is not used."""
+    index = cast(pd.DatetimeIndex, index)
+    nxt = index + nyse_bday()
+    return pd.DatetimeIndex(index[nxt.month != index.month])
+
+
+def month_ends_minus1(index: pd.Index) -> pd.DatetimeIndex:
+    """Second-to-last NYSE trading day of each month. Under the engine's convention (decision at close d earns from
+    the close of d+1 to the close of d+2) a decision here makes the book earn from the FIRST session of the next
+    month, which is what calendar-window strategies (Halloween, January, ...) need."""
+    index = cast(pd.DatetimeIndex, index)
+    nyse = nyse_bday()
+    n1, n2 = index + nyse, index + 2 * nyse
+    return pd.DatetimeIndex(index[(n1.month == index.month) & (n2.month != index.month)])
+
+
+def eligible(adj: pd.DataFrame) -> pd.DataFrame:
+    return (adj.notna().cumsum() >= C.MIN_HISTORY_DAYS) & adj.notna()
+
+
+def vol_ann(rets: pd.DataFrame, window: int = 63) -> pd.DataFrame:
+    return (rets.rolling(window, min_periods=int(window * 0.8)).std() * np.sqrt(ANN)).clip(lower=C.VOL_FLOOR)
+
+
+def cov_scale(W: pd.DataFrame, rets: pd.DataFrame, target: float, gross_cap: float,
+              window: int = 126, shrink: float = 0.2, min_obs: int = 100) -> pd.DataFrame:
+    """Scale each decision row to `target` ann. vol (covariance of trailing returns <= d, shrunk to
+    its diagonal), then cap gross. Rows without enough history are zeroed."""
+    out = W.astype(float) * 0.0
+    for d, w in W.iterrows():
+        w = w[w.abs() > 1e-12]
+        if w.empty:
+            continue
+        R = rets.loc[:d, w.index].tail(window)
+        if R.notna().all(axis=1).sum() < min_obs:
+            continue
+        S = R.fillna(0.0).cov().to_numpy() * ANN
+        S = (1 - shrink) * S + shrink * np.diag(np.diag(S))
+        pv = float(np.sqrt(max(w.to_numpy() @ S @ w.to_numpy(), 0.0)))
+        if pv <= 0:
+            continue
+        k = min(target / pv, gross_cap / w.abs().sum())
+        out.loc[d, w.index] = w * k
+    return out
+
+
+class Sleeve:
+    name: str = ""
+    label: str = ""
+
+    def targets(self, mkt: Market) -> pd.DataFrame:  # pragma: no cover - interface
+        raise NotImplementedError
+
+
+def _universe(mkt: Market) -> list[str]:
+    return [t for t in C.TICKERS if t in mkt.adj.columns]
+
+
+# ---------------------------------------------------------------- new sleeves
+class TsTrend(Sleeve):
+    name, label = "ts_trend", "Multi-horizon vol-scaled time-series trend"
+    HORIZONS = (21, 63, 126, 252)
+
+    def targets(self, mkt: Market) -> pd.DataFrame:
+        u = _universe(mkt)
+        P, R = mkt.adj[u], mkt.rets[u]
+        E = eligible(P)
+        sig = sum(np.sign(P / P.shift(h) - 1) for h in self.HORIZONS) / len(self.HORIZONS)
+        sig = sig.where(E)  # type: ignore[union-attr]
+        vol = vol_ann(R)
+        N = E.sum(axis=1).replace(0, np.nan)
+        raw = (sig * 0.10 / vol).div(N, axis=0)
+        dates = weekly_dates(P.index)
+        W = raw.loc[raw.index.isin(dates)].dropna(how="all").fillna(0.0)
+        return cov_scale(W, R, 0.10, 3.0)
+
+
+class StReversal(Sleeve):
+    name, label = "st_reversal", "Short-term cross-asset reversal (weekly, within class)"
+
+    def targets(self, mkt: Market) -> pd.DataFrame:
+        u = _universe(mkt)
+        P, R = mkt.adj[u], mkt.rets[u]
+        E = eligible(P)
+        vol = vol_ann(R)
+        sig = (-(P / P.shift(5) - 1)).where(E)
+        cls = pd.Series({t: C.BY_TICKER[t].group for t in u})
+        dates = weekly_dates(P.index)
+        rows = {}
+        for d in dates:
+            s, v = sig.loc[d].dropna(), vol.loc[d]
+            w = pd.Series(0.0, index=u)
+            used = 0
+            for _, tk in cls.groupby(cls):
+                tk = [t for t in tk.index if t in s.index]  # type: ignore[assignment]
+                if len(tk) < 4:
+                    continue
+                x = s[tk] - s[tk].mean()
+                x = x / v[tk]
+                if x.abs().sum() <= 0:
+                    continue
+                w[tk] = x / x.abs().sum()  # type: ignore[assignment,index]
+                used += 1
+            if used:
+                rows[d] = w / used
+        W = pd.DataFrame(rows).T.reindex(columns=u) if rows else pd.DataFrame(columns=u, dtype=float)
+        return cov_scale(W, R, 0.10, 3.0)
+
+
+class RiskParity(Sleeve):
+    name, label = "risk_parity", "Defensive risk parity across asset classes"
+    CLASSES = {"equity": ["SPY", "EFA", "EEM", "VNQ"], "bonds": ["IEF", "TLT", "LQD"],
+               "real": ["TIP", "GLD", "DBC"]}
+
+    def targets(self, mkt: Market) -> pd.DataFrame:
+        u = [t for g in self.CLASSES.values() for t in g if t in mkt.adj.columns]
+        P, R = mkt.adj[u], mkt.rets[u]
+        E = eligible(P)
+        vol = vol_ann(R, 126)
+        dates = month_ends(P.index)
+        rows = {}
+        for d in dates:
+            w = pd.Series(0.0, index=u)
+            for tk in self.CLASSES.values():
+                tk = [t for t in tk if t in u and E.loc[d, t]]
+                if not tk or vol.loc[d, tk].isna().any():
+                    continue
+                iv = 1.0 / vol.loc[d, tk]
+                wc = iv / iv.sum()
+                Rc = R.loc[:d, tk].tail(126).fillna(0.0)
+                cv = Rc.cov().to_numpy() * ANN
+                sc = float(np.sqrt(max(wc.to_numpy() @ cv @ wc.to_numpy(), 1e-12)))
+                w[tk] = wc / sc  # type: ignore[assignment,index]  # equal risk budget per class (class vol normalised to 1)
+            if (w != 0).any():
+                rows[d] = w
+        W = pd.DataFrame(rows).T.reindex(columns=u) if rows else pd.DataFrame(columns=u, dtype=float)
+        return cov_scale(W, R, 0.08, 2.5)
+
+
+class FxCarryValue(Sleeve):
+    name, label = "fx_carry_value", "FX carry + value (5y reversal proxy) on six USD crosses"
+
+    def targets(self, mkt: Market) -> pd.DataFrame:
+        etf = {a.ccy: a.ticker for a in C.UNIVERSE if a.carry == "fx" and a.ccy != "USD"}
+        ccys = list(etf)
+        u = [etf[c] for c in ccys]
+        P, R = mkt.adj[u], mkt.rets[u]
+        E = eligible(P)
+        vol = vol_ann(R)
+        rf = mkt.macro["rf"]
+        carry = pd.DataFrame({c: mkt.macro["fx"][c] - rf for c in ccys})
+        value = pd.DataFrame({c: -np.log(mkt.spot[c] / mkt.spot[c].shift(1260)) for c in ccys})
+        dates = month_ends(P.index)
+        z = lambda x: (x - x.mean()) / x.std() if x.notna().sum() >= 4 and x.std() > 0 else x * np.nan
+        rows = {}
+        for d in dates:
+            sc = 0.5 * z(carry.loc[d]) + 0.5 * z(value.loc[d])
+            ok = [c for c in ccys if E.loc[d, etf[c]] and np.isfinite(sc.get(c, np.nan))]
+            if len(ok) < 4:
+                continue
+            s = sc[ok] - sc[ok].mean()
+            w = pd.Series(0.0, index=u)
+            x = s.rename(etf) / vol.loc[d, [etf[c] for c in ok]]
+            w[x.index] = x / x.abs().sum()
+            rows[d] = w
+        W = pd.DataFrame(rows).T.reindex(columns=u) if rows else pd.DataFrame(columns=u, dtype=float)
+        return cov_scale(W, R, 0.08, 2.0)
+
+
+class VixCarry(Sleeve):
+    name, label = "vix_carry", "VIX term-structure short-vol (SVXY) with regime filters"
+    SIZE, RATIO, VIXMAX, DD5, DELAY = 0.20, 0.92, 25.0, -0.10, 10
+
+    def targets(self, mkt: Market) -> pd.DataFrame:
+        if "SVXY" not in mkt.adj.columns:
+            return pd.DataFrame(columns=["SVXY"], dtype=float)
+        px = mkt.adj["SVXY"]
+        ratio = mkt.vix / mkt.vix3m
+        ret5 = px / px.shift(5) - 1
+        ok = (ratio < self.RATIO) & (mkt.vix < self.VIXMAX) & (ret5 > self.DD5) & px.notna()
+        have = ratio.notna() & ret5.notna()
+        on, wait, rows = False, 0, {}
+        for d in px.index[have.to_numpy()]:
+            if wait > 0:
+                wait -= 1
+                cur = False
+            else:
+                cur = bool(ok.loc[d])
+                if on and not cur:
+                    wait = self.DELAY
+            on = cur
+            rows[d] = self.SIZE if cur else 0.0
+        return pd.DataFrame({"SVXY": pd.Series(rows)}).sort_index()
+
+
+def all_sleeves() -> list[Sleeve]:
+    return [TsTrend(), VixCarry(), StReversal(), RiskParity(), FxCarryValue()]
+
+
+EXTRA: dict[str, Sleeve] = {}   # user strategies registered through benchfolio.register_strategy
+
+
+def by_name(name: str) -> Sleeve:
+    if name in EXTRA:
+        return EXTRA[name]
+    from .sleeves2 import round2_sleeves
+    from .sleeves3 import round3_sleeves, round4_sleeves
+    from .sleeves5 import round5_sleeves
+    return {s.name: s for s in all_sleeves() + round2_sleeves() + round3_sleeves() + round4_sleeves() + round5_sleeves()}[name]

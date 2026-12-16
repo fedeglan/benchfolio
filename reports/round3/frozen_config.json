@@ -54,7 +54,7 @@
   "vix_volscaled": "rejected_v3",
   "pairs_rev": "rejected_v3"
  },
- "dsr_in_sample": {
+ "dsr_selection_window": {
   "n_trials": 26,
   "sr0_monthly": 0.226238553525047,
   "sr0_annual": 0.7837133386725446,

@@ -157,7 +157,7 @@ make notebook    # executes notebooks/research.ipynb from results/
 make weights     # today's target weights (data up to the last completed trading day)
 ```
 
-Seeds are fixed (`spl.config.SEED = 42`); LightGBM runs single-threaded and deterministic. Re-downloading later data will change the numbers: the headline table
+Seeds are fixed (`benchfolio._engine.config.SEED = 42`); LightGBM runs single-threaded and deterministic. Re-downloading later data will change the numbers: the headline table
 corresponds to the data cached on 2026-12-15 (last complete bar 2026-12-14).
 
 **Daily runner hook.** `scripts/target_weights.py` truncates all inputs at the last completed trading day, retrains on purged history (tuning inside that window), and prints
@@ -167,10 +167,8 @@ held unchanged. A paper-trading track record would log these outputs daily.
 ## 9. Layout
 
 ```
-src/spl/   config (universe, costs) | data | features | panel | validation (purging) | models | backtest | metrics | pipeline | live
-tests/     look-ahead, purging, metrics and portfolio tests
-scripts/   fetch_data, run_backtest, build_notebook, target_weights
-notebooks/ research.ipynb (executed)      results/ csv, json and figures from the run
+(rounds 1-3 layout; the package was later consolidated into src/benchfolio/_engine, and the cross-asset pipeline and notebook were removed: see git history)
+
 ```
 
 ## Author

@@ -3,12 +3,11 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from spl import config as C
-from spl.fund import allocators3 as A3
-from spl.fund import gate3 as G3
-from spl.fund import portfolio as PF
-from spl.fund import sleeves3 as S3
-from spl.fund.market import Market
+from benchfolio._engine import config as C
+from benchfolio._engine.fund import allocators3 as A3
+from benchfolio._engine.fund import portfolio as PF
+from benchfolio._engine.fund import sleeves3 as S3
+from benchfolio._engine.fund.market import Market
 from test_round2 import mk2 as _mk2  # noqa: F401  (fixture reuse)
 
 mk2 = _mk2
@@ -87,18 +86,9 @@ def test_enb_bounds():
     assert 1.0 <= d["enb"] <= 10.0 + 1e-6 and d["div_ratio"] >= 1.0
 
 
-def test_alpha_series_strips_beta():
-    rng = np.random.default_rng(1)
-    idx = pd.bdate_range("2010-01-01", periods=1500)
-    m = pd.Series(rng.standard_normal(1500) * 0.01, index=idx)
-    net = 1.5 * m + pd.Series(rng.standard_normal(1500) * 0.002, index=idx)
-    a = G3.alpha_series(net, m)
-    assert abs(np.corrcoef(a.iloc[400:], m.iloc[400:])[0, 1]) < 0.15 < abs(np.corrcoef(net, m)[0, 1])
-
-
 def test_fund_accepts_r3_allocator(mk3):
     names = ["dual_mom", "faber_gtaa", "em_dm_mom"]
-    from spl.fund import sleeves as S
+    from benchfolio._engine.fund import sleeves as S
     tg = {n: S.by_name(n).targets(mk3) for n in names}
     fr = PF.build_fund(mk3, names, "r3:ERC", sleeve_targets=tg)
     assert not fr.decisions.empty and np.allclose(fr.alloc.sum(axis=1).iloc[-1], 1.0)

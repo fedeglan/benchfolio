@@ -2,9 +2,9 @@
 PY := .venv/bin/python
 RUN := PYTHONPATH=src $(PY) -W ignore
 
-.PHONY: all venv data round5 docs5 readme report leaderboard test lint typecheck check daily legacy clean-results
+.PHONY: all venv data round5 docs5 readme report leaderboard test lint typecheck check daily
 
-all: data round5 docs5 readme report check   ## full rebuild (round5 takes tens of minutes)
+all: data round5 docs5 readme report check   ## full rebuild: fetch, walk-forward (tens of minutes), docs, then lint, mypy and tests
 
 venv:        ## create .venv with pinned dependencies
 	uv venv --python 3.12 .venv && uv pip install --python $(PY) -r requirements.txt -e .
@@ -37,12 +37,6 @@ lint:
 	uvx ruff check src tests scripts
 
 typecheck:
-	PYTHONPATH=src uvx --with pandas-stubs --with numpy mypy src/benchfolio --ignore-missing-imports --follow-imports=silent
+	PYTHONPATH=src uvx --with pandas-stubs --with numpy --with scipy-stubs mypy src/benchfolio --ignore-missing-imports
 
 check: lint typecheck test
-
-legacy:      ## rounds 1-4 scripts, kept for the research log (see docs/research-log.md)
-	$(PY) scripts/fetch_data.py && $(PY) scripts/run_backtest.py && $(PY) scripts/build_notebook.py
-
-clean-results:
-	rm -rf results/*

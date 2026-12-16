@@ -6,11 +6,9 @@ from pathlib import Path
 
 import pandas as pd
 
-from spl import config as C
+from benchfolio._engine import config as C
 
 from .backtest import BacktestResult
-
-R5 = C.ROOT / "reports" / "round5"
 
 
 class Leaderboard:
@@ -26,9 +24,9 @@ class Leaderboard:
     @classmethod
     def published(cls) -> Leaderboard:
         """The frozen round-5 results shipped with the repository (one walk-forward over the full history)."""
-        lb = json.loads((R5 / "leaderboard.json").read_text())
+        lb = json.loads((C.reports_dir() / "round5" / "leaderboard.json").read_text())
         t = pd.DataFrame(lb["results"]).T.assign(kind="combiner")
-        st = pd.DataFrame(json.loads((R5 / "strategies.json").read_text())).T.assign(kind="strategy")
+        st = pd.DataFrame(json.loads((C.reports_dir() / "round5" / "strategies.json").read_text())).T.assign(kind="strategy")
         return cls(pd.concat([t, st]), lb["subperiods"])
 
     def ranked(self, kind: str = "combiner") -> pd.DataFrame:
@@ -56,7 +54,7 @@ class Leaderboard:
         if "ci" in t:
             lo = [c[0] if isinstance(c, (list, tuple)) else float("nan") for c in t["ci"]]
             hi = [c[1] if isinstance(c, (list, tuple)) else float("nan") for c in t["ci"]]
-            ax.errorbar(x, sh, yerr=[sh - lo, [h - v for h, v in zip(hi, sh)]], fmt="none", ecolor="k", lw=0.8, capsize=2, label="95% CI")
+            ax.errorbar(x, sh, yerr=[sh - lo, [h - v for h, v in zip(hi, sh, strict=True)]], fmt="none", ecolor="k", lw=0.8, capsize=2, label="95% CI")
         if "EW" in t.index:
             ew_sharpe = float(t["sharpe"].loc["EW"])  # type: ignore[arg-type]
             ax.axhline(ew_sharpe, color="C3", ls="--", lw=0.8, label="1/N")

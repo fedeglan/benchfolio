@@ -1,9 +1,6 @@
 import numpy as np
-import pandas as pd
 
-from spl import backtest as B
-from spl import config as C
-from spl import metrics as M
+from benchfolio._engine import metrics as M
 
 
 def test_sharpe_and_returns():
@@ -62,17 +59,3 @@ def test_deflated_sharpe_monotone_in_trials_and_equals_psr_for_one():
 def test_psr_half_at_own_sharpe():
     r = np.random.default_rng(5).normal(0.01, 0.03, 100)
     assert abs(M.prob_sharpe(r, r.mean() / r.std(ddof=1)) - 0.5) < 1e-9
-
-
-def test_construct_weights_neutral_long_top_and_vol_target():
-    rng = np.random.default_rng(6)
-    tick = [f"T{i}" for i in range(12)]
-    R = pd.DataFrame(rng.standard_normal((400, 12)) * 0.01, columns=tick)
-    score = pd.Series(np.arange(12.0), index=tick)
-    vol = pd.Series(0.16, index=tick)
-    w = B.construct_weights(score, vol, R)
-    assert set(w[w > 0].index) == set(tick[-4:]) and set(w[w < 0].index) == set(tick[:4])
-    assert abs(w.sum()) < 1e-9
-    cov = np.cov(R[w.index].values.T) * 252
-    assert abs(np.sqrt(w.values @ cov @ w.values) - C.TARGET_VOL) < 0.04   # LW shrinkage tolerance
-    assert w.abs().sum() <= C.MAX_GROSS + 1e-9

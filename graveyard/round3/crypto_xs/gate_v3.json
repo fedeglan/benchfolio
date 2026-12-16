@@ -2,5 +2,5 @@
  "sleeve": "crypto_xs",
  "n_months": 57,
  "passed": false,
- "reason": "F0: fewer than 60 in-sample months"
+ "reason": "F0: fewer than 60 selection-window months"
 }
