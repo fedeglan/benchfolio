@@ -1,6 +1,8 @@
 """Round-2 sleeves (protocols/round2/README.md). One frozen configuration each; literature defaults."""
 from __future__ import annotations
 
+from typing import cast
+
 import numpy as np
 import pandas as pd
 
@@ -151,7 +153,7 @@ class BondCarry(Sleeve):
             ok = [t for t in u if E.loc[d, t] and pd.notna(sig.loc[d, t]) and pd.notna(vol.loc[d, t])]
             if len(ok) < 4:
                 continue
-            s = sig.loc[d, ok].sort_values()  # type: ignore[index,union-attr]  # pandas-stubs: .loc[label, list] typed as a scalar union
+            s = cast(pd.Series, sig.loc[d]).reindex(ok).sort_values()
             w = pd.Series(0.0, index=u)
             top, bot = list(s.index[-2:]), list(s.index[:2])
             iv = 1.0 / vol.loc[d]

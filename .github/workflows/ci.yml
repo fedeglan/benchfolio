@@ -1,8 +1,11 @@
-# Lint, types and tests. WRITTEN BUT NOT ACTIVE: it only runs on manual dispatch, and Actions is not enabled for this repository.
-# To activate at publish time, add `push` and `pull_request` triggers under `on:`.
+# Lint, types and tests on every push and pull request.
 # Third-party actions are pinned to commit SHAs (the comment names the release); tool versions are pinned.
 name: ci
 on:
+  push:
+    branches: [main]
+    paths-ignore: ["track_record/**"]
+  pull_request: {}
   workflow_dispatch: {}
 permissions:
   contents: read
@@ -16,12 +19,14 @@ jobs:
         with:
           python-version: "3.12.12"
           cache: pip
-          cache-dependency-path: requirements.txt
+          cache-dependency-path: |
+            requirements.txt
+            requirements-dev.txt
       - name: Install (pinned runtime) and the checkers
         run: |
           pip install -r requirements.txt
           pip install --no-deps -e .
-          pip install ruff==0.17.7 mypy==2.4.1 pandas-stubs scipy-stubs
+          pip install -r requirements-dev.txt
       - run: ruff check src tests scripts
       - run: PYTHONPATH=src mypy src/benchfolio tests scripts --ignore-missing-imports
       - run: PYTHONPATH=src:tests pytest -q

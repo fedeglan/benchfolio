@@ -1,0 +1,5 @@
+# Pinned checkers, shared by `make lint` / `make typecheck` and CI, so both type-check against the same stubs.
+ruff==0.17.7
+mypy==2.4.1
+pandas-stubs==2.3.3.260113
+scipy-stubs==1.15.3.0

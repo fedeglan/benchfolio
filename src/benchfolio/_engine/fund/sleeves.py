@@ -234,10 +234,11 @@ class RiskParity(Sleeve):
             w = pd.Series(0.0, index=u)
             for tk in self.CLASSES.values():
                 tk = [t for t in tk if t in u and E.loc[d, t]]
-                if not tk or vol.loc[d, tk].isna().any():  # type: ignore[index,union-attr]  # pandas-stubs: .loc[label, list] typed as a scalar union
+                vrow = cast(pd.Series, vol.loc[d]).reindex(tk) if tk else None
+                if vrow is None or vrow.isna().any():
                     continue
-                iv = 1.0 / vol.loc[d, tk]  # type: ignore[index,operator]  # pandas-stubs: .loc[label, list] typed as a scalar union
-                wc = iv / iv.sum()  # type: ignore[union-attr]  # pandas-stubs: .loc[label, list] typed as a scalar union
+                iv = 1.0 / vrow
+                wc = iv / iv.sum()
                 Rc = R.loc[:d, tk].tail(126).fillna(0.0)
                 cv = Rc.cov().to_numpy() * ANN
                 sc = float(np.sqrt(max(wc.to_numpy() @ cv @ wc.to_numpy(), 1e-12)))

@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 from benchfolio._engine import config as C
@@ -75,7 +76,9 @@ class Leaderboard:
         if "ci" in t:
             lo = [c[0] if isinstance(c, (list, tuple)) else float("nan") for c in t["ci"]]
             hi = [c[1] if isinstance(c, (list, tuple)) else float("nan") for c in t["ci"]]
-            ax.errorbar(x, sh, yerr=[sh - lo, [h - v for h, v in zip(hi, sh, strict=True)]], fmt="none", ecolor="k", lw=0.8, capsize=2, label="95% CI")
+            sh_a = sh.to_numpy(dtype=float)
+            yerr = np.vstack([sh_a - np.asarray(lo, dtype=float), np.asarray(hi, dtype=float) - sh_a])
+            ax.errorbar(x, sh_a, yerr=yerr, fmt="none", ecolor="k", lw=0.8, capsize=2, label="95% CI")
         if "EW" in t.index:
             ew_sharpe = float(t["sharpe"].loc["EW"])  # type: ignore[arg-type]  # pandas-stubs: .loc[label] scalar typed as a wide union
             ax.axhline(ew_sharpe, color="C3", ls="--", lw=0.8, label="1/N")

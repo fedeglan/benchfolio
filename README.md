@@ -138,7 +138,7 @@ Correlations and clustering: ![corr](reports/figures/strategy_corr_clustered.png
 ## Paper tracker
 
 Paper tracker ready; the record starts on the first scheduled run. `track_record/` will hold one append-only ledger per strategy and per combiner, counted from each ledger's inception date, on the same excess-of-cash basis as the backtest. Until real rows exist there is no live record, and backtest and live numbers are never combined.
-The daily GitHub workflow is written and tested but not active; see [docs/operations.md](docs/operations.md).
+The daily GitHub workflow appends one paper day to every ledger after each NYSE session; see [docs/operations.md](docs/operations.md).
 
 ## History
 

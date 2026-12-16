@@ -1,7 +1,7 @@
 # Operations: daily shadow run
 
-The daily job appends one paper-trading day to every ledger (one per strategy and one per combiner). It is written and tested, **not active**: it
-does nothing until you push the repository and enable Actions. Proof of concept; paper trading, no capital, not investment advice.
+The daily job appends one paper-trading day to every ledger (one per strategy and one per combiner). It runs on GitHub Actions; the record starts at its
+first scheduled run. Proof of concept; paper trading, no capital, not investment advice.
 
 ## What runs
 `.github/workflows/daily.yml`, Tuesday to Saturday at 00:30 UTC (19:30 or 20:30 New York time of the session Monday to Friday), also on manual dispatch.

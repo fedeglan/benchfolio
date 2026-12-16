@@ -1,5 +1,4 @@
-# Daily shadow run for benchFolio. WRITTEN AND TESTED LOCALLY, NOT ACTIVE until the owner pushes and enables Actions
-# (see docs/operations.md). Paper trading proof of concept: no capital, not investment advice.
+# Daily shadow run for benchFolio (see docs/operations.md). Paper trading proof of concept: no capital, not investment advice.
 name: daily-shadow-run
 
 on:
