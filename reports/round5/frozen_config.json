@@ -61,7 +61,7 @@
   "sector_pairs",
   "yc_equity_timing"
  ],
- "flagship": "x:ERC",
+ "flagship": "x:CVAR",
  "combiners": [
   "x:EW",
   "x:IV",

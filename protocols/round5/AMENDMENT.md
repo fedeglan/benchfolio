@@ -46,6 +46,13 @@ The catalogue (59 strategies), the 16 combiners, the window rule, the costs and 
 13. **Bar completeness.** Each file is stamped with its fetch time; an equity bar is final after 16:45 ET, a crypto bar only once the next UTC day has begun.
     Incompleteness is judged by the fetch time, not by the time of loading.
 
+### Flagship rule: sign condition (found after seeing the second-audit run)
+
+14. **The switch must be an improvement.** Applied literally to the second-audit run, the rule (score >= ERC + 0.10 and paired p < 0.10) selects CVaR, whose Sharpe is
+    0.29 *below* ERC's (two-sided paired p = 0.06): the p-value is two-sided, and CVaR passes the score test only through the turnover term. That is not
+    what the rule is for. This amendment was written after seeing that result. It adds the sign condition (the Sharpe difference versus ERC must be positive),
+    which restores ERC as the flagship. The literal outcome is kept in `reports/round5/leaderboard.json` (`qualifiers_without_sign_condition`) and stated in the README.
+
 ## What is not changed
 
 Catalogue, parameters, combiners and their hyperparameters, the window rule (at least 20 strategies with 36 months), the cost buckets, seed 42,

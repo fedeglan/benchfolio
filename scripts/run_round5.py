@@ -150,7 +150,10 @@ if __name__ == "__main__":
     pv_raw, keep_raw = mcs(-np.column_stack([r[n].values for n in names]), alpha=0.10, seed=C.SEED)  # type: ignore[misc]
     mcs_raw = {"retained": int(keep_raw.sum()), "retained_names": [n for n, k_ in zip(names, keep_raw, strict=True) if k_],
                "corr_vol_mean": float(np.corrcoef([res[n]["ann_vol"] for n in names], [res[n]["ann_return"] for n in names])[0, 1])}
-    qual = [n for n in res if n != "ERC" and res[n]["score"] >= res["ERC"]["score"] + 0.10 and res[n]["p_vs_ERC"] < 0.10]
+    # A switch needs a Sharpe that is better than ERC's, not merely different: the paired p-value is two-sided, so without the sign
+    # condition a combiner that is significantly WORSE than ERC could qualify through the turnover term of the score.
+    qual_two_sided = [n for n in res if n != "ERC" and res[n]["score"] >= res["ERC"]["score"] + 0.10 and res[n]["p_vs_ERC"] < 0.10]
+    qual = [n for n in qual_two_sided if res[n]["diff_vs_ERC"] > 0]
     flagship = max(qual, key=lambda n: res[n]["score"]) if qual else "ERC"
     # effective number of bets: ONE definition (minimum torsion on the shrunk, PSD covariance; allocators3.enb_and_dr)
     cat_w = pd.Series(1.0 / len(CATALOGUE), index=CATALOGUE)
@@ -168,7 +171,7 @@ if __name__ == "__main__":
                                                               if len(sact[s].loc[a:b]) > 126]))
     Path(OUT / "leaderboard.json").write_text(json.dumps({"window": [str(START.date()), str(END.date())], "n_strategies": len(CATALOGUE), "results": res, "dsr_spec": dsr_spec,  # type: ignore[attr-defined]
                "mcs_raw_returns": mcs_raw, "catalogue_enb": catalogue_enb, "vol_target_matched": VM_TARGET, "limits": PF.LIMITS,
-               "qualifiers": qual, "flagship": flagship, "subperiods": sub}, indent=1, default=float))
+               "qualifiers": qual, "qualifiers_without_sign_condition": qual_two_sided, "flagship": flagship, "subperiods": sub}, indent=1, default=float))
     Path(OUT / "frozen_config.json").write_text(json.dumps({"round": 5, "strategies": CATALOGUE, "flagship": "x:" + flagship, "combiners": ["x:" + n for n in CB.ALL_COMBINERS],
                "limits": PF.LIMITS}, indent=1))
     print(pd.DataFrame(res).T[["sharpe", "ann_vol", "max_dd", "turnover", "enb", "p_vs_EW", "dsr", "mcs_p", "in_mcs90", "score"]].to_string(float_format=lambda x: f"{x:.2f}"))

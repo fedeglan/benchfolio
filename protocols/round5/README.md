@@ -19,7 +19,7 @@ data), equity dividend-yield carry (no point-in-time yields), FX forward carry f
 The same 16 as round 4, run at the catalogue size. Eligibility 36 months; cap max(15%, 1/n_eligible).
 
 ## Flagship rule (unchanged, applied to the full window)
-Default ERC. Switch to the highest-score combiner only if score >= ERC score + 0.10 and the paired-bootstrap p-value versus ERC is < 0.10.
+Default ERC. Switch to the highest-score combiner only if score >= ERC score + 0.10 and the paired-bootstrap p-value versus ERC is < 0.10 (as amended after the second-audit run, the Sharpe difference versus ERC must also be positive; see AMENDMENT item 14).
 Score = net Sharpe - 0.02 x annual turnover.
 
 ## Statistics
