@@ -2,6 +2,25 @@
 
 Format follows [Keep a Changelog](https://keepachangelog.com/). Dates are ISO.
 
+## [Round 5d] - 2026-12-16
+
+Third independent audit.
+
+### Fixed
+- **Crypto P&L was never booked live.** The job ran at 22:30 UTC, before the crypto daily bar closes (00:00 UTC), so each day's crypto bar was blanked, booked as a zero return and never revisited (a probe of `crypto_xs` over 2026-11-20..12-14 showed NAV 99.72 live against 96.05 on final data). The workflow now runs Tuesday to Saturday at 00:30 UTC, when equity and crypto bars are both final, and `completed_asof` books a day only if SPY, VIX and BTC-USD bars of that day exist, so a manual run at any hour stops at the last complete session. New tests replay consecutive daily runs at the real cron timestamps and require the live NAV, crypto included, to equal the backtest NAV; the same replay with the old schedule reproduces the audit's discrepancy.
+- **Off-index decisions were dropped in `build_fund`.** Each sleeve's targets now pass through `engine.align_decisions` first, so a decision dated on a closed day moves to the next session (with a warning) as in the sleeve's own simulation. Test: with 2007-01-02 removed from the closure list, `santa_claus` still exits and the fund is flat afterwards.
+- **A one-session provider lag no longer freezes the ledger.** The job appends through the last complete bar and logs `provider lag`; two or more sessions behind still fails before anything is written. Tests for both cases and for a provider that is always one bar behind.
+- `benchfolio verify` outside a root exits 2 instead of printing "verified: 0".
+
+### Changed
+- Combiner cache key also hashes every module the combiners import (`allocators`, `allocators3`, `features`, `config`) and the Python, numpy, pandas, scipy, scikit-learn and torch versions.
+- `cov_scale` raises if a target names an asset without returns.
+- Lint: no per-file ignores (shared fixtures moved to `conftest.py`); every remaining `type: ignore` names its error code and a reason.
+- CI: read-only permissions, pinned Python and tool versions, a mypy step, actions pinned to commit SHAs in both workflows. A failed daily run commits its `FAIL` row to `run_log.csv` and uploads it as an artifact.
+- `make docs5` works on a fresh clone: `run_round5.py` writes `reports/round5/nav_flagship_vs_ew.csv` (committed) instead of `docs5` reading the git-ignored pickle.
+- Sub-period edges are snapped to month-end sessions.
+- Removed stale or duplicated tracked CSVs (`reports/backtest/`, `reports/round3/backtest/`); every tracked file is under 1 MB.
+
 ## [Round 5c] - 2026-12-16
 
 Second independent audit.

@@ -163,3 +163,35 @@ def test_real_index_has_no_session_the_calendar_misses_and_no_decision_off_the_i
     idx = idx[(idx >= "2004-01-01") & (idx <= "2026-06-30")]
     cal = pd.bdate_range(idx[0], idx[-1]).difference(nyse_holidays("2003-01-01", "2027-12-31"))
     assert list(cal) == list(idx)
+
+
+def test_an_unforeseen_closure_does_not_strand_a_position_in_the_fund(monkeypatch):
+    """If the strategy's calendar thinks a closed day was a session (2007-01-02, the day of mourning, removed from the closure
+    list), its exit decision lands on a day without a bar. The fund must move it to the next session, as the sleeve's own
+    simulation does, instead of dropping it and holding SPY until the next entry a year later."""
+    from benchfolio._engine.fund import portfolio as PF
+    from benchfolio._engine.fund import sleeves5 as S5
+    from conftest import build_market
+
+    real = S.nyse_holidays()
+    sessions = pd.bdate_range("2006-01-02", "2008-06-30").difference(real)
+    assert pd.Timestamp("2007-01-02") not in sessions                          # the market really was closed
+    mkt = build_market(sessions, seed=3)
+    monkeypatch.setattr(S, "AD_HOC_CLOSURES", tuple(d for d in S.AD_HOC_CLOSURES if d != "2007-01-02"))
+    monkeypatch.setattr(S._NyseCal, "rules", [*S._RuleCal.rules, *[S._ad_hoc(d) for d in S.AD_HOC_CLOSURES]])
+    S.nyse_holidays.cache_clear()
+    S.nyse_bday.cache_clear()
+    try:
+        tg = S5.SantaClaus().targets(mkt)
+        assert pd.Timestamp("2007-01-02") in tg.index and tg.loc["2007-01-02", "SPY"] == 0.0     # the off-index exit row exists
+        with pytest.warns(UserWarning, match="moved to the next session"):
+            fr = PF.build_fund(mkt, ["santa_claus"], "SOLO")
+        d = fr.decisions
+        assert d.loc["2007-01-03"].abs().sum() == 0.0                          # exit executed on the next session
+        assert d.loc["2006-12-29"].abs().sum() > 0.0                           # and the position was on before
+        held = E.held_from_decisions(d, mkt.adj.index)
+        assert held.loc["2007-01-05":"2007-12-01"].abs().to_numpy().sum() == 0.0   # flat afterwards, nothing stranded
+    finally:
+        monkeypatch.undo()
+        S.nyse_holidays.cache_clear()
+        S.nyse_bday.cache_clear()

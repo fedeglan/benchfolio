@@ -19,7 +19,7 @@ CAP, MIN_OWN, MIN_PAIR, SHRINK_COV, SHRINK_MU, RISK_AVERSION = 0.15, 36, 24, 0.3
 
 def estimate_cov(R: pd.DataFrame) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     sig = R.std(ddof=1).to_numpy()
-    C = R.corr(min_periods=MIN_PAIR).to_numpy()
+    C: np.ndarray = R.corr(min_periods=MIN_PAIR).to_numpy()
     n = C.shape[0]
     off = ~np.eye(n, dtype=bool)
     avg = float(np.nanmean(C[off])) if n > 1 else 0.0

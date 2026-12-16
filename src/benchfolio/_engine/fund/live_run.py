@@ -145,6 +145,12 @@ def completed_asof(mkt: Market, now: pd.Timestamp | None = None) -> pd.Timestamp
     now = pd.Timestamp(now)
     now = now.tz_localize("America/New_York") if now.tzinfo is None else now.tz_convert("America/New_York")
     last = min(mkt.adj["SPY"].dropna().index[-1], mkt.vix.dropna().index[-1], mkt.vix3m.dropna().index[-1])
+    # A day is booked only when every bar it needs is final. Crypto bars close at 00:00 UTC, after the US session, so a
+    # run before that sees today's crypto bar blanked: stop at the previous session instead of booking a zero return
+    # that would never be revisited (the daily job runs after 00:30 UTC for the same reason).
+    for tk in C.CRYPTO[:1]:
+        if tk in mkt.adj.columns and mkt.adj[tk].notna().any():
+            last = min(last, mkt.adj[tk].dropna().index[-1])
     if last.normalize() == now.tz_localize(None).normalize() and (now.hour, now.minute) < (16, 45):
         prior = mkt.adj.index[mkt.adj.index < last.normalize()]
         last = prior[-1]

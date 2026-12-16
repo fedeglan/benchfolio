@@ -7,8 +7,6 @@ from benchfolio._engine.fund import allocators3 as A3
 from benchfolio._engine.fund import combiners as CB
 from benchfolio._engine.fund import portfolio as PF
 from benchfolio._engine.fund import sleeves as S
-from test_round2 import mk2  # noqa: F401
-from test_round3 import mk3  # noqa: F401
 
 
 def _data(T=110, n=15, seed=1, late=0):

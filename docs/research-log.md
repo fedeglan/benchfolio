@@ -89,7 +89,7 @@ MV -0.03; none differs significantly from IV). Fund-level backtest figures are p
 
 ### 6. Backtest versus live
 
-Backtest and live are never mixed. The backtest (`reports/backtest/`, `reports/tearsheet.md` section 2) ends on the day the repository is initialised.
+Backtest and live are never mixed. The backtest (`reports/round5/`, `reports/tearsheet.md` section 2) ends on the day the repository is initialised.
 The live record (`track_record/`) begins at the first `benchfolio daily` run: NAV = 100, then each later trading day
 appends NAV, positions, netted trades, sleeve P&L attribution and the decisions made for the next close. A decision is logged
 at close `d` and filled at close `d+1`, so each day's fills use targets that were written down the day before. Rows already
@@ -97,7 +97,7 @@ written are never modified; running twice on the same date is a no-op (tested). 
 before 60 live trading days. `track_record/summary.json` (backtest summary, plus live fields once they exist) is
 the file the website reads.
 
-`.github/workflows/daily.yml` (weekdays 22:30 UTC, after the US close) runs the same script and commits the appended rows. It is
+`.github/workflows/daily.yml` (Tuesday to Saturday 00:30 UTC, after the session's equity and crypto bars are final) runs the same script and commits the appended rows. It is
 **not active** until the repository is pushed and Actions is enabled by its owner.
 
 ### 6b. Round 2: more sleeves, a different gate, and a final 2023+ window (result: negative)

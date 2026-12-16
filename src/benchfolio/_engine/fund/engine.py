@@ -10,6 +10,8 @@ borrow is a flat 50 bps/yr on short notional.
 """
 from __future__ import annotations
 
+from typing import cast
+
 import numpy as np
 import pandas as pd
 
@@ -113,7 +115,8 @@ def simulate(D: pd.DataFrame, mkt: Market, **kw) -> pd.DataFrame:
 
 def monthly(r: pd.Series) -> pd.Series:
     """Compound daily returns to calendar months (index = last trading day of the month)."""
-    key = [r.index.year, r.index.month]  # type: ignore[attr-defined]
+    ix = cast("pd.DatetimeIndex", r.index)
+    key = [ix.year, ix.month]
     m = (1 + r).groupby(key).prod() - 1
     n = r.groupby(key).size()
     m.index = pd.DatetimeIndex(r.index.to_series().groupby(key).max().values)

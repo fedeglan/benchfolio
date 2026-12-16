@@ -91,7 +91,7 @@ class LowBeta(Sleeve):
             b = beta.loc[d]
             lo = 0.5 / b[["USMV", "SPLV"]]           # long leg: unit beta in total
             w = pd.Series(0.0, index=t)
-            w[["USMV", "SPLV"]] = lo  # type: ignore[assignment,list-item]
+            w[["USMV", "SPLV"]] = lo  # type: ignore[assignment,list-item]  # pandas-stubs: Series setitem with str list key
             w["SPHB"] = -1.0 / b["SPHB"]             # short leg: unit beta
             rows[d] = w
         W = pd.DataFrame(rows).T.reindex(columns=t) if rows else pd.DataFrame(columns=t, dtype=float)
@@ -151,12 +151,12 @@ class BondCarry(Sleeve):
             ok = [t for t in u if E.loc[d, t] and pd.notna(sig.loc[d, t]) and pd.notna(vol.loc[d, t])]
             if len(ok) < 4:
                 continue
-            s = sig.loc[d, ok].sort_values()  # type: ignore[call-overload]
+            s = sig.loc[d, ok].sort_values()  # type: ignore[index,union-attr]  # pandas-stubs: .loc[label, list] typed as a scalar union
             w = pd.Series(0.0, index=u)
             top, bot = list(s.index[-2:]), list(s.index[:2])
             iv = 1.0 / vol.loc[d]
-            w[top] = iv[top] / iv[top].sum()  # type: ignore[assignment]
-            w[bot] = -iv[bot] / iv[bot].sum()  # type: ignore[assignment]
+            w[top] = iv[top] / iv[top].sum()  # type: ignore[assignment]  # pandas-stubs: Series setitem with list key
+            w[bot] = -iv[bot] / iv[bot].sum()  # type: ignore[assignment]  # pandas-stubs: Series setitem with list key
             rows[d] = w
         W = pd.DataFrame(rows).T.reindex(columns=u) if rows else pd.DataFrame(columns=u, dtype=float)
         return cov_scale(W, R, 0.10, 3.0)

@@ -1,6 +1,8 @@
 """Round-3 sleeves (protocols/round3/README.md). One frozen literature-default configuration each."""
 from __future__ import annotations
 
+from typing import cast
+
 import numpy as np
 import pandas as pd
 
@@ -223,8 +225,8 @@ class PairsRev(Sleeve):
         age = {p: 0 for p in pairs}
         z = {}
         for p in pairs:
-            lr = np.log(P[p[0]] / P[p[1]])
-            z[p] = (lr - lr.rolling(126, min_periods=126).mean()) / lr.rolling(126, min_periods=126).std()  # type: ignore[attr-defined]
+            lr = cast("pd.Series", np.log(P[p[0]] / P[p[1]]))
+            z[p] = (lr - lr.rolling(126, min_periods=126).mean()) / lr.rolling(126, min_periods=126).std()
         for d in P.index:
             w = pd.Series(0.0, index=u)
             for p in pairs:

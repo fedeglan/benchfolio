@@ -34,9 +34,9 @@ test:
 	PYTHONPATH=src:tests $(PY) -W ignore -m pytest -q --tb=short
 
 lint:
-	uvx ruff check src tests scripts
+	uvx ruff@0.17.7 check src tests scripts
 
 typecheck:
-	PYTHONPATH=src uvx --with pandas-stubs --with numpy --with scipy-stubs --with pytest mypy src/benchfolio tests scripts --ignore-missing-imports
+	PYTHONPATH=src uvx --from mypy==2.4.1 --with pandas-stubs --with numpy --with scipy-stubs --with pytest mypy src/benchfolio tests scripts --ignore-missing-imports
 
 check: lint typecheck test

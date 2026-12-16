@@ -7,13 +7,17 @@ protocols/round4/combiners.json. See that file for the references.
 from __future__ import annotations
 
 import hashlib
+import sys
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 from scipy.optimize import linprog, minimize
 
+from .. import config as _config
+from .. import features as _features
 from ..features import price_returns
+from . import allocators as _allocators
 from . import allocators3 as A3
 
 
@@ -414,11 +418,24 @@ def combine_at(name: str, R: pd.DataFrame, ctx: pd.DataFrame, state=None) -> pd.
     if w.sum() <= 0:
         w = elig.astype(float)
     idx = np.where(elig)[0]
-    out.iloc[idx] = _cap(w[idx] / w[idx].sum(), A3.cap_for(len(idx)))  # type: ignore[call-overload]
+    out.iloc[idx] = _cap(w[idx] / w[idx].sum(), A3.cap_for(len(idx)))  # type: ignore[call-overload]  # pandas-stubs: iloc setitem with ndarray indexer
     return out
 
 
+_CODE_DEPENDENCIES = (sys.modules[__name__], A3, _allocators, _features, _config)
 CACHE_DIR: Path | None = None   # set by the daily job only; the backtest never reads or writes a cache
+
+
+def _library_versions() -> str:
+    """Versions of the numerical libraries (a new release can change a result in the last digits)."""
+    from importlib import metadata
+    out = [sys.version.split()[0]]
+    for pkg in ("numpy", "pandas", "scipy", "scikit-learn", "torch"):
+        try:
+            out.append(f"{pkg}={metadata.version(pkg)}")
+        except metadata.PackageNotFoundError:
+            out.append(f"{pkg}=absent")
+    return "|".join(out)
 
 
 def _cache_key(name: str, R: pd.DataFrame, ctx: pd.DataFrame, dates) -> str:
@@ -426,8 +443,9 @@ def _cache_key(name: str, R: pd.DataFrame, ctx: pd.DataFrame, dates) -> str:
     last = dates[-1]
     h = hashlib.sha256()
     h.update(f"{name}|{SEED}|{last}|{len(dates)}|".encode())
-    h.update(Path(__file__).read_bytes())
-    h.update(Path(A3.__file__).read_bytes())
+    for mod in _CODE_DEPENDENCIES:                       # this module and every module whose code a combiner runs
+        h.update(Path(mod.__file__ or "").read_bytes())
+    h.update(_library_versions().encode())
     for df in (R.loc[:last], ctx.loc[:last]):
         h.update(pd.util.hash_pandas_object(df, index=True).to_numpy().tobytes())
         h.update(",".join(map(str, df.columns)).encode())

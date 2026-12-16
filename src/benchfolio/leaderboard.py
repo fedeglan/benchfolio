@@ -77,7 +77,7 @@ class Leaderboard:
             hi = [c[1] if isinstance(c, (list, tuple)) else float("nan") for c in t["ci"]]
             ax.errorbar(x, sh, yerr=[sh - lo, [h - v for h, v in zip(hi, sh, strict=True)]], fmt="none", ecolor="k", lw=0.8, capsize=2, label="95% CI")
         if "EW" in t.index:
-            ew_sharpe = float(t["sharpe"].loc["EW"])  # type: ignore[arg-type]
+            ew_sharpe = float(t["sharpe"].loc["EW"])  # type: ignore[arg-type]  # pandas-stubs: .loc[label] scalar typed as a wide union
             ax.axhline(ew_sharpe, color="C3", ls="--", lw=0.8, label="1/N")
         ax.set_xticks(x)
         ax.set_xticklabels(t.index, rotation=60, fontsize=8)

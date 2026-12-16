@@ -64,14 +64,14 @@ class _NyseCal(_RuleCal):
 @lru_cache(maxsize=8)
 def nyse_holidays(start: str = "1999-01-01", end: str = "2035-12-31", ad_hoc: bool = True) -> pd.DatetimeIndex:
     """Weekday NYSE closures. ``ad_hoc=False`` keeps only scheduled holidays (the 'pre-holiday' effect is about those)."""
-    h = (_NyseCal() if ad_hoc else _RuleCal()).holidays(start, end)
+    h = (_NyseCal() if ad_hoc else _RuleCal()).holidays(start, end)  # type: ignore[call-overload]  # pandas-stubs: holidays() takes Timestamps
     return h[h.dayofweek < 5]
 
 
 @lru_cache(maxsize=1)
 def nyse_bday() -> pd.offsets.CustomBusinessDay:
     """One NYSE trading day, as a pandas offset."""
-    return pd.offsets.CustomBusinessDay(holidays=nyse_holidays())  # type: ignore[arg-type]
+    return pd.offsets.CustomBusinessDay(holidays=nyse_holidays())  # type: ignore[arg-type]  # pandas-stubs: holidays typed list, DatetimeIndex works
 
 
 def sessions_of(index: pd.Index) -> pd.DatetimeIndex:
@@ -98,7 +98,7 @@ def weekly_dates(index: pd.Index) -> pd.DatetimeIndex:
     """Last session of every week (the Friday, or the Thursday before a Friday holiday), by the session list of ``sessions_of``."""
     S = sessions_of(index)
     iso = S.isocalendar()
-    return _last_k_of_group(S, [iso["year"].to_numpy(), iso["week"].to_numpy()], 1).intersection(index)  # type: ignore[arg-type]
+    return _last_k_of_group(S, [iso["year"].to_numpy(), iso["week"].to_numpy()], 1).intersection(index)  # type: ignore[arg-type]  # pandas-stubs: Index.intersection wants DatetimeIndex
 
 
 def month_ends(index: pd.Index) -> pd.DatetimeIndex:
@@ -106,7 +106,7 @@ def month_ends(index: pd.Index) -> pd.DatetimeIndex:
     A data-driven 'last date of the month in the index' would wrongly flag any mid-month date as a month-end when the
     data are truncated there (live), so the tail comes from the calendar."""
     S = sessions_of(index)
-    return _last_k_of_group(S, [S.year.to_numpy(), S.month.to_numpy()], 1).intersection(index)  # type: ignore[arg-type]
+    return _last_k_of_group(S, [S.year.to_numpy(), S.month.to_numpy()], 1).intersection(index)  # type: ignore[arg-type]  # pandas-stubs: Index.intersection wants DatetimeIndex
 
 
 def month_ends_minus1(index: pd.Index) -> pd.DatetimeIndex:
@@ -114,7 +114,7 @@ def month_ends_minus1(index: pd.Index) -> pd.DatetimeIndex:
     the close of d+1 to the close of d+2) a decision here makes the book earn from the FIRST session of the next
     month, which is what calendar-window strategies (Halloween, January, ...) need."""
     S = sessions_of(index)
-    return _last_k_of_group(S, [S.year.to_numpy(), S.month.to_numpy()], 2).intersection(index)  # type: ignore[arg-type]
+    return _last_k_of_group(S, [S.year.to_numpy(), S.month.to_numpy()], 2).intersection(index)  # type: ignore[arg-type]  # pandas-stubs: Index.intersection wants DatetimeIndex
 
 
 def eligible(adj: pd.DataFrame) -> pd.DataFrame:
@@ -132,6 +132,8 @@ def cov_scale(W: pd.DataFrame, rets: pd.DataFrame, target: float, gross_cap: flo
     out = W.astype(float) * 0.0
     out_v = out.to_numpy().copy()
     col_pos = rets.columns.get_indexer(W.columns)                     # W's columns inside rets (row-independent)
+    if (col_pos < 0).any():
+        raise KeyError(f"cov_scale: targets name assets without returns: {list(W.columns[col_pos < 0][:5])}")
     ends = rets.index.searchsorted(W.index, side="right")             # rows with label <= d, as rets.loc[:d]
     Wv = W.to_numpy(dtype=float)
     for i in range(len(W)):
@@ -143,7 +145,7 @@ def cov_scale(W: pd.DataFrame, rets: pd.DataFrame, target: float, gross_cap: flo
         if R.notna().all(axis=1).sum() < min_obs:
             continue
         w = Wv[i, nz]
-        S = R.fillna(0.0).cov().to_numpy() * ANN
+        S: np.ndarray = R.fillna(0.0).cov().to_numpy() * ANN
         S = (1 - shrink) * S + shrink * np.diag(np.diag(S))
         pv = float(np.sqrt(max(w @ S @ w, 0.0)))
         if pv <= 0:
@@ -174,8 +176,8 @@ class TsTrend(Sleeve):
         u = _universe(mkt)
         P, R = mkt.adj[u], mkt.rets[u]
         E = eligible(P)
-        sig = sum(np.sign(P / P.shift(h) - 1) for h in self.HORIZONS) / len(self.HORIZONS)
-        sig = sig.where(E)  # type: ignore[union-attr]
+        sig = cast("pd.DataFrame", sum(np.sign(P / P.shift(h) - 1) for h in self.HORIZONS) / len(self.HORIZONS))
+        sig = sig.where(E)
         vol = vol_ann(R)
         N = E.sum(axis=1).replace(0, np.nan)
         raw = (sig * 0.10 / vol).div(N, axis=0)
@@ -201,14 +203,14 @@ class StReversal(Sleeve):
             w = pd.Series(0.0, index=u)
             used = 0
             for _, tk in cls.groupby(cls):
-                tk = [t for t in tk.index if t in s.index]  # type: ignore[assignment]
+                tk = [t for t in tk.index if t in s.index]  # type: ignore[assignment]  # loop variable rebound from Series to list
                 if len(tk) < 4:
                     continue
                 x = s[tk] - s[tk].mean()
                 x = x / v[tk]
                 if x.abs().sum() <= 0:
                     continue
-                w[tk] = x / x.abs().sum()  # type: ignore[assignment,index]
+                w[tk] = x / x.abs().sum()  # type: ignore[assignment,index]  # pandas-stubs: Series setitem with list key
                 used += 1
             if used:
                 rows[d] = w / used
@@ -232,14 +234,14 @@ class RiskParity(Sleeve):
             w = pd.Series(0.0, index=u)
             for tk in self.CLASSES.values():
                 tk = [t for t in tk if t in u and E.loc[d, t]]
-                if not tk or vol.loc[d, tk].isna().any():
+                if not tk or vol.loc[d, tk].isna().any():  # type: ignore[index,union-attr]  # pandas-stubs: .loc[label, list] typed as a scalar union
                     continue
-                iv = 1.0 / vol.loc[d, tk]
-                wc = iv / iv.sum()
+                iv = 1.0 / vol.loc[d, tk]  # type: ignore[index,operator]  # pandas-stubs: .loc[label, list] typed as a scalar union
+                wc = iv / iv.sum()  # type: ignore[union-attr]  # pandas-stubs: .loc[label, list] typed as a scalar union
                 Rc = R.loc[:d, tk].tail(126).fillna(0.0)
                 cv = Rc.cov().to_numpy() * ANN
                 sc = float(np.sqrt(max(wc.to_numpy() @ cv @ wc.to_numpy(), 1e-12)))
-                w[tk] = wc / sc  # type: ignore[assignment,index]  # equal risk budget per class (class vol normalised to 1)
+                w[tk] = wc / sc  # type: ignore[assignment,index]  # pandas-stubs: Series setitem with list key; equal risk budget per class (class vol normalised to 1)
             if (w != 0).any():
                 rows[d] = w
         W = pd.DataFrame(rows).T.reindex(columns=u) if rows else pd.DataFrame(columns=u, dtype=float)
@@ -271,7 +273,7 @@ class FxCarryValue(Sleeve):
                 continue
             s = sc[ok] - sc[ok].mean()
             w = pd.Series(0.0, index=u)
-            x = s.rename(etf) / vol.loc[d, [etf[c] for c in ok]]
+            x = s.rename(etf) / vol.loc[d, [etf[c] for c in ok]]  # type: ignore[index]  # pandas-stubs: .loc[label, list] typed as a scalar union
             w[x.index] = x / x.abs().sum()
             rows[d] = w
         W = pd.DataFrame(rows).T.reindex(columns=u) if rows else pd.DataFrame(columns=u, dtype=float)

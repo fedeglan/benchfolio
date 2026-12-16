@@ -121,3 +121,33 @@ def mk_nyse():
     from benchfolio._engine.fund.sleeves import nyse_holidays
     idx = pd.bdate_range("2002-01-01", "2014-12-31")
     return build_market(idx.difference(nyse_holidays("2001-01-01", "2015-12-31")))
+
+
+@pytest.fixture(scope="module", name="mk2")
+def _mk2_fixture():
+    from benchfolio._engine.fund.market import Market
+    rng = np.random.default_rng(7)
+    idx = pd.bdate_range("2009-01-01", "2014-12-31")
+    n = len(idx)
+    tk = C.TICKERS + C.AUX_TICKERS
+    vol = rng.uniform(0.006, 0.02, len(tk))
+    adj = pd.DataFrame(100 * np.exp(np.cumsum(rng.standard_normal((n, len(tk))) * vol + 0.0003, 0)), index=idx, columns=tk)
+    adj.loc[:"2009-12-31", ["BTC-USD", "ETH-USD"]] = np.nan
+    adj["SPHB"] = adj["SPY"] ** 1.0 * 0 + adj["SPY"] * (1 + 0.3 * rng.standard_normal(n).cumsum() * 0.001)
+    curve = pd.DataFrame({m: 0.01 + 0.002 * i for i, m in enumerate(sorted(C.FRED_DAILY.values()))}, index=idx)
+    rf = curve[0.25]
+    macro = {"curve": curve, "rf": rf, "baa": rf * 0, "fx": pd.DataFrame(0.01, index=idx, columns=list(C.FRED_FX_RATES))}
+    z = pd.Series(18.0, index=idx)
+    return Market(adj, macro, z, z + 1, pd.DataFrame(1.0, index=idx, columns=list(C.FRED_SPOT)))
+
+
+@pytest.fixture(scope="module", name="mk3")
+def _mk3_fixture(mk2):
+    from benchfolio._engine.fund.market import Market
+    rng = np.random.default_rng(3)
+    adj = mk2.adj.copy()
+    for t in C.CRYPTO3 + C.FACTOR_ETFS:
+        adj[t] = 100 * np.exp(np.cumsum(rng.standard_normal(len(adj)) * 0.015 + 0.0003))
+    mac = dict(mk2.macro)
+    mac["real10"] = pd.Series(0.01 + 0.002 * np.sin(np.arange(len(adj)) / 90.0), index=adj.index)
+    return Market(adj, mac, mk2.vix, mk2.vix3m, mk2.spot)

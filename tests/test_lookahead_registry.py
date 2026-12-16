@@ -1,4 +1,5 @@
 """Registry-wide causality: perturbing data after a cut date must not change any weight decided on or before it."""
+
 import numpy as np
 import pandas as pd
 import pytest
@@ -73,3 +74,20 @@ def test_walk_forward_cache_is_exact_and_invalidates_on_new_data(tmp_path, monke
     calls.clear()
     CB.walk_forward("ERC", R3, ctx, dates)
     assert not calls
+
+
+def test_cache_key_covers_every_imported_module_and_the_library_versions(monkeypatch):
+    """A change in a module the combiners import, or in numpy/pandas/scipy/scikit-learn/torch, must miss the cache."""
+    from benchfolio._engine import config as cfg
+    from benchfolio._engine import features
+    from benchfolio._engine.fund import allocators, allocators3
+    assert {m.__name__.rsplit(".", 1)[-1] for m in CB._CODE_DEPENDENCIES} >= {"combiners", "allocators3", "allocators", "features", "config"}
+    assert {allocators, allocators3, features, cfg, CB} <= set(CB._CODE_DEPENDENCIES)
+    idx = pd.to_datetime(["2020-01-31", "2020-02-29"])
+    R, ctx = pd.DataFrame({"a": [0.01, 0.02]}, index=idx), pd.DataFrame({"b": [1.0, 2.0]}, index=idx)
+    base = CB._cache_key("EW", R, ctx, idx)
+    assert CB._cache_key("EW", R, ctx, idx) == base
+    monkeypatch.setattr(CB, "_library_versions", lambda: "numpy=0.0")
+    assert CB._cache_key("EW", R, ctx, idx) != base
+    monkeypatch.undo()
+    assert "scikit-learn=" in CB._library_versions() and "torch=" in CB._library_versions() and "numpy=" in CB._library_versions()

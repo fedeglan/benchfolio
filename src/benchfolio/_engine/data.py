@@ -17,7 +17,7 @@ from . import config as C
 FRED_URL = "https://fred.stlouisfed.org/graph/fredgraph.csv"
 
 
-def _fred(series: str, retries: int = 3) -> pd.Series:  # type: ignore[return]
+def _fred(series: str, retries: int = 3) -> pd.Series:  # type: ignore[return]  # the loop always returns or re-raises
     for k in range(retries):
         try:
             r = requests.get(FRED_URL, params={"id": series}, timeout=60)
@@ -63,7 +63,7 @@ def drop_incomplete_bars(df: pd.DataFrame, now: pd.Timestamp | None = None) -> p
     idx = np.asarray(df.index.values, dtype="datetime64[ns]")
     blank = idx[:, None] >= cut[None, :]
     out = df.mask(blank)
-    return out.loc[~blank.all(axis=1)]
+    return out.loc[~blank.all(axis=1)]  # type: ignore[index]  # pandas-stubs: .loc boolean-array mask
 
 
 def stamp_fetch(*names: str, when: pd.Timestamp) -> None:
@@ -146,5 +146,5 @@ def load_macro(index: pd.Index) -> dict[str, pd.DataFrame | pd.Series]:
         fx[ccy] = s.reindex(index.union(s.index)).ffill(limit=None).reindex(index)
         # cap staleness at ~12 months
         last_obs = pd.Series(s.index, index=s.index).reindex(index.union(s.index)).ffill().reindex(index)
-        fx[ccy] = fx[ccy].where((index - pd.DatetimeIndex(last_obs)).days <= 365)  # type: ignore[call-overload]
+        fx[ccy] = fx[ccy].where((index - pd.DatetimeIndex(last_obs)).days <= 365)  # type: ignore[call-overload]  # pandas-stubs: Series.where cond typed bool
     return {"curve": curve, "rf": rf, "baa": baa, "fx": pd.DataFrame(fx)}

@@ -8,8 +8,6 @@ from benchfolio._engine.fund import combiners as CB
 from benchfolio._engine.fund import observatory as OB
 from benchfolio._engine.fund import portfolio as PF
 from benchfolio._engine.fund import sleeves as S
-from test_round2 import mk2  # noqa: F401
-from test_round3 import mk3  # noqa: F401
 
 
 @bf.register_strategy
@@ -141,3 +139,14 @@ def test_cli_leaderboard_prints_the_risk_matched_columns(capsys):
     out = capsys.readouterr().out
     for col in ("Realised vol", "@10% vol", "(x NAV/yr)", "Eff. bets", "Div. ratio", "MCS p"):
         assert col in out
+
+
+def test_verify_outside_a_root_fails_instead_of_reporting_zero_files(tmp_path, capsys):
+    from benchfolio.cli import main
+    assert main(["--root", str(tmp_path), "verify"]) == 2                    # no track_record/ here
+    assert "not found" in capsys.readouterr().err
+    (tmp_path / "track_record" / "strategies" / "x").mkdir(parents=True)
+    assert main(["--root", str(tmp_path), "verify"]) == 0                    # an empty ledger root is fine (before the first run)
+    (tmp_path / "track_record" / "strategies" / "x" / "nav.csv").write_text("date,nav\n2020-01-02,100\n")
+    assert main(["--root", str(tmp_path), "verify"]) == 2                    # ledgers without a manifest cannot be verified
+    assert "missing" in capsys.readouterr().err

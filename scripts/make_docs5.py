@@ -1,6 +1,5 @@
 """Generate docs/universe.md, docs/strategies.md, docs/img/leaderboard.png and the correlation figures from reports/round5."""
 import json
-import pickle
 from pathlib import Path
 
 import matplotlib
@@ -53,7 +52,7 @@ if __name__ == "__main__":
     # clustered correlation heatmap and dendrogram
     cm = pd.read_csv(R5 / "strategy_corr.csv", index_col=0).fillna(0.0)
     dist = np.sqrt(0.5 * (1 - cm.clip(-1, 1)))
-    d = squareform(dist.values, checks=False)  # type: ignore[attr-defined]
+    d = squareform(np.asarray(dist), checks=False)
     Z = linkage(d, "average")
     order = leaves_list(Z)
     cc = cm.iloc[order, order]
@@ -77,12 +76,11 @@ if __name__ == "__main__":
     # effective bets of the catalogue (equal weight) and NAV of flagship vs 1/N
     lb = json.loads(Path(R5 / "leaderboard.json").read_text())
     enb = float(lb["catalogue_enb"]["enb"])          # same definition as the combiner table (allocators3.enb_and_dr)
-    cache = pickle.loads(Path(R5 / "_cache.pkl").read_bytes())
+    navs = pd.read_csv(R5 / "nav_flagship_vs_ew.csv", index_col="date", parse_dates=True)
     fl = lb["flagship"]
     fig, ax = plt.subplots(figsize=(7, 3.2))
-    for n, lab in [(fl, f"flagship {fl}"), ("EW", "1/N")]:
-        r = cache["sims"][n][0].loc[lb["window"][0]:, "net"]
-        (1 + r).cumprod().plot(ax=ax, label=lab)
+    for col, lab in [("flagship", f"flagship {fl}"), ("EW", "1/N")]:
+        (1 + navs[col].loc[lb["window"][0]:]).cumprod().plot(ax=ax, label=lab)
     ax.legend()
     ax.grid(alpha=.3)
     ax.set_title("Walk-forward NAV (excess of cash)")

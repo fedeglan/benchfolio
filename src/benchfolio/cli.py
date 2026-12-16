@@ -74,8 +74,15 @@ def _run(a: argparse.Namespace, cfg: Config) -> int:
         out = Tracker().daily(a.asof)
         print(f"daily: {out['status']} ({out['rows']} rows)")
     elif a.cmd == "verify":
-        from .ops import verify_history
-        print("ledger files verified:", verify_history(C.track_record_dir()))
+        from .ops import MANIFEST, RUN_LOG, verify_history
+        root = C.track_record_dir()
+        if not root.is_dir():
+            raise FileNotFoundError(root)                              # not a benchfolio root: say so instead of "verified: 0"
+        n = verify_history(root)
+        if n == 0 and any(p.name != RUN_LOG for p in root.rglob("*.csv")):
+            print(f"error: {root / MANIFEST}: missing, so the ledgers there cannot be verified", file=sys.stderr)
+            return 2
+        print("ledger files verified:", n)
     elif a.cmd == "report":
         from benchfolio._engine.fund import obs_reporting as RP
         RP.write_summary(C.track_record_dir())

@@ -83,7 +83,7 @@ def daily_features(adj, close, divs, macro) -> dict[str, pd.DataFrame]:
     f["mom_12_1"] = adj.shift(21) / adj.shift(252) - 1
     vol126 = r.rolling(126, min_periods=100).std() * np.sqrt(ANN)
     f["vol_63"] = r.rolling(63, min_periods=50).std() * np.sqrt(ANN)
-    f["vol_trend"] = np.log(r.rolling(21, min_periods=18).std() / r.rolling(126, min_periods=100).std())  # type: ignore[assignment]
+    f["vol_trend"] = np.log(r.rolling(21, min_periods=18).std() / r.rolling(126, min_periods=100).std())  # type: ignore[assignment]  # pandas-stubs: np.log(Series) typed ndarray; f[...] setitem typed DataFrame
     # MOP-style vol-normalised return ("t-stat like"), horizon in years h: ret / (vol * sqrt(h))
     f["tsm_3"] = f["mom_3"] / (vol126 * np.sqrt(63 / ANN))
     f["tsm_6"] = f["mom_6"] / (vol126 * np.sqrt(126 / ANN))

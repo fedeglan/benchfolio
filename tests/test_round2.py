@@ -1,32 +1,12 @@
 """Round-2 sleeves: causality (truncation + future shock), calendar logic of the turn-of-month sleeve,
 crypto/limit constraints, leave-one-out marginal test, """
-import numpy as np
 import pandas as pd
 import pytest
 
-from benchfolio._engine import config as C
 from benchfolio._engine.fund import engine as E
 from benchfolio._engine.fund import portfolio as PF
 from benchfolio._engine.fund import sleeves2 as S2
 from benchfolio._engine.fund.market import Market, asset_class, cost_bps
-
-
-@pytest.fixture(scope="module")
-def mk2():
-    rng = np.random.default_rng(7)
-    idx = pd.bdate_range("2009-01-01", "2014-12-31")
-    n = len(idx)
-    tk = C.TICKERS + C.AUX_TICKERS
-    vol = rng.uniform(0.006, 0.02, len(tk))
-    adj = pd.DataFrame(100 * np.exp(np.cumsum(rng.standard_normal((n, len(tk))) * vol + 0.0003, 0)), index=idx, columns=tk)
-    adj.loc[:"2009-12-31", ["BTC-USD", "ETH-USD"]] = np.nan
-    adj["SPHB"] = adj["SPY"] ** 1.0 * 0 + adj["SPY"] * (1 + 0.3 * rng.standard_normal(n).cumsum() * 0.001)
-    curve = pd.DataFrame({m: 0.01 + 0.002 * i for i, m in enumerate(sorted(C.FRED_DAILY.values()))}, index=idx)
-    rf = curve[0.25]
-    macro = {"curve": curve, "rf": rf, "baa": rf * 0, "fx": pd.DataFrame(0.01, index=idx, columns=list(C.FRED_FX_RATES))}
-    z = pd.Series(18.0, index=idx)
-    return Market(adj, macro, z, z + 1, pd.DataFrame(1.0, index=idx, columns=list(C.FRED_SPOT)))
-
 
 NEW = [s for s in S2.round2_sleeves()]
 

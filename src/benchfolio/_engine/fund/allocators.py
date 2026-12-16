@@ -96,7 +96,7 @@ def shrunk_mv(R: pd.DataFrame, shrink_mu: float = 0.75) -> np.ndarray:
         return -(x @ mu) + 0.5 * 4.0 * x @ S @ x
 
     cons = [{"type": "eq", "fun": lambda x: x.sum() - 1}]
-    x = minimize(obj, np.full(n, 1.0 / n), bounds=[(0, MAX_W if n * MAX_W >= 1 else 1)] * n, constraints=cons,  # type: ignore[call-overload]
+    x = minimize(obj, np.full(n, 1.0 / n), bounds=[(0, MAX_W if n * MAX_W >= 1 else 1)] * n, constraints=cons,  # type: ignore[call-overload]  # scipy-stubs: minimize overloads (bounds/constraints list types)
                  method="SLSQP").x
     x = np.clip(x, 0, None)
     return _cap(x / x.sum())

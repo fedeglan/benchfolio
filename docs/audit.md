@@ -22,3 +22,9 @@ Nothing was found that uses full-sample information in a strategy or a combiner,
 3. **A diagnostic in round 4** (purged-CV rank IC of the GBM features, `scripts/run_round4.py`) was computed over the whole 2008-2022 window. It is a report only; it never fed a weight.
 4. **ETF survivorship** and value proxies based on price reversal (no free point-in-time valuations).
 5. **The window start** (first month with 20 strategies each having 36 months of data) is a data-availability rule, fixed in `protocols/round5/`.
+
+## Live-operation audit (third pass)
+- **Crypto bars at booking time.** A daily run before 00:00 UTC sees an unfinished crypto bar. It used to book that day with the bar blanked (a zero crypto return) and never revisit it. The job now runs at 00:30 UTC and books a day only when the SPY, VIX and BTC-USD bars are final; `tests/test_fund.py` replays consecutive runs at the real cron timestamps and requires the live NAV to equal the backtest NAV.
+- **Off-calendar decisions** are moved to the next session inside `build_fund` as in the sleeve simulation (`tests/test_calendar.py`).
+- **Provider lag**: one missing session appends through the last complete bar; two or more fail before any write (`tests/test_ops.py`).
+- **Reproducibility**: the combiner cache key covers every imported module and the library versions; every tracked file is under 1 MB.

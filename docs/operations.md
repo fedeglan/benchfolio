@@ -4,14 +4,17 @@ The daily job appends one paper-trading day to every ledger (one per strategy an
 does nothing until you push the repository and enable Actions. Proof of concept; paper trading, no capital, not investment advice.
 
 ## What runs
-`.github/workflows/daily.yml`, weekdays 22:30 UTC (after the US close in both EST and EDT), also on manual dispatch:
+`.github/workflows/daily.yml`, Tuesday to Saturday at 00:30 UTC (19:30 or 20:30 New York time of the session Monday to Friday), also on manual dispatch.
+The time matters: crypto trades round the clock and its daily bar (a UTC day) is final only at 00:00 UTC. At 00:30 UTC both the session's equity bars
+and its crypto bars are final, so a day is never booked with a blanked bar. Independently of the clock, the job books a day only if the SPY, VIX and
+BTC-USD bars of that day exist (`completed_asof`), so a manual run at 22:30 UTC stops at the previous session rather than booking a zero crypto return:
 
 1. install pinned dependencies (`requirements-daily.txt`, Python 3.12.12);
 2. `benchfolio verify`: every committed ledger must still start with the bytes recorded in `track_record/_manifest.json`; otherwise the job fails;
 3. `benchfolio fetch`: yfinance, FRED and CBOE downloads, 4 attempts with exponential backoff (5, 10, 20 s);
 4. `benchfolio daily`: checks freshness against a rule-based NYSE holiday calendar, then appends. Outcomes:
    - bar present: rows appended (or `noop` if the day is already stored);
-   - one expected session missing (provider lag, or a holiday not in the calendar): `skip`, exit 0, no row written;
+   - one expected session missing (provider lag, or a holiday not in the calendar): rows are appended through the last complete bar and the run log says `provider lag`; the next run catches up;
    - two or more sessions missing: `StaleData`, the job goes red, no row written;
    - history edited or a ledger file removed: `HistoryChanged`, the job goes red;
 5. `benchfolio report`: refreshes `track_record/summary.json` and `reports/tearsheet.md`;
@@ -68,7 +71,7 @@ Measured on a laptop, single process, **under heavy load from unrelated jobs** (
 - cold start (empty ledgers, no cache, 75 ledgers initialised): 43 minutes;
 - next trading day with the combiner cache warm: 54 minutes (the cache was hit for all 16 combiners; its saving, about 8 minutes of walk-forward
   on an idle machine, was below the load noise, so no speed-up is claimed beyond that);
-- a run with nothing new: 4 seconds; a stale or lagging provider is skipped in 4 seconds with a `skip` row;
+- a run with nothing new: 4 seconds; a lagging provider appends through its last bar, a stale one (two or more sessions) fails in 4 seconds;
 - `benchfolio fetch`: about 3 minutes.
 Profile of the cost on an idle machine: strategy targets about 100 s, combiner walk-forward about 8 minutes (GBM 105 s, E2E 63 s, HMM 46 s, the rest
 under a minute each), and about 10 s per ledger simulation. The combiner weights are cached in `.benchfolio_cache/` (exact key: combiner, seed, code and
@@ -78,3 +81,7 @@ was not demonstrated. It has not been timed on a hosted runner.
 
 Local end-to-end check (a temporary copy of the repository): `benchfolio daily --asof <earlier day>`, then `benchfolio daily` (appended 5 days x 75 ledgers),
 then `benchfolio verify` (410 ledger files verified) and `benchfolio daily` again (no-op, no rows). A missing-data day is covered by `tests/test_ops.py`.
+
+## Failures leave a trace
+If any step fails, the last step of the workflow appends a `FAIL` row to `track_record/run_log.csv` (when the daily step has not already logged its own),
+commits it with the bot identity and uploads the file as an artifact, so a red run is visible in the repository and not only in the Actions log.

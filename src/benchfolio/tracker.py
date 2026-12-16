@@ -35,7 +35,10 @@ class Tracker:
         return OB.run_all(mkt, self.config(), t, root=self.root)
 
     def daily(self, asof: str | pd.Timestamp | None = None, market: Market | None = None, now: pd.Timestamp | None = None) -> dict:
-        """Guarded daily step: verify history, check freshness, append, refresh manifest, log. Never writes a row without a new bar."""
+        """Guarded daily step: verify history, check freshness, append, refresh manifest, log. Never writes a row without a new bar.
+
+        One session of provider lag is not an error: the ledgers are appended through the last complete bar and the next run
+        catches up. Two or more sessions missing raise ``StaleData`` before anything is written."""
         from . import ops
         self.root.mkdir(parents=True, exist_ok=True)
         try:
@@ -43,15 +46,14 @@ class Tracker:
             mkt = market if market is not None else load_market()
             last = L_last_complete(mkt, now)
             t = pd.Timestamp(asof) if asof else last
-            if asof is None and ops.check_fresh(last, now) == "lag":
-                ops.log_run(self.root, t.date(), "skip", "provider lag: expected bar not published yet")
-                return {"status": "skip", "rows": 0}
+            lag = asof is None and ops.check_fresh(last, now) == "lag"      # two or more sessions missing raises StaleData
             out = OB.run_all(mkt, self.config(), t, root=self.root)
             rows = sum(len(v) for v in out.values())
             ops.verify_history(self.root)
             ops.write_manifest(self.root)
-            ops.log_run(self.root, t.date(), "appended" if rows else "noop", rows=rows)
-            return {"status": "appended" if rows else "noop", "rows": rows, "ledgers": out}
+            status = "appended" if rows else "noop"
+            ops.log_run(self.root, t.date(), status, "provider lag: appended through the last complete bar" if lag else "", rows=rows)
+            return {"status": status, "rows": rows, "ledgers": out, "lag": lag}
         except Exception as e:
             ops.log_run(self.root, asof or "", "FAIL", f"{type(e).__name__}: {e}")
             raise

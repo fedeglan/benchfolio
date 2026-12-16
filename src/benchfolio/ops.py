@@ -8,7 +8,7 @@ import hashlib
 import json
 import time
 from collections.abc import Callable
-from datetime import UTC, datetime
+from datetime import UTC, datetime  # type: ignore[attr-defined]  # mypy run on Python <3.11 (datetime.UTC is 3.11+)
 from pathlib import Path
 
 import pandas as pd

@@ -6,6 +6,8 @@ New sleeves are scaled with `cov_scale` to a 10% volatility budget (gross cap 2)
 """
 from __future__ import annotations
 
+from typing import cast
+
 import numpy as np
 import pandas as pd
 
@@ -517,8 +519,8 @@ class SectorPairs(Sleeve):
         idx = P.index[P.index.isin(weekly_dates(P.index))]
         W = pd.DataFrame(0.0, index=idx, columns=cols)
         for a, b in self.PAIRS:
-            lr = np.log(P[a] / P[b])
-            z = ((lr - lr.rolling(252).mean()) / lr.rolling(252).std()).reindex(idx)  # type: ignore[attr-defined]
+            lr = cast("pd.Series", np.log(P[a] / P[b]))
+            z = ((lr - lr.rolling(252).mean()) / lr.rolling(252).std()).reindex(idx)
             pos, cur = np.zeros(len(idx)), 0
             for i, v in enumerate(z.to_numpy()):
                 if np.isnan(v):

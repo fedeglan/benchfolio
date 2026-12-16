@@ -7,6 +7,7 @@ Both are registered by name and then flow through Backtest, Leaderboard and Trac
 from __future__ import annotations
 
 from collections.abc import Callable
+from typing import cast
 
 import numpy as np
 import pandas as pd
@@ -69,12 +70,12 @@ def register_combiner(obj: type[Combiner] | Combiner | Callable[[pd.DataFrame], 
     if isinstance(inst, Combiner):
         nm, fn = inst.name, inst.weights
     else:
-        nm, fn = name or str(getattr(inst, "__name__", "")), inst  # type: ignore[assignment]
+        nm, fn = name or str(getattr(inst, "__name__", "")), cast("Callable[[pd.DataFrame], np.ndarray]", inst)
     if not nm:
         raise ValueError("a combiner needs a non-empty name")
     if nm in BUILTIN_COMBINERS:
         raise ValueError(f"{nm!r} is a built-in combiner")
-    _cb.STATIC[nm] = lambda R, _fn=fn: np.asarray(_fn(R), float)  # type: ignore[assignment,misc]
+    _cb.STATIC[nm] = lambda R, _fn=fn: np.asarray(_fn(R), float)  # type: ignore[assignment,misc]  # STATIC value type is inferred from its first def; lambda is not inferable
     return obj
 
 

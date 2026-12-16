@@ -1,6 +1,8 @@
 """Walk-forward backtest of strategies (each run alone) and combiners (over the strategy book)."""
 from __future__ import annotations
 
+from typing import cast
+
 import numpy as np
 import pandas as pd
 
@@ -36,13 +38,13 @@ class Backtest:
 
     def _stats(self, sim: pd.DataFrame, sim2: pd.DataFrame | None) -> dict:
         a = pd.Timestamp(self.cfg.start)
-        r: pd.DataFrame = sim.loc[a:]  # type: ignore[misc]
-        m = E.monthly(r["net"])  # type: ignore[arg-type]
+        r = cast("pd.DataFrame", sim.loc[a:])
+        m = E.monthly(r["net"])
         lo, hi = M.bootstrap_sharpe_ci(m.values, seed=self.cfg.seed) if len(m) >= 12 else (np.nan, np.nan)
         out = {"sharpe": M.sharpe(m), "ci_lo": lo, "ci_hi": hi, "ann_return": M.ann_return(m), "ann_vol": M.ann_vol(m),
                "max_dd": M.max_drawdown(m), "turnover": float(r["turnover"].mean() * 252), "months": int(len(m)), "_m": m}
         if sim2 is not None:
-            out["sharpe_2x_cost"] = M.sharpe(E.monthly(sim2.loc[a:, "net"]))  # type: ignore[index, arg-type, misc]
+            out["sharpe_2x_cost"] = M.sharpe(E.monthly(cast("pd.Series", sim2.loc[a:, "net"])))
         return out
 
     def run(self, strategies: list[str] | None = None, combiners: list[str] | None = None) -> BacktestResult:

@@ -73,17 +73,35 @@ def test_daily_idempotent_append_only_and_missing_day(tmp_path):
     assert out["status"] == "appended" and out["rows"] > 0
     for p, b in snap.items():                                          # old bytes are a prefix of the new file
         assert p.read_bytes().startswith(b)
-    # missing-data day: the provider has no bar for the expected session -> skip (lag) or fail (outage); no row is written
+    # one session of provider lag: append through the last complete bar (no skipping), the next run catches up
     n0 = len(pd.read_csv(tmp_path / "strategies" / "classic_6040" / "nav.csv"))
     now = pd.Timestamp("2015-01-02 18:00", tz="America/New_York")      # last bar in m is 2014-12-31; Jan 1 holiday, Jan 2 expected
-    assert tr.daily(None, market=m, now=now)["status"] == "skip"
-    assert len(pd.read_csv(tmp_path / "strategies" / "classic_6040" / "nav.csv")) == n0
+    lagged = tr.daily(None, market=m, now=now)
+    assert lagged["lag"] is True and lagged["status"] in ("appended", "noop")
+    n1 = len(pd.read_csv(tmp_path / "strategies" / "classic_6040" / "nav.csv"))
+    assert n1 > n0                                                      # 2014-12-31 was booked, not skipped
+    assert tr.daily(None, market=m, now=now)["status"] == "noop"        # a repeat adds nothing
+    # two sessions missing: fail loudly and write nothing
     far = pd.Timestamp("2015-01-12 18:00", tz="America/New_York")
     with pytest.raises(O.StaleData):
         tr.daily(None, market=m, now=far)
-    assert len(pd.read_csv(tmp_path / "strategies" / "classic_6040" / "nav.csv")) == n0
+    assert len(pd.read_csv(tmp_path / "strategies" / "classic_6040" / "nav.csv")) == n1
     log = pd.read_csv(tmp_path / O.RUN_LOG)
-    assert list(log["status"])[-3:] == ["noop", "skip", "FAIL"][-3:] or {"skip", "FAIL"} <= set(log["status"])
+    assert "provider lag" in " ".join(log["detail"].fillna("")) and log["status"].iloc[-1] == "FAIL"
+
+
+def test_a_persistent_one_session_lag_still_advances_the_ledger(tmp_path):
+    """The old behaviour skipped whenever the provider was one session behind, so a provider that is always one bar behind
+    froze the ledger forever. Each day the ledger now reaches the last bar that exists."""
+    m = _mkt()
+    tr = Tracker(tmp_path, strategies=["halloween"], combiners=["EW"])
+    seen = []
+    for last_bar, now in (("2014-12-16", "2014-12-17 18:00"), ("2014-12-17", "2014-12-18 18:00"), ("2014-12-18", "2014-12-19 18:00")):
+        mk = m.truncate(last_bar)
+        out = tr.daily(None, market=mk, now=pd.Timestamp(now, tz="America/New_York"))
+        assert out["lag"] is True and out["status"] == "appended"
+        seen.append(str(pd.read_csv(tmp_path / "strategies" / "halloween" / "nav.csv")["date"].iloc[-1]))
+    assert seen == ["2014-12-16", "2014-12-17", "2014-12-18"]
 
 
 def test_daily_fails_when_history_was_edited(tmp_path):

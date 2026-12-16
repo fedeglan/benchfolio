@@ -58,7 +58,6 @@ def test_engine_executes_next_close_and_earns_following_return(fmkt):
 
 def test_calendar_rebalance_dates_are_causal(fmkt):
     idx = fmkt.adj.index
-    cut = idx[1000]
     assert set(S.month_ends(idx[:1001])) <= set(S.month_ends(idx).intersection(idx[:1001]))
     assert all(d.dayofweek == 4 for d in S.weekly_dates(idx))
 
@@ -225,3 +224,76 @@ def test_lost_nav_file_with_a_long_history_is_refused(fmkt, tmp_path):
     (tmp_path / "nav.csv").unlink()
     with pytest.raises(RuntimeError, match="nav.csv is missing"):
         L.run(fmkt, cfg, idx[1504], root=tmp_path, log=lambda *_: None)
+
+
+# ------------------------------------------------------------------ crypto bars at the real cron times
+def _as_seen_at(full, T, cron):
+    """The market the daily job loads when it runs at ``cron`` (UTC): bars up to session T, with the bars that were not final
+    at that moment blanked by the production rule (equities after 16:45 ET of the day, crypto after 00:00 UTC of the next)."""
+    import dataclasses
+
+    from benchfolio._engine import data as D
+    m = full.truncate(T)
+    return dataclasses.replace(m, adj=D.drop_incomplete_bars(m.adj, cron))
+
+
+def _cron_replay(full, cfg, fr, start, end, root, cron_of):
+    for T in full.adj.index[(full.adj.index >= start) & (full.adj.index <= end)]:
+        cron = cron_of(T)
+        mkt = _as_seen_at(full, T, cron)
+        L.run(mkt, {**cfg, "_fr": fr}, L.completed_asof(mkt, cron), root=root, log=lambda *_: None)
+    return pd.read_csv(root / "nav.csv", parse_dates=["date"]).set_index("date")
+
+
+def _crypto_fund():
+    from conftest import build_market
+    full = build_market(pd.bdate_range("2009-06-01", "2011-06-30"), seed=5)
+    cfg = {"sleeves": ["crypto_xs", "ts_trend"], "allocator": "SOLO"}
+    fr = PF.build_fund(full, cfg["sleeves"], "SOLO")
+    crypto_days = fr.decisions.index[(fr.decisions[["BTC-USD", "ETH-USD"]].abs().sum(axis=1) > 0) & (fr.decisions.index > "2010-09-01")]
+    return full, cfg, fr, crypto_days[0]
+
+
+def test_live_nav_with_crypto_equals_the_backtest_when_the_job_runs_after_the_crypto_bar_closes(tmp_path):
+    """The scheduled job runs at 00:30 UTC the day after each session (Tue-Sat), when that session's equity and crypto
+    bars are both final. Replayed day by day at those timestamps the ledger reproduces the backtest, crypto included."""
+    full, cfg, fr, start = _crypto_fund()
+    idx = full.adj.index
+    end = idx[idx.get_loc(start) + 40]
+    cron = lambda T: (T + pd.Timedelta(days=1)).tz_localize("UTC") + pd.Timedelta(minutes=30)       # noqa: E731
+    assert all(cron(T).dayofweek in (1, 2, 3, 4, 5) for T in idx[:30])                                # Tue..Sat
+    live = _cron_replay(full, cfg, fr, start, end, tmp_path, cron)
+    sim = E.simulate(fr.decisions.loc[start:end], full.truncate(end))
+    got = live["ret"].iloc[1:]
+    assert len(got) >= 39
+    np.testing.assert_allclose(got.to_numpy(), sim["net"].reindex(got.index).to_numpy(), atol=1e-10)
+    pos = pd.read_csv(tmp_path / "positions.csv")
+    held_crypto = pos[pos["ticker"].isin(["BTC-USD", "ETH-USD"])]
+    assert held_crypto["date"].nunique() >= 5                                                          # crypto was actually held
+    contrib = (E.excess_returns(full.truncate(end), idx, ["BTC-USD", "ETH-USD"]) * 1.0)
+    assert np.abs(contrib[idx.get_indexer(got.index)]).sum() > 0                                       # and it moved
+    np.testing.assert_allclose(live["nav"].to_numpy(), (100 * (1 + sim["net"].loc[live.index]).cumprod()).to_numpy(), rtol=1e-7)   # NAV, as stored
+
+
+def test_a_run_before_the_crypto_bar_closes_books_only_complete_days(tmp_path):
+    """At 22:30 UTC the same evening the crypto bar of that day is still open. The job must not book the day with a
+    blanked (zero) crypto return that nothing would ever correct: it stops at the last complete session instead, so the
+    ledger trails by one session and every booked day equals the backtest."""
+    full, cfg, fr, start = _crypto_fund()
+    idx = full.adj.index
+    end = idx[idx.get_loc(start) + 25]
+    cron = lambda T: T.tz_localize("UTC") + pd.Timedelta(hours=22, minutes=30)                       # noqa: E731
+    live = _cron_replay(full, cfg, fr, idx[idx.get_loc(start) + 1], end, tmp_path, cron)       # first run books `start`, a session behind
+    assert live.index[0] == start
+    assert live.index[-1] == idx[idx.get_loc(end) - 1]                                                # one session behind, never wrong
+    sim = E.simulate(fr.decisions.loc[start:end], full.truncate(end))
+    got = live["ret"].iloc[1:]
+    np.testing.assert_allclose(got.to_numpy(), sim["net"].reindex(got.index).to_numpy(), atol=1e-10)
+
+
+def test_cov_scale_refuses_targets_for_assets_without_returns():
+    cols = ["A", "B"]
+    W = pd.DataFrame([[0.5, -0.5]], index=pd.to_datetime(["2020-03-31"]), columns=["A", "Z"])
+    R = pd.DataFrame(np.random.default_rng(0).normal(0, 0.01, (200, 2)), index=pd.bdate_range("2019-06-03", periods=200), columns=cols)
+    with pytest.raises(KeyError, match="without returns"):
+        S.cov_scale(W, R, 0.10, 3.0)

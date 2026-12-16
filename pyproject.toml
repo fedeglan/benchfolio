@@ -31,5 +31,3 @@ where = ["src"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 
-[tool.ruff.lint.per-file-ignores]
-"tests/*" = ["F811", "F841"]

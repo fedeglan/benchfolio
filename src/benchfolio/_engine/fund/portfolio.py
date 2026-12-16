@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from typing import cast
 
 import numpy as np
 import pandas as pd
@@ -62,6 +63,9 @@ def build_fund(mkt: Market, sleeve_names: list[str], allocator: str, lim: dict =
                sim_cache: dict | None = None) -> FundResult:
     idx = mkt.adj.index
     sleeve_targets = sleeve_targets or {n: S.by_name(n).targets(mkt) for n in sleeve_names}
+    # a decision dated on a day without a bar (a closure the strategy's calendar did not know) moves to the next session,
+    # exactly as in the sleeve's own simulation, instead of being dropped (which would leave the old position held)
+    sleeve_targets = {n: E.align_decisions(sleeve_targets[n], idx) for n in sleeve_names}
     cols = sorted(set().union(*[set(sleeve_targets[n].columns) for n in sleeve_names]))
     # standalone sleeve net returns (own costs) -> monthly, for walk-forward allocation
     Hs = {n: E.held_from_decisions(sleeve_targets[n].reindex(columns=cols).fillna(0.0), idx) for n in sleeve_names}
@@ -90,8 +94,8 @@ def build_fund(mkt: Market, sleeve_names: list[str], allocator: str, lim: dict =
     else:
         aw = A.walk_forward_weights(mret, allocator, me)
     # decision dates = union of sleeve decision dates and allocation updates
-    dd = sorted(set(me) | set().union(*[set(sleeve_targets[n].index) for n in sleeve_names]))
-    dd = pd.DatetimeIndex([d for d in dd if d in idx])  # type: ignore[assignment]
+    dd = pd.DatetimeIndex(sorted(set(me) | set().union(*[set(sleeve_targets[n].index) for n in sleeve_names])))
+    assert dd.isin(idx).all(), "decision dates must be sessions after alignment"
     Wd = {n: sleeve_targets[n].reindex(columns=cols).fillna(0.0).reindex(idx).ffill().fillna(0.0).loc[dd]
           for n in sleeve_names}
     a = aw.reindex(idx).ffill().reindex(columns=sleeve_names).fillna(0.0).loc[dd]
@@ -105,7 +109,8 @@ def build_fund(mkt: Market, sleeve_names: list[str], allocator: str, lim: dict =
     # the vol scale is re-estimated at month-ends only (daily re-scaling would trade every day)
     sm = (lim["vol_target"] / rv).clip(lim["scale_min"], lim["scale_max"]).where(rv.notna(), 0.0).fillna(0.0)
     scale = sm.loc[sm.index.isin(me)].reindex(idx).ffill().fillna(0.0).reindex(dd)
-    fin, comp = {}, {n: {} for n in sleeve_names}  # type: ignore[var-annotated]
+    fin: dict = {}
+    comp: dict[str, dict] = {n: {} for n in sleeve_names}
     prev_raw, f = None, None
     for d in dd:
         raw = pre.loc[d] * scale.loc[d]
@@ -139,9 +144,9 @@ def simulate_fund(mkt: Market, fr: FundResult, cost_mult: float = 1.0) -> tuple[
         bs = np.clip(-hp, 0, None).sum(1) * C.BORROW_BPS_PER_YEAR / 1e4 / 252.0
         attr[n] = pd.Series(g, index=idx)
         standalone[n] = pd.Series(cs + bs, index=idx)
-    tot_standalone = sum(standalone.values())
+    tot_standalone = cast("pd.Series", sum(standalone.values()))
     netted_total = sim["cost"] + sim["borrow"]
-    share = {n: (standalone[n] / tot_standalone.replace(0, np.nan)).fillna(0.0) for n in standalone}  # type: ignore[union-attr]
+    share = {n: (standalone[n] / tot_standalone.replace(0, np.nan)).fillna(0.0) for n in standalone}
     sleeve_pnl = pd.DataFrame({n: attr[n] - share[n] * netted_total for n in attr})
     info = {"standalone_cost": tot_standalone, "netted_cost": netted_total}
     return sim, sleeve_pnl, info

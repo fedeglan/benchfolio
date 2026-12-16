@@ -3,25 +3,10 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from benchfolio._engine import config as C
 from benchfolio._engine.fund import allocators3 as A3
 from benchfolio._engine.fund import portfolio as PF
 from benchfolio._engine.fund import sleeves3 as S3
 from benchfolio._engine.fund.market import Market
-from test_round2 import mk2 as _mk2  # noqa: F401  (fixture reuse)
-
-mk2 = _mk2
-
-
-@pytest.fixture(scope="module")
-def mk3(mk2):
-    rng = np.random.default_rng(3)
-    adj = mk2.adj.copy()
-    for t in C.CRYPTO3 + C.FACTOR_ETFS:
-        adj[t] = 100 * np.exp(np.cumsum(rng.standard_normal(len(adj)) * 0.015 + 0.0003))
-    mac = dict(mk2.macro)
-    mac["real10"] = pd.Series(0.01 + 0.002 * np.sin(np.arange(len(adj)) / 90.0), index=adj.index)
-    return Market(adj, mac, mk2.vix, mk2.vix3m, mk2.spot)
 
 
 @pytest.mark.parametrize("sl", S3.round3_sleeves(), ids=[s.name for s in S3.round3_sleeves()])
