@@ -10,7 +10,7 @@
 - **Rationale:** Own-asset past returns predict own future returns: under-reaction, herding and hedging demand create trends.
 - **Universe / data:** Liquid ETFs across equities, bonds, commodities, FX, blended 1/3/12-month signals, volatility-scaled.
 - **Failure modes:** Whipsaw in range-bound markets and at sharp reversals (2023 rate-regime flips).
-- **Full walk-forward Sharpe:** 0.26 (95% CI -0.10 to 0.63), max drawdown -24.4%
+- **Full walk-forward Sharpe:** 0.27 (95% CI -0.09 to 0.63), max drawdown -23.2%
 
 ### `tsmom_12m`
 - **Rule:** Time-series momentum, sign of 12-month return, equal risk per asset (monthly)
@@ -18,7 +18,7 @@
 - **Rationale:** Own-asset 12-month return sign predicts the next month.
 - **Universe / data:** 43 liquid ETFs (equity, bond, commodity, FX), equal risk per asset.
 - **Failure modes:** Whipsaw at trend reversals.
-- **Full walk-forward Sharpe:** 0.41 (95% CI 0.06 to 0.77), max drawdown -15.8%
+- **Full walk-forward Sharpe:** 0.41 (95% CI 0.07 to 0.77), max drawdown -15.8%
 
 ### `trend_equity` (variant of `tsmom_12m`)
 - **Rule:** 12-month time-series momentum, equities only
@@ -34,7 +34,7 @@
 - **Rationale:** Variant: bonds only.
 - **Universe / data:** Bond ETFs.
 - **Failure modes:** Rate-regime flips (2022).
-- **Full walk-forward Sharpe:** 0.02 (95% CI -0.36 to 0.41), max drawdown -13.7%
+- **Full walk-forward Sharpe:** 0.02 (95% CI -0.37 to 0.41), max drawdown -13.7%
 
 ### `trend_commodity` (variant of `tsmom_12m`)
 - **Rule:** 12-month time-series momentum, commodities only
@@ -42,7 +42,7 @@
 - **Rationale:** Variant: commodities only.
 - **Universe / data:** Commodity ETFs.
 - **Failure modes:** Sharp reversals.
-- **Full walk-forward Sharpe:** 0.30 (95% CI -0.12 to 0.73), max drawdown -23.0%
+- **Full walk-forward Sharpe:** 0.30 (95% CI -0.12 to 0.72), max drawdown -23.0%
 
 ### `trend_fx` (variant of `tsmom_12m`)
 - **Rule:** 12-month time-series momentum, currencies only
@@ -50,7 +50,7 @@
 - **Rationale:** Variant: currencies only.
 - **Universe / data:** Currency ETFs.
 - **Failure modes:** Range-bound FX.
-- **Full walk-forward Sharpe:** -0.20 (95% CI -0.59 to 0.17), max drawdown -44.7%
+- **Full walk-forward Sharpe:** -0.19 (95% CI -0.59 to 0.17), max drawdown -44.4%
 
 ### `donchian_breakout`
 - **Rule:** Donchian 100-day channel breakout, long/short, weekly
@@ -58,7 +58,7 @@
 - **Rationale:** A break of the 100-day channel marks a persistent move.
 - **Universe / data:** 43 ETFs.
 - **Failure modes:** False breakouts.
-- **Full walk-forward Sharpe:** 0.14 (95% CI -0.23 to 0.52), max drawdown -26.3%
+- **Full walk-forward Sharpe:** 0.14 (95% CI -0.23 to 0.52), max drawdown -26.4%
 
 ### `ma_crossover`
 - **Rule:** SMA 50/200 crossover, long/short, weekly
@@ -66,7 +66,7 @@
 - **Rationale:** SMA(50) over SMA(200) identifies the medium-term trend.
 - **Universe / data:** 43 ETFs.
 - **Failure modes:** Slow exits.
-- **Full walk-forward Sharpe:** 0.10 (95% CI -0.28 to 0.52), max drawdown -34.6%
+- **Full walk-forward Sharpe:** 0.09 (95% CI -0.30 to 0.51), max drawdown -35.4%
 
 ### `macd_trend`
 - **Rule:** MACD (8,24)/(16,48)/(32,96) average sign, long/short, weekly
@@ -74,7 +74,7 @@
 - **Rationale:** Average sign of three EMA-difference pairs spreads horizon risk.
 - **Universe / data:** 43 ETFs.
 - **Failure modes:** Correlated with the other trend rules.
-- **Full walk-forward Sharpe:** 0.15 (95% CI -0.20 to 0.51), max drawdown -28.1%
+- **Full walk-forward Sharpe:** 0.14 (95% CI -0.20 to 0.50), max drawdown -29.1%
 
 ## xs momentum
 
@@ -84,7 +84,7 @@
 - **Rationale:** Winners keep winning relative to losers over 3-12 months: slow information diffusion and behavioural under-reaction.
 - **Universe / data:** US sector ETFs, 12-1 month rank, long top / short bottom.
 - **Failure modes:** Momentum crashes at market rebounds; crowding.
-- **Full walk-forward Sharpe:** -0.01 (95% CI -0.39 to 0.36), max drawdown -34.5%
+- **Full walk-forward Sharpe:** -0.01 (95% CI -0.39 to 0.36), max drawdown -34.6%
 
 ### `cmdty_mom`
 - **Rule:** Commodity momentum, public ETFs (12-1, long 2 / short 2, monthly)
@@ -124,7 +124,7 @@
 - **Rationale:** Factors that did well keep doing well.
 - **Universe / data:** 12 style ETFs.
 - **Failure modes:** Short history of several ETFs.
-- **Full walk-forward Sharpe:** -0.01 (95% CI -0.43 to 0.39), max drawdown -37.0%
+- **Full walk-forward Sharpe:** -0.01 (95% CI -0.43 to 0.39), max drawdown -36.9%
 
 ### `residual_mom`
 - **Rule:** Residual (market-neutral) sector momentum, 12-1, long 3 / short 3 (monthly)
@@ -132,7 +132,7 @@
 - **Rationale:** Momentum in market-beta-adjusted returns is steadier.
 - **Universe / data:** SPDR sectors.
 - **Failure modes:** Beta estimation noise.
-- **Full walk-forward Sharpe:** -0.05 (95% CI -0.47 to 0.36), max drawdown -42.5%
+- **Full walk-forward Sharpe:** -0.06 (95% CI -0.47 to 0.36), max drawdown -42.5%
 
 ### `bond_mom`
 - **Rule:** Bond momentum, 11 bond ETFs, 12-1, long 3 / short 3 (monthly)
@@ -140,7 +140,7 @@
 - **Rationale:** Momentum across government and credit bond ETFs.
 - **Universe / data:** 11 bond ETFs.
 - **Failure modes:** Duration regime shifts.
-- **Full walk-forward Sharpe:** -0.11 (95% CI -0.55 to 0.30), max drawdown -35.5%
+- **Full walk-forward Sharpe:** -0.10 (95% CI -0.55 to 0.31), max drawdown -35.0%
 
 ### `fx_mom`
 - **Rule:** Currency momentum, 6 currency ETFs, 12-1, long 2 / short 2 (monthly)
@@ -158,7 +158,7 @@
 - **Rationale:** High-yield currencies earn a premium for crash risk; PPP-style value mean-reverts over years.
 - **Universe / data:** G10 spot FX with rate differentials from FRED, plus long-run real-rate value proxy.
 - **Failure modes:** Carry unwinds in risk-off episodes (2008, 2015).
-- **Full walk-forward Sharpe:** -0.28 (95% CI -0.67 to 0.10), max drawdown -35.9%
+- **Full walk-forward Sharpe:** -0.28 (95% CI -0.66 to 0.11), max drawdown -35.8%
 
 ### `bond_carry`
 - **Rule:** Treasury carry and roll-down, cross-section of duration (monthly)
@@ -166,7 +166,7 @@
 - **Rationale:** Steep curves earn roll-down and term premium unless yields rise.
 - **Universe / data:** Treasury ETFs (SHY/IEF/TLT) with FRED curve.
 - **Failure modes:** Rate shocks erase carry (2022).
-- **Full walk-forward Sharpe:** -0.26 (95% CI -0.67 to 0.18), max drawdown -33.4%
+- **Full walk-forward Sharpe:** -0.26 (95% CI -0.68 to 0.18), max drawdown -33.6%
 
 ### `curve_slope`
 - **Rule:** Curve factor momentum: steepener/flattener on SHY vs IEF (monthly)
@@ -184,7 +184,7 @@
 - **Rationale:** Leverage-constrained investors overpay for high-beta stocks, so low-beta earns higher risk-adjusted returns.
 - **Universe / data:** Low-vol ETF versus SPY, beta-neutral.
 - **Failure modes:** Long rate sensitivity; lags strong junk rallies.
-- **Full walk-forward Sharpe:** 0.10 (95% CI -0.38 to 0.63), max drawdown -28.8%
+- **Full walk-forward Sharpe:** 0.10 (95% CI -0.38 to 0.63), max drawdown -28.9%
 
 ### `risk_parity`
 - **Rule:** Defensive risk parity across asset classes
@@ -192,7 +192,7 @@
 - **Rationale:** Balance risk, not capital, across asset classes; lever the low-vol assets.
 - **Universe / data:** Equity/bond/commodity ETFs weighted by inverse volatility.
 - **Failure modes:** Stock-bond correlation turning positive (2022).
-- **Full walk-forward Sharpe:** 0.54 (95% CI 0.11 to 1.00), max drawdown -22.1%
+- **Full walk-forward Sharpe:** 0.54 (95% CI 0.11 to 1.00), max drawdown -22.0%
 
 ### `quality_spread`
 - **Rule:** Quality minus market (QUAL vs SPY, beta-neutral), monthly
@@ -208,7 +208,7 @@
 - **Rationale:** Long-only minimum variance with 20% diagonal shrinkage.
 - **Universe / data:** 10 broad ETFs.
 - **Failure modes:** Concentrates in bonds; rate risk.
-- **Full walk-forward Sharpe:** 0.44 (95% CI 0.01 to 0.91), max drawdown -22.0%
+- **Full walk-forward Sharpe:** 0.44 (95% CI 0.01 to 0.92), max drawdown -22.0%
 
 ### `bab_country`
 - **Rule:** BAB on 22 country ETFs (beta to SPY, 252d), beta-neutral (monthly)
@@ -216,7 +216,7 @@
 - **Rationale:** Betting against beta across countries, beta-neutral.
 - **Universe / data:** 22 country ETFs.
 - **Failure modes:** Long-rate sensitivity.
-- **Full walk-forward Sharpe:** -0.03 (95% CI -0.45 to 0.38), max drawdown -51.2%
+- **Full walk-forward Sharpe:** -0.03 (95% CI -0.44 to 0.38), max drawdown -51.2%
 
 ### `low_vol_sector`
 - **Rule:** Low-volatility anomaly: long 3 lowest-vol sectors, short 3 highest (252d vol, monthly)
@@ -224,7 +224,7 @@
 - **Rationale:** Low-volatility sectors earn more per unit of risk.
 - **Universe / data:** SPDR sectors.
 - **Failure modes:** Crowded defensive sectors.
-- **Full walk-forward Sharpe:** -0.02 (95% CI -0.41 to 0.36), max drawdown -37.5%
+- **Full walk-forward Sharpe:** -0.02 (95% CI -0.41 to 0.36), max drawdown -37.6%
 
 ## value
 
@@ -250,7 +250,7 @@
 - **Rationale:** Long-run losers mean-revert; 5y reversal is a price-only value proxy (no CAPE data).
 - **Universe / data:** 22 country ETFs.
 - **Failure modes:** Proxy is not true valuation.
-- **Full walk-forward Sharpe:** -0.31 (95% CI -0.78 to 0.12), max drawdown -66.7%
+- **Full walk-forward Sharpe:** -0.32 (95% CI -0.79 to 0.11), max drawdown -67.1%
 
 ### `fx_value`
 - **Rule:** Currency value proxy: 5-year reversal, long 2 / short 2
@@ -292,7 +292,7 @@
 - **Rationale:** Long volatility pays in crises. Expected carry is negative; the value is the diversification.
 - **Universe / data:** VIXY at 5% of NAV, constant.
 - **Failure modes:** Steady decay (roll yield) in calm markets.
-- **Full walk-forward Sharpe:** -0.58 (95% CI -1.25 to -0.03), max drawdown -69.8%
+- **Full walk-forward Sharpe:** -0.58 (95% CI -1.25 to -0.03), max drawdown -69.7%
 
 ### `vol_managed_spy`
 - **Rule:** Volatility-managed S&P 500 (10% / 21d realised vol, cap 2x, monthly)
@@ -308,7 +308,7 @@
 - **Rationale:** VIX in contango signals a positive variance risk premium.
 - **Universe / data:** SPY, CBOE VIX and VIX3M.
 - **Failure modes:** Late in sudden spikes.
-- **Full walk-forward Sharpe:** 0.70 (95% CI 0.30 to 1.17), max drawdown -10.1%
+- **Full walk-forward Sharpe:** 0.71 (95% CI 0.32 to 1.17), max drawdown -10.1%
 
 ## tactical
 
@@ -334,7 +334,7 @@
 - **Rationale:** Protective asset allocation moves to bonds as breadth deteriorates.
 - **Universe / data:** 12 ETFs.
 - **Failure modes:** Whipsaw.
-- **Full walk-forward Sharpe:** 0.81 (95% CI 0.37 to 1.25), max drawdown -20.6%
+- **Full walk-forward Sharpe:** 0.80 (95% CI 0.36 to 1.24), max drawdown -20.9%
 
 ### `daa`
 - **Rule:** Defensive Asset Allocation (canary EEM+AGG, 13612W momentum, top 6 of 12)
@@ -342,7 +342,7 @@
 - **Rationale:** Canary assets signal when to defend.
 - **Universe / data:** 15 ETFs.
 - **Failure modes:** Canary false alarms.
-- **Full walk-forward Sharpe:** 0.60 (95% CI 0.08 to 1.12), max drawdown -24.2%
+- **Full walk-forward Sharpe:** 0.60 (95% CI 0.08 to 1.11), max drawdown -24.5%
 
 ### `vaa`
 - **Rule:** Vigilant Asset Allocation G4 (SPY/EFA/EEM/AGG vs LQD/IEF/SHY, 13612W)
@@ -350,7 +350,7 @@
 - **Rationale:** Vigilant allocation: any weak offensive asset triggers defence.
 - **Universe / data:** 7 ETFs.
 - **Failure modes:** Concentration in one asset.
-- **Full walk-forward Sharpe:** 0.74 (95% CI 0.35 to 1.12), max drawdown -12.9%
+- **Full walk-forward Sharpe:** 0.74 (95% CI 0.35 to 1.12), max drawdown -12.8%
 
 ### `permanent_portfolio`
 - **Rule:** Permanent Portfolio 25% SPY / TLT / GLD / SHY, monthly rebalanced (Browne 1981)
@@ -358,7 +358,7 @@
 - **Rationale:** Four equal assets cover four macro regimes.
 - **Universe / data:** SPY, TLT, GLD, SHY.
 - **Failure modes:** Cash drag.
-- **Full walk-forward Sharpe:** 0.75 (95% CI 0.31 to 1.19), max drawdown -22.3%
+- **Full walk-forward Sharpe:** 0.75 (95% CI 0.31 to 1.19), max drawdown -22.2%
 
 ### `all_weather`
 - **Rule:** All-weather style fixed weights 30% SPY / 40% TLT / 15% IEF / 7.5% GLD / 7.5% DBC (Dalio-style, published allocation)
@@ -366,7 +366,7 @@
 - **Rationale:** Fixed 30/40/15/7.5/7.5 across growth, rates, inflation.
 - **Universe / data:** SPY, TLT, IEF, GLD, DBC.
 - **Failure modes:** Long-bond drawdowns (2022).
-- **Full walk-forward Sharpe:** 0.58 (95% CI 0.13 to 1.10), max drawdown -25.0%
+- **Full walk-forward Sharpe:** 0.58 (95% CI 0.13 to 1.10), max drawdown -24.9%
 
 ### `classic_6040`
 - **Rule:** Classic 60/40 SPY/AGG, monthly rebalanced
@@ -384,7 +384,7 @@
 - **Rationale:** Flows (pay, pensions) concentrate at month-end, lifting equities around the turn.
 - **Universe / data:** SPY held in the last 2 and first business days of the month.
 - **Failure modes:** Anomaly decays once known.
-- **Full walk-forward Sharpe:** 0.31 (95% CI -0.05 to 0.70), max drawdown -6.7%
+- **Full walk-forward Sharpe:** 0.32 (95% CI -0.05 to 0.71), max drawdown -6.7%
 
 ### `halloween`
 - **Rule:** Long SPY from end-October to end-April (Halloween indicator), monthly
@@ -400,7 +400,7 @@
 - **Rationale:** Equities rise the day before holidays.
 - **Universe / data:** SPY, rule-based NYSE calendar.
 - **Failure modes:** Tiny edge versus costs.
-- **Full walk-forward Sharpe:** 0.30 (95% CI -0.07 to 0.65), max drawdown -2.7%
+- **Full walk-forward Sharpe:** 0.31 (95% CI -0.05 to 0.67), max drawdown -2.7%
 
 ### `january_size`
 - **Rule:** January small-cap effect: long IWM / short SPY during January (Keim 1983)
@@ -408,7 +408,7 @@
 - **Rationale:** Small caps outperform in January.
 - **Universe / data:** IWM minus SPY.
 - **Failure modes:** Weak since the 1980s.
-- **Full walk-forward Sharpe:** -0.06 (95% CI -0.48 to 0.33), max drawdown -6.0%
+- **Full walk-forward Sharpe:** -0.05 (95% CI -0.47 to 0.34), max drawdown -5.7%
 
 ### `sell_in_may_sectors`
 - **Rule:** Nov-Apr long cyclical (XLY,XLI,XLB,XLK) / short defensive (XLP,XLU,XLV) sectors
@@ -416,7 +416,7 @@
 - **Rationale:** Cyclical-minus-defensive sector spread in winter months.
 - **Universe / data:** SPDR sectors.
 - **Failure modes:** Anomaly decay.
-- **Full walk-forward Sharpe:** 0.17 (95% CI -0.25 to 0.57), max drawdown -37.2%
+- **Full walk-forward Sharpe:** 0.18 (95% CI -0.23 to 0.58), max drawdown -37.2%
 
 ### `santa_claus`
 - **Rule:** Long SPY over the last 5 trading days of December and first 2 of January
@@ -424,7 +424,7 @@
 - **Rationale:** Year-end rally over 7 trading days.
 - **Universe / data:** SPY.
 - **Failure modes:** Few observations per year.
-- **Full walk-forward Sharpe:** 0.19 (95% CI -0.18 to 0.53), max drawdown -3.5%
+- **Full walk-forward Sharpe:** 0.20 (95% CI -0.22 to 0.52), max drawdown -3.5%
 
 ## crypto
 
@@ -434,7 +434,7 @@
 - **Rationale:** Retail-driven markets show strong time-series momentum.
 - **Universe / data:** BTC and ETH, 252-day trend, volatility-scaled.
 - **Failure modes:** Short, extreme history; survivorship in the choice of coins.
-- **Full walk-forward Sharpe:** 0.95 (95% CI 0.35 to 1.51), max drawdown -13.5%
+- **Full walk-forward Sharpe:** 0.94 (95% CI 0.34 to 1.50), max drawdown -13.5%
 
 ### `crypto_xs`
 - **Rule:** Cross-sectional crypto momentum (28d, long 2 / short 2, weekly)
@@ -442,7 +442,7 @@
 - **Rationale:** Cross-sectional crypto momentum (28d, long 2 / short 2, weekly)
 - **Universe / data:** ETF universe
 - **Failure modes:** See research log.
-- **Full walk-forward Sharpe:** -0.20 (95% CI -0.89 to 0.47), max drawdown -34.4%
+- **Full walk-forward Sharpe:** -0.06 (95% CI -0.79 to 0.55), max drawdown -31.4%
 
 ## relative value
 
@@ -460,7 +460,7 @@
 - **Rationale:** Short-term cross-asset reversal (weekly, within class)
 - **Universe / data:** ETF universe
 - **Failure modes:** See research log.
-- **Full walk-forward Sharpe:** -0.95 (95% CI -1.37 to -0.57), max drawdown -88.7%
+- **Full walk-forward Sharpe:** -0.92 (95% CI -1.34 to -0.55), max drawdown -87.9%
 
 ### `sector_pairs`
 - **Rule:** Mean reversion on 5 fixed sector pairs (z>2 entry, exit at 0), weekly
@@ -468,7 +468,7 @@
 - **Rationale:** Five economically paired sector ETFs mean-revert in relative price.
 - **Universe / data:** SPDR sectors.
 - **Failure modes:** Structural breaks.
-- **Full walk-forward Sharpe:** 0.20 (95% CI -0.14 to 0.57), max drawdown -17.9%
+- **Full walk-forward Sharpe:** 0.21 (95% CI -0.15 to 0.59), max drawdown -18.6%
 
 ## macro
 
@@ -478,7 +478,7 @@
 - **Rationale:** Gold long when real yields are falling (63d change in 10y TIPS yield < 0), weekly
 - **Universe / data:** ETF universe
 - **Failure modes:** See research log.
-- **Full walk-forward Sharpe:** 0.26 (95% CI -0.18 to 0.68), max drawdown -23.1%
+- **Full walk-forward Sharpe:** 0.26 (95% CI -0.19 to 0.68), max drawdown -23.1%
 
 ### `credit_trend`
 - **Rule:** Credit timing: long HYG / short IEF (duration hedge) when HYG > 10m SMA, monthly
@@ -486,7 +486,7 @@
 - **Rationale:** Credit timing: long HYG / short IEF (duration hedge) when HYG > 10m SMA, monthly
 - **Universe / data:** ETF universe
 - **Failure modes:** See research log.
-- **Full walk-forward Sharpe:** 0.23 (95% CI -0.29 to 0.80), max drawdown -14.4%
+- **Full walk-forward Sharpe:** 0.22 (95% CI -0.29 to 0.79), max drawdown -14.4%
 
 ### `yc_equity_timing`
 - **Rule:** SPY unless the 10y-3m Treasury curve is inverted, then IEF (monthly)

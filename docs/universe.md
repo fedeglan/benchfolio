@@ -93,4 +93,4 @@ Free daily data only (yfinance adjusted closes, FRED, CBOE VIX/VIX3M). Nothing i
 | ETH-USD | crypto | 2017-11-09 |
 | XRP-USD | crypto | 2017-11-09 |
 
-Last bar: 2026-12-15. Survivorship: the ETFs listed are those alive today; funds closed earlier are absent.
+Last bar: 2026-12-14. Survivorship: the ETFs listed are those alive today; funds closed earlier are absent.

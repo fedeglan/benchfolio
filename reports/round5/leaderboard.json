@@ -708,10 +708,11 @@
   "vol_class_net_max": 0.25,
   "crypto_class_net_max": 0.25
  },
- "qualifiers": [
+ "qualifiers": [],
+ "qualifiers_without_sign_condition": [
   "CVAR"
  ],
- "flagship": "CVAR",
+ "flagship": "ERC",
  "subperiods": {
   "2004-01-30 to 2009-01-29": {
    "EW": 0.5506939502119703,

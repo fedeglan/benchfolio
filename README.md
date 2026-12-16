@@ -25,59 +25,59 @@ Python API: `Strategy`, `Combiner`, `register_strategy`, `register_combiner`, `B
 
 ## Result, stated plainly
 
-**One walk-forward, 2004-01-30 to 2026-12-15 (274 months, from the first month with at least 20 strategies having 36 months of history).**
-No combiner beats 1/N with statistical significance. The best Sharpe is E2E at 0.67 against 0.63 for 1/N (paired-bootstrap p = 0.65);
-4 combiners differ significantly from 1/N (p < 0.10), all of them for the worse (HRP, CVAR, MDP, HMM). The Deflated Sharpe of the combiner family (49 trials, variance of that family) is at most 0.80 for any combiner.
+**One walk-forward, 2004-01-30 to 2026-12-14 (274 months, from the first month with at least 20 strategies having 36 months of history).**
+No combiner beats 1/N with statistical significance. The best Sharpe is E2E at 0.68 against 0.64 for 1/N (paired-bootstrap p = 0.62);
+4 combiners differ significantly from 1/N (p < 0.10), all of them for the worse (HRP, CVAR, MDP, HMM). The Deflated Sharpe of the combiner family (49 trials, variance of that family) is at most 0.82 for any combiner.
 The Model Confidence Set at 90%, run on volatility-matched returns so that leverage is not rewarded, keeps 16 of 16 combiners; on raw returns it would keep 14. 35 of 59 strategies have a positive net Sharpe on their own;
-the three best are `crypto_trend` (0.95), `paa` (0.81), `permanent_portfolio` (0.75).
-The catalogue is not as diversified as its size suggests: the effective number of bets of the 1/N portfolio is 2.14 (Meucci entropy of principal-component risk shares, [docs/stats.md](docs/stats.md)) and the equal-weight catalogue has
-2.1 effective bets for 59 strategies.
-The flagship, chosen by a rule committed before the run it governs (local git timestamps, not externally verified) (default ERC; switch only if score >= ERC + 0.10 and paired p < 0.10 versus ERC; score = Sharpe - 0.02 x turnover),
-is **ERC**. No combiner met the switch condition, so the default stands; it is not claimed to beat 1/N (p = 0.20).
+the three best are `crypto_trend` (0.94), `paa` (0.80), `permanent_portfolio` (0.75).
+Diversification of the 1/N book (time-averaged weights, shrunk covariance of strategy returns, [docs/stats.md](docs/stats.md)): average pairwise correlation 0.08,
+diversification ratio 2.99 (weighted average volatility over portfolio volatility), effective number of bets 43.53 by minimum torsion
+(Meucci-Santangelo-Deguest 2015), out of 59 strategies. Equal capital is not equal risk: ERC spreads risk more evenly, with 39.18 effective bets.
+The flagship follows a rule committed before the run it governs (local git timestamps, not externally verified): default ERC; switch only if score >= ERC + 0.10 and paired p < 0.10 versus ERC and the Sharpe difference is positive (score = Sharpe - 0.02 x turnover). The sign condition was added after seeing a run in which the literal rule picked a combiner significantly worse than ERC (see `protocols/round5/AMENDMENT.md`, item 14). The flagship is
+**ERC**. No combiner met the switch condition, so the default stands; without the sign condition CVAR would have qualified while having a lower Sharpe than ERC; it is not claimed to beat 1/N (p = 0.23).
 
 Top five by net Sharpe (full table below):
 
-| Combiner | Sharpe | p vs 1/N | DSR | MCS p |
-|---|---|---|---|---|
-| E2E | 0.67 | 0.65 | 0.80 | 1.00 |
-| LW_MV | 0.64 | 0.89 | 0.76 | 0.97 |
-| DRO | 0.63 | 0.95 | 0.74 | 0.97 |
-| EW | 0.63 | - | 0.74 | 0.97 |
-| MV | 0.62 | 0.90 | 0.72 | 0.97 |
+| Combiner | Sharpe | p vs 1/N | DSR | MCS p | Realised ann. vol |
+|---|---|---|---|---|---|
+| E2E | 0.68 | 0.62 | 0.82 | 1.00 | 9.2% |
+| EW | 0.64 | - | 0.76 | 0.97 | 8.9% |
+| DRO | 0.63 | 0.96 | 0.75 | 0.97 | 8.9% |
+| MV | 0.63 | 0.97 | 0.75 | 0.97 | 8.9% |
+| LW_MV | 0.63 | 0.93 | 0.74 | 0.97 | 8.4% |
 
 ### Full combiner table
 
-| Combiner | Sharpe (95% CI) | p vs 1/N | DSR (N=49) | MCS p | In 90% MCS | Ann. vol | Return @10% vol | Max DD @10% vol | Turnover @10% vol | Cost drag @10% vol | Sharpe at 2x cost |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| E2E | 0.67 (0.33 to 1.05) | 0.65 | 0.80 | 1.00 | yes | 9.2% | 6.4% | -21.8% | 45.2 | 2.20% | 0.49 |
-| LW_MV | 0.64 (0.26 to 1.05) | 0.89 | 0.76 | 0.97 | yes | 8.4% | 6.1% | -28.8% | 22.0 | 0.99% | 0.56 |
-| DRO | 0.63 (0.25 to 1.03) | 0.95 | 0.74 | 0.97 | yes | 8.9% | 6.0% | -28.8% | 26.2 | 1.32% | 0.53 |
-| EW | 0.63 (0.26 to 1.01) | - | 0.74 | 0.97 | yes | 8.9% | 5.9% | -23.9% | 39.2 | 1.94% | 0.48 |
-| MV | 0.62 (0.23 to 1.03) | 0.90 | 0.72 | 0.97 | yes | 8.8% | 5.8% | -30.6% | 20.8 | 1.12% | 0.53 |
-| IV | 0.60 (0.24 to 0.97) | 0.54 | 0.70 | 0.97 | yes | 8.8% | 5.7% | -20.1% | 48.7 | 2.35% | 0.43 |
-| NCO | 0.57 (0.20 to 0.95) | 0.23 | 0.65 | 0.92 | yes | 8.8% | 5.3% | -25.0% | 48.2 | 2.41% | 0.38 |
-| BL | 0.57 (0.19 to 0.95) | 0.65 | 0.64 | 0.97 | yes | 8.0% | 5.3% | -20.0% | 18.6 | 0.87% | 0.50 |
-| GBM | 0.54 (0.21 to 0.88) | 0.37 | 0.60 | 0.92 | yes | 8.9% | 5.0% | -16.7% | 61.0 | 2.96% | 0.32 |
-| ERC | 0.50 (0.13 to 0.87) | 0.20 | 0.51 | 0.65 | yes | 8.0% | 4.6% | -21.3% | 69.6 | 3.48% | 0.24 |
-| ONS | 0.50 (0.12 to 0.90) | 0.29 | 0.51 | 0.65 | yes | 8.9% | 4.5% | -32.5% | 20.1 | 0.91% | 0.42 |
-| EG | 0.46 (0.10 to 0.82) | 0.19 | 0.44 | 0.65 | yes | 9.4% | 4.2% | -24.6% | 30.5 | 1.38% | 0.35 |
-| HMM | 0.41 (0.04 to 0.77) | 0.08 | 0.35 | 0.65 | yes | 8.4% | 3.7% | -23.9% | 66.8 | 3.33% | 0.17 |
-| HRP | 0.26 (-0.13 to 0.64) | 0.06 | 0.14 | 0.39 | yes | 6.1% | 2.2% | -30.1% | 84.4 | 4.18% | -0.03 |
-| MDP | 0.20 (-0.23 to 0.61) | 0.03 | 0.08 | 0.31 | yes | 6.8% | 1.5% | -33.8% | 75.6 | 4.01% | -0.06 |
-| CVAR | 0.14 (-0.27 to 0.55) | 0.02 | 0.05 | 0.29 | yes | 8.2% | 0.9% | -32.0% | 48.0 | 2.53% | -0.02 |
+| Combiner | Sharpe (95% CI) | p vs 1/N | DSR (N=49) | MCS p | In 90% MCS | Ann. vol | Return @10% vol | Max DD @10% vol | Turnover @10% vol (x NAV/yr) | Cost drag @10% vol | Eff. bets | Div. ratio | Sharpe at 2x cost |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E2E | 0.68 (0.34 to 1.06) | 0.62 | 0.82 | 1.00 | yes | 9.2% | 6.5% | -22.1% | 45.4 | 2.22% | 43.2 | 3.0 | 0.50 |
+| EW | 0.64 (0.27 to 1.02) | - | 0.76 | 0.97 | yes | 8.9% | 6.0% | -23.6% | 39.5 | 1.95% | 43.5 | 3.0 | 0.48 |
+| DRO | 0.63 (0.26 to 1.03) | 0.96 | 0.75 | 0.97 | yes | 8.9% | 6.0% | -29.0% | 26.5 | 1.37% | 37.4 | 2.6 | 0.52 |
+| MV | 0.63 (0.24 to 1.04) | 0.97 | 0.75 | 0.97 | yes | 8.9% | 6.0% | -30.0% | 21.3 | 1.26% | 31.1 | 2.2 | 0.53 |
+| LW_MV | 0.63 (0.25 to 1.04) | 0.93 | 0.74 | 0.97 | yes | 8.4% | 5.9% | -29.9% | 22.2 | 1.06% | 28.9 | 2.2 | 0.54 |
+| IV | 0.61 (0.26 to 0.98) | 0.57 | 0.73 | 0.97 | yes | 8.8% | 5.8% | -19.7% | 49.2 | 2.37% | 47.7 | 3.3 | 0.43 |
+| NCO | 0.60 (0.24 to 0.98) | 0.40 | 0.71 | 0.97 | yes | 8.9% | 5.7% | -24.1% | 47.5 | 2.36% | 46.6 | 3.2 | 0.41 |
+| BL | 0.59 (0.22 to 0.98) | 0.73 | 0.69 | 0.97 | yes | 8.0% | 5.5% | -20.0% | 18.8 | 0.87% | 31.3 | 2.2 | 0.52 |
+| GBM | 0.58 (0.25 to 0.92) | 0.56 | 0.68 | 0.97 | yes | 8.8% | 5.5% | -14.2% | 60.2 | 2.91% | 49.5 | 3.7 | 0.36 |
+| ERC | 0.51 (0.14 to 0.87) | 0.23 | 0.54 | 0.82 | yes | 8.0% | 4.7% | -20.7% | 69.1 | 3.44% | 39.2 | 4.0 | 0.25 |
+| ONS | 0.50 (0.12 to 0.90) | 0.29 | 0.53 | 0.78 | yes | 8.9% | 4.6% | -32.3% | 20.0 | 0.91% | 22.1 | 1.8 | 0.43 |
+| EG | 0.47 (0.11 to 0.83) | 0.18 | 0.47 | 0.78 | yes | 9.5% | 4.3% | -25.3% | 29.8 | 1.36% | 16.5 | 1.7 | 0.36 |
+| HMM | 0.42 (0.06 to 0.78) | 0.09 | 0.38 | 0.70 | yes | 8.4% | 3.8% | -23.5% | 66.4 | 3.29% | 34.3 | 3.9 | 0.18 |
+| HRP | 0.26 (-0.15 to 0.65) | 0.06 | 0.14 | 0.41 | yes | 6.0% | 2.1% | -30.1% | 84.5 | 4.15% | 35.5 | 4.1 | -0.03 |
+| CVAR | 0.22 (-0.21 to 0.63) | 0.04 | 0.10 | 0.41 | yes | 7.9% | 1.7% | -35.1% | 47.7 | 2.53% | 22.7 | 3.8 | 0.06 |
+| MDP | 0.21 (-0.22 to 0.62) | 0.04 | 0.10 | 0.36 | yes | 6.7% | 1.7% | -32.5% | 75.1 | 3.96% | 21.3 | 3.9 | -0.04 |
 
 ### Robustness by subperiod (descriptive)
 
-The same walk-forward, cut into 5-year blocks and a recent-period block (2023+). Nothing is re-fitted per block and no block is used to choose anything.
+The same walk-forward, cut into consecutive non-overlapping 5-year blocks from its first date (the last block is the remainder); each label is the first and last date in the block. Nothing is re-fitted per block and no block is used to choose anything.
 
 | Period | EW | ERC | E2E | median strategy |
 |---|---|---|---|---|
-| 2004-2009 | 0.52 | 0.43 | 0.52 | 0.04 |
-| 2009-2014 | 1.25 | 1.18 | 1.17 | 0.38 |
-| 2014-2019 | 0.51 | 0.21 | 0.71 | 0.15 |
-| 2019-2024 | 0.53 | 0.42 | 0.50 | 0.18 |
-| 2024-2026 | 0.25 | 0.10 | 0.41 | 0.05 |
-| recent 2023+ | 0.01 | -0.34 | 0.21 | 0.04 |
+| 2004-01-30 to 2009-01-29 | 0.55 | 0.41 | 0.55 | 0.03 |
+| 2009-01-30 to 2014-01-29 | 1.25 | 1.20 | 1.17 | 0.37 |
+| 2014-01-30 to 2019-01-29 | 0.51 | 0.22 | 0.71 | 0.15 |
+| 2019-01-30 to 2024-01-29 | 0.53 | 0.43 | 0.51 | 0.22 |
+| 2024-01-30 to 2026-12-14 | 0.26 | 0.14 | 0.43 | 0.05 |
 
 ## Design
 
