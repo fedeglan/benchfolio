@@ -1,0 +1,5 @@
+decision_date,ticker,weight
+2026-12-14,FXA,0.5
+2026-12-14,FXB,0.5
+2026-12-14,FXE,-0.5
+2026-12-14,FXF,-0.5

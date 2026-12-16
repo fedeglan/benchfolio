@@ -1,0 +1,5 @@
+decision_date,sleeve,ticker,weight
+2026-12-14,fx_mom,FXA,0.5
+2026-12-14,fx_mom,FXB,0.5
+2026-12-14,fx_mom,FXE,-0.5
+2026-12-14,fx_mom,FXF,-0.5

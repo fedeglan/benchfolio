@@ -1,0 +1,22 @@
+{
+ "inception_date": "2026-12-14",
+ "inception_nav": 100.0,
+ "sleeves": [
+  "factor_mom"
+ ],
+ "allocator": "SOLO",
+ "limits": {
+  "vol_target": 0.1,
+  "scale_min": 0.25,
+  "scale_max": 6.0,
+  "gross_max": 5.0,
+  "net_min": -0.5,
+  "net_max": 1.5,
+  "asset_max": 0.5,
+  "class_net_max": 1.0,
+  "vol_class_net_max": 0.25,
+  "crypto_class_net_max": 0.25
+ },
+ "nav_basis": "excess of cash (same as the backtest)",
+ "note": "Paper trading proof of concept. Backtest history ends at inception; live rows start the next trading day."
+}

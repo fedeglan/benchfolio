@@ -1,7 +1,7 @@
 {
  "label": "Proof of concept: paper trading, no capital, not investment advice",
- "status": "paper tracker ready; the record starts on the first scheduled run (no live rows yet)",
- "live_record_start": null,
+ "status": "paper tracker running; the live record starts on 2026-12-14 and counts from each ledger's inception_date",
+ "live_record_start": "2026-12-14",
  "walk_forward_window": [
   "2004-01-30",
   "2026-12-14"
@@ -31,7 +31,12 @@
     "turnover": 32.39917372135172
    },
    "live": {
-    "status": "not started"
+    "inception_date": "2026-12-14",
+    "last_date": "2026-12-14",
+    "n_trading_days": 0,
+    "nav": 100.0,
+    "total_return": 0.0,
+    "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
   {
@@ -52,7 +57,12 @@
     "turnover": 12.042207559349583
    },
    "live": {
-    "status": "not started"
+    "inception_date": "2026-12-14",
+    "last_date": "2026-12-14",
+    "n_trading_days": 0,
+    "nav": 100.0,
+    "total_return": 0.0,
+    "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
   {
@@ -73,7 +83,12 @@
     "turnover": 4.108700103034802
    },
    "live": {
-    "status": "not started"
+    "inception_date": "2026-12-14",
+    "last_date": "2026-12-14",
+    "n_trading_days": 0,
+    "nav": 100.0,
+    "total_return": 0.0,
+    "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
   {
@@ -94,7 +109,12 @@
     "turnover": 4.156946981140487
    },
    "live": {
-    "status": "not started"
+    "inception_date": "2026-12-14",
+    "last_date": "2026-12-14",
+    "n_trading_days": 0,
+    "nav": 100.0,
+    "total_return": 0.0,
+    "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
   {
@@ -115,7 +135,12 @@
     "turnover": 4.622518531358907
    },
    "live": {
-    "status": "not started"
+    "inception_date": "2026-12-14",
+    "last_date": "2026-12-14",
+    "n_trading_days": 0,
+    "nav": 100.0,
+    "total_return": 0.0,
+    "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
   {
@@ -136,7 +161,12 @@
     "turnover": 1.3973265265368813
    },
    "live": {
-    "status": "not started"
+    "inception_date": "2026-12-14",
+    "last_date": "2026-12-14",
+    "n_trading_days": 0,
+    "nav": 100.0,
+    "total_return": 0.0,
+    "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
   {
@@ -157,7 +187,12 @@
     "turnover": 3.089368776223649
    },
    "live": {
-    "status": "not started"
+    "inception_date": "2026-12-14",
+    "last_date": "2026-12-14",
+    "n_trading_days": 0,
+    "nav": 100.0,
+    "total_return": 0.0,
+    "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
   {
@@ -178,7 +213,12 @@
     "turnover": 4.305771665973251
    },
    "live": {
-    "status": "not started"
+    "inception_date": "2026-12-14",
+    "last_date": "2026-12-14",
+    "n_trading_days": 0,
+    "nav": 100.0,
+    "total_return": 0.0,
+    "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
   {
@@ -199,7 +239,12 @@
     "turnover": 4.225776731741215
    },
    "live": {
-    "status": "not started"
+    "inception_date": "2026-12-14",
+    "last_date": "2026-12-14",
+    "n_trading_days": 0,
+    "nav": 100.0,
+    "total_return": 0.0,
+    "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
   {
@@ -220,7 +265,12 @@
     "turnover": 0.4676571617904246
    },
    "live": {
-    "status": "not started"
+    "inception_date": "2026-12-14",
+    "last_date": "2026-12-14",
+    "n_trading_days": 0,
+    "nav": 100.0,
+    "total_return": 0.0,
+    "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
   {
@@ -241,7 +291,12 @@
     "turnover": 1.7341953604295832
    },
    "live": {
-    "status": "not started"
+    "inception_date": "2026-12-14",
+    "last_date": "2026-12-14",
+    "n_trading_days": 0,
+    "nav": 100.0,
+    "total_return": 0.0,
+    "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
   {
@@ -262,7 +317,12 @@
     "turnover": 4.217364696079353
    },
    "live": {
-    "status": "not started"
+    "inception_date": "2026-12-14",
+    "last_date": "2026-12-14",
+    "n_trading_days": 0,
+    "nav": 100.0,
+    "total_return": 0.0,
+    "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
   {
@@ -283,7 +343,12 @@
     "turnover": 12.076582407491358
    },
    "live": {
-    "status": "not started"
+    "inception_date": "2026-12-14",
+    "last_date": "2026-12-14",
+    "n_trading_days": 0,
+    "nav": 100.0,
+    "total_return": 0.0,
+    "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
   {
@@ -304,7 +369,12 @@
     "turnover": 1.493339063906403
    },
    "live": {
-    "status": "not started"
+    "inception_date": "2026-12-14",
+    "last_date": "2026-12-14",
+    "n_trading_days": 0,
+    "nav": 100.0,
+    "total_return": 0.0,
+    "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
   {
@@ -325,7 +395,12 @@
     "turnover": 15.64493469744254
    },
    "live": {
-    "status": "not started"
+    "inception_date": "2026-12-14",
+    "last_date": "2026-12-14",
+    "n_trading_days": 0,
+    "nav": 100.0,
+    "total_return": 0.0,
+    "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
   {
@@ -346,7 +421,12 @@
     "turnover": 1.5869191969553087
    },
    "live": {
-    "status": "not started"
+    "inception_date": "2026-12-14",
+    "last_date": "2026-12-14",
+    "n_trading_days": 0,
+    "nav": 100.0,
+    "total_return": 0.0,
+    "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
   {
@@ -367,7 +447,12 @@
     "turnover": 3.4597908321625153
    },
    "live": {
-    "status": "not started"
+    "inception_date": "2026-12-14",
+    "last_date": "2026-12-14",
+    "n_trading_days": 0,
+    "nav": 100.0,
+    "total_return": 0.0,
+    "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
   {
@@ -388,7 +473,12 @@
     "turnover": 0.4178335546094896
    },
    "live": {
-    "status": "not started"
+    "inception_date": "2026-12-14",
+    "last_date": "2026-12-14",
+    "n_trading_days": 0,
+    "nav": 100.0,
+    "total_return": 0.0,
+    "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
   {
@@ -409,7 +499,12 @@
     "turnover": 3.3587100776285816
    },
    "live": {
-    "status": "not started"
+    "inception_date": "2026-12-14",
+    "last_date": "2026-12-14",
+    "n_trading_days": 0,
+    "nav": 100.0,
+    "total_return": 0.0,
+    "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
   {
@@ -430,7 +525,12 @@
     "turnover": 5.176877725550741
    },
    "live": {
-    "status": "not started"
+    "inception_date": "2026-12-14",
+    "last_date": "2026-12-14",
+    "n_trading_days": 0,
+    "nav": 100.0,
+    "total_return": 0.0,
+    "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
   {
@@ -451,7 +551,12 @@
     "turnover": 1.5687212733916445
    },
    "live": {
-    "status": "not started"
+    "inception_date": "2026-12-14",
+    "last_date": "2026-12-14",
+    "n_trading_days": 0,
+    "nav": 100.0,
+    "total_return": 0.0,
+    "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
   {
@@ -472,7 +577,12 @@
     "turnover": 17.421496982889515
    },
    "live": {
-    "status": "not started"
+    "inception_date": "2026-12-14",
+    "last_date": "2026-12-14",
+    "n_trading_days": 0,
+    "nav": 100.0,
+    "total_return": 0.0,
+    "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
   {
@@ -493,7 +603,12 @@
     "turnover": 200.6822100660436
    },
    "live": {
-    "status": "not started"
+    "inception_date": "2026-12-14",
+    "last_date": "2026-12-14",
+    "n_trading_days": 0,
+    "nav": 100.0,
+    "total_return": 0.0,
+    "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
   {
@@ -514,7 +629,12 @@
     "turnover": 10.872054325581722
    },
    "live": {
-    "status": "not started"
+    "inception_date": "2026-12-14",
+    "last_date": "2026-12-14",
+    "n_trading_days": 0,
+    "nav": 100.0,
+    "total_return": 0.0,
+    "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
   {
@@ -535,7 +655,12 @@
     "turnover": 6.901925080438243
    },
    "live": {
-    "status": "not started"
+    "inception_date": "2026-12-14",
+    "last_date": "2026-12-14",
+    "n_trading_days": 0,
+    "nav": 100.0,
+    "total_return": 0.0,
+    "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
   {
@@ -556,7 +681,12 @@
     "turnover": 8.98888034073297
    },
    "live": {
-    "status": "not started"
+    "inception_date": "2026-12-14",
+    "last_date": "2026-12-14",
+    "n_trading_days": 0,
+    "nav": 100.0,
+    "total_return": 0.0,
+    "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
   {
@@ -577,7 +707,12 @@
     "turnover": 5.484463683322423
    },
    "live": {
-    "status": "not started"
+    "inception_date": "2026-12-14",
+    "last_date": "2026-12-14",
+    "n_trading_days": 0,
+    "nav": 100.0,
+    "total_return": 0.0,
+    "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
   {
@@ -598,7 +733,12 @@
     "turnover": 10.16439444345992
    },
    "live": {
-    "status": "not started"
+    "inception_date": "2026-12-14",
+    "last_date": "2026-12-14",
+    "n_trading_days": 0,
+    "nav": 100.0,
+    "total_return": 0.0,
+    "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
   {
@@ -619,7 +759,12 @@
     "turnover": 15.806865337621472
    },
    "live": {
-    "status": "not started"
+    "inception_date": "2026-12-14",
+    "last_date": "2026-12-14",
+    "n_trading_days": 0,
+    "nav": 100.0,
+    "total_return": 0.0,
+    "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
   {
@@ -640,7 +785,12 @@
     "turnover": 14.044667234714561
    },
    "live": {
-    "status": "not started"
+    "inception_date": "2026-12-14",
+    "last_date": "2026-12-14",
+    "n_trading_days": 0,
+    "nav": 100.0,
+    "total_return": 0.0,
+    "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
   {
@@ -661,7 +811,12 @@
     "turnover": 38.67453336800496
    },
    "live": {
-    "status": "not started"
+    "inception_date": "2026-12-14",
+    "last_date": "2026-12-14",
+    "n_trading_days": 0,
+    "nav": 100.0,
+    "total_return": 0.0,
+    "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
   {
@@ -682,7 +837,12 @@
     "turnover": 13.245697023382775
    },
    "live": {
-    "status": "not started"
+    "inception_date": "2026-12-14",
+    "last_date": "2026-12-14",
+    "n_trading_days": 0,
+    "nav": 100.0,
+    "total_return": 0.0,
+    "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
   {
@@ -703,7 +863,12 @@
     "turnover": 15.19766416424498
    },
    "live": {
-    "status": "not started"
+    "inception_date": "2026-12-14",
+    "last_date": "2026-12-14",
+    "n_trading_days": 0,
+    "nav": 100.0,
+    "total_return": 0.0,
+    "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
   {
@@ -724,7 +889,12 @@
     "turnover": 13.849047063020109
    },
    "live": {
-    "status": "not started"
+    "inception_date": "2026-12-14",
+    "last_date": "2026-12-14",
+    "n_trading_days": 0,
+    "nav": 100.0,
+    "total_return": 0.0,
+    "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
   {
@@ -745,7 +915,12 @@
     "turnover": 12.092807554934
    },
    "live": {
-    "status": "not started"
+    "inception_date": "2026-12-14",
+    "last_date": "2026-12-14",
+    "n_trading_days": 0,
+    "nav": 100.0,
+    "total_return": 0.0,
+    "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
   {
@@ -766,7 +941,12 @@
     "turnover": 15.638304229321577
    },
    "live": {
-    "status": "not started"
+    "inception_date": "2026-12-14",
+    "last_date": "2026-12-14",
+    "n_trading_days": 0,
+    "nav": 100.0,
+    "total_return": 0.0,
+    "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
   {
@@ -787,7 +967,12 @@
     "turnover": 10.651779071643304
    },
    "live": {
-    "status": "not started"
+    "inception_date": "2026-12-14",
+    "last_date": "2026-12-14",
+    "n_trading_days": 0,
+    "nav": 100.0,
+    "total_return": 0.0,
+    "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
   {
@@ -808,7 +993,12 @@
     "turnover": 8.544336486449266
    },
    "live": {
-    "status": "not started"
+    "inception_date": "2026-12-14",
+    "last_date": "2026-12-14",
+    "n_trading_days": 0,
+    "nav": 100.0,
+    "total_return": 0.0,
+    "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
   {
@@ -829,7 +1019,12 @@
     "turnover": 7.052416287747908
    },
    "live": {
-    "status": "not started"
+    "inception_date": "2026-12-14",
+    "last_date": "2026-12-14",
+    "n_trading_days": 0,
+    "nav": 100.0,
+    "total_return": 0.0,
+    "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
   {
@@ -850,7 +1045,12 @@
     "turnover": 3.197247921048586
    },
    "live": {
-    "status": "not started"
+    "inception_date": "2026-12-14",
+    "last_date": "2026-12-14",
+    "n_trading_days": 0,
+    "nav": 100.0,
+    "total_return": 0.0,
+    "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
   {
@@ -871,7 +1071,12 @@
     "turnover": 9.268073449965716
    },
    "live": {
-    "status": "not started"
+    "inception_date": "2026-12-14",
+    "last_date": "2026-12-14",
+    "n_trading_days": 0,
+    "nav": 100.0,
+    "total_return": 0.0,
+    "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
   {
@@ -892,7 +1097,12 @@
     "turnover": 1.7033842248418851
    },
    "live": {
-    "status": "not started"
+    "inception_date": "2026-12-14",
+    "last_date": "2026-12-14",
+    "n_trading_days": 0,
+    "nav": 100.0,
+    "total_return": 0.0,
+    "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
   {
@@ -913,7 +1123,12 @@
     "turnover": 6.76180223251884
    },
    "live": {
-    "status": "not started"
+    "inception_date": "2026-12-14",
+    "last_date": "2026-12-14",
+    "n_trading_days": 0,
+    "nav": 100.0,
+    "total_return": 0.0,
+    "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
   {
@@ -934,7 +1149,12 @@
     "turnover": 4.787368570232951
    },
    "live": {
-    "status": "not started"
+    "inception_date": "2026-12-14",
+    "last_date": "2026-12-14",
+    "n_trading_days": 0,
+    "nav": 100.0,
+    "total_return": 0.0,
+    "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
   {
@@ -955,7 +1175,12 @@
     "turnover": 0.5930327139401372
    },
    "live": {
-    "status": "not started"
+    "inception_date": "2026-12-14",
+    "last_date": "2026-12-14",
+    "n_trading_days": 0,
+    "nav": 100.0,
+    "total_return": 0.0,
+    "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
   {
@@ -976,7 +1201,12 @@
     "turnover": 2.3306113775318527
    },
    "live": {
-    "status": "not started"
+    "inception_date": "2026-12-14",
+    "last_date": "2026-12-14",
+    "n_trading_days": 0,
+    "nav": 100.0,
+    "total_return": 0.0,
+    "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
   {
@@ -997,7 +1227,12 @@
     "turnover": 1.0756816701508745
    },
    "live": {
-    "status": "not started"
+    "inception_date": "2026-12-14",
+    "last_date": "2026-12-14",
+    "n_trading_days": 0,
+    "nav": 100.0,
+    "total_return": 0.0,
+    "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
   {
@@ -1018,7 +1253,12 @@
     "turnover": 9.023074345472974
    },
    "live": {
-    "status": "not started"
+    "inception_date": "2026-12-14",
+    "last_date": "2026-12-14",
+    "n_trading_days": 0,
+    "nav": 100.0,
+    "total_return": 0.0,
+    "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
   {
@@ -1039,7 +1279,12 @@
     "turnover": 1.978287524519046
    },
    "live": {
-    "status": "not started"
+    "inception_date": "2026-12-14",
+    "last_date": "2026-12-14",
+    "n_trading_days": 0,
+    "nav": 100.0,
+    "total_return": 0.0,
+    "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
   {
@@ -1060,7 +1305,12 @@
     "turnover": 8.088174660802798
    },
    "live": {
-    "status": "not started"
+    "inception_date": "2026-12-14",
+    "last_date": "2026-12-14",
+    "n_trading_days": 0,
+    "nav": 100.0,
+    "total_return": 0.0,
+    "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
   {
@@ -1081,7 +1331,12 @@
     "turnover": 0.9665163022411979
    },
    "live": {
-    "status": "not started"
+    "inception_date": "2026-12-14",
+    "last_date": "2026-12-14",
+    "n_trading_days": 0,
+    "nav": 100.0,
+    "total_return": 0.0,
+    "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
   {
@@ -1102,7 +1357,12 @@
     "turnover": 5.214572359057547
    },
    "live": {
-    "status": "not started"
+    "inception_date": "2026-12-14",
+    "last_date": "2026-12-14",
+    "n_trading_days": 0,
+    "nav": 100.0,
+    "total_return": 0.0,
+    "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
   {
@@ -1123,7 +1383,12 @@
     "turnover": 11.51467837812986
    },
    "live": {
-    "status": "not started"
+    "inception_date": "2026-12-14",
+    "last_date": "2026-12-14",
+    "n_trading_days": 0,
+    "nav": 100.0,
+    "total_return": 0.0,
+    "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
   {
@@ -1144,7 +1409,12 @@
     "turnover": 6.929066406587891
    },
    "live": {
-    "status": "not started"
+    "inception_date": "2026-12-14",
+    "last_date": "2026-12-14",
+    "n_trading_days": 0,
+    "nav": 100.0,
+    "total_return": 0.0,
+    "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
   {
@@ -1165,7 +1435,12 @@
     "turnover": 1.2264961017818934
    },
    "live": {
-    "status": "not started"
+    "inception_date": "2026-12-14",
+    "last_date": "2026-12-14",
+    "n_trading_days": 0,
+    "nav": 100.0,
+    "total_return": 0.0,
+    "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
   {
@@ -1186,7 +1461,12 @@
     "turnover": 1.673664223396949
    },
    "live": {
-    "status": "not started"
+    "inception_date": "2026-12-14",
+    "last_date": "2026-12-14",
+    "n_trading_days": 0,
+    "nav": 100.0,
+    "total_return": 0.0,
+    "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
   {
@@ -1207,7 +1487,12 @@
     "turnover": 0.8195517475208398
    },
    "live": {
-    "status": "not started"
+    "inception_date": "2026-12-14",
+    "last_date": "2026-12-14",
+    "n_trading_days": 0,
+    "nav": 100.0,
+    "total_return": 0.0,
+    "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
   {
@@ -1228,7 +1513,12 @@
     "turnover": 11.649251441982738
    },
    "live": {
-    "status": "not started"
+    "inception_date": "2026-12-14",
+    "last_date": "2026-12-14",
+    "n_trading_days": 0,
+    "nav": 100.0,
+    "total_return": 0.0,
+    "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
   {
@@ -1249,7 +1539,12 @@
     "turnover": 0.9843028751575064
    },
    "live": {
-    "status": "not started"
+    "inception_date": "2026-12-14",
+    "last_date": "2026-12-14",
+    "n_trading_days": 0,
+    "nav": 100.0,
+    "total_return": 0.0,
+    "note": "fewer than 60 trading days: Sharpe not reported"
    }
   }
  ],
@@ -1272,7 +1567,12 @@
     "in_mcs90": true
    },
    "live": {
-    "status": "not started"
+    "inception_date": "2026-12-14",
+    "last_date": "2026-12-14",
+    "n_trading_days": 0,
+    "nav": 100.0,
+    "total_return": 0.0,
+    "note": "fewer than 60 trading days: Sharpe not reported"
    },
    "flagship": false
   },
@@ -1294,7 +1594,12 @@
     "in_mcs90": true
    },
    "live": {
-    "status": "not started"
+    "inception_date": "2026-12-14",
+    "last_date": "2026-12-14",
+    "n_trading_days": 0,
+    "nav": 100.0,
+    "total_return": 0.0,
+    "note": "fewer than 60 trading days: Sharpe not reported"
    },
    "flagship": false
   },
@@ -1316,7 +1621,12 @@
     "in_mcs90": true
    },
    "live": {
-    "status": "not started"
+    "inception_date": "2026-12-14",
+    "last_date": "2026-12-14",
+    "n_trading_days": 0,
+    "nav": 100.0,
+    "total_return": 0.0,
+    "note": "fewer than 60 trading days: Sharpe not reported"
    },
    "flagship": true
   },
@@ -1338,7 +1648,12 @@
     "in_mcs90": true
    },
    "live": {
-    "status": "not started"
+    "inception_date": "2026-12-14",
+    "last_date": "2026-12-14",
+    "n_trading_days": 0,
+    "nav": 100.0,
+    "total_return": 0.0,
+    "note": "fewer than 60 trading days: Sharpe not reported"
    },
    "flagship": false
   },
@@ -1360,7 +1675,12 @@
     "in_mcs90": true
    },
    "live": {
-    "status": "not started"
+    "inception_date": "2026-12-14",
+    "last_date": "2026-12-14",
+    "n_trading_days": 0,
+    "nav": 100.0,
+    "total_return": 0.0,
+    "note": "fewer than 60 trading days: Sharpe not reported"
    },
    "flagship": false
   },
@@ -1382,7 +1702,12 @@
     "in_mcs90": true
    },
    "live": {
-    "status": "not started"
+    "inception_date": "2026-12-14",
+    "last_date": "2026-12-14",
+    "n_trading_days": 0,
+    "nav": 100.0,
+    "total_return": 0.0,
+    "note": "fewer than 60 trading days: Sharpe not reported"
    },
    "flagship": false
   },
@@ -1404,7 +1729,12 @@
     "in_mcs90": true
    },
    "live": {
-    "status": "not started"
+    "inception_date": "2026-12-14",
+    "last_date": "2026-12-14",
+    "n_trading_days": 0,
+    "nav": 100.0,
+    "total_return": 0.0,
+    "note": "fewer than 60 trading days: Sharpe not reported"
    },
    "flagship": false
   },
@@ -1426,7 +1756,12 @@
     "in_mcs90": true
    },
    "live": {
-    "status": "not started"
+    "inception_date": "2026-12-14",
+    "last_date": "2026-12-14",
+    "n_trading_days": 0,
+    "nav": 100.0,
+    "total_return": 0.0,
+    "note": "fewer than 60 trading days: Sharpe not reported"
    },
    "flagship": false
   },
@@ -1448,7 +1783,12 @@
     "in_mcs90": true
    },
    "live": {
-    "status": "not started"
+    "inception_date": "2026-12-14",
+    "last_date": "2026-12-14",
+    "n_trading_days": 0,
+    "nav": 100.0,
+    "total_return": 0.0,
+    "note": "fewer than 60 trading days: Sharpe not reported"
    },
    "flagship": false
   },
@@ -1470,7 +1810,12 @@
     "in_mcs90": true
    },
    "live": {
-    "status": "not started"
+    "inception_date": "2026-12-14",
+    "last_date": "2026-12-14",
+    "n_trading_days": 0,
+    "nav": 100.0,
+    "total_return": 0.0,
+    "note": "fewer than 60 trading days: Sharpe not reported"
    },
    "flagship": false
   },
@@ -1492,7 +1837,12 @@
     "in_mcs90": true
    },
    "live": {
-    "status": "not started"
+    "inception_date": "2026-12-14",
+    "last_date": "2026-12-14",
+    "n_trading_days": 0,
+    "nav": 100.0,
+    "total_return": 0.0,
+    "note": "fewer than 60 trading days: Sharpe not reported"
    },
    "flagship": false
   },
@@ -1514,7 +1864,12 @@
     "in_mcs90": true
    },
    "live": {
-    "status": "not started"
+    "inception_date": "2026-12-14",
+    "last_date": "2026-12-14",
+    "n_trading_days": 0,
+    "nav": 100.0,
+    "total_return": 0.0,
+    "note": "fewer than 60 trading days: Sharpe not reported"
    },
    "flagship": false
   },
@@ -1536,7 +1891,12 @@
     "in_mcs90": true
    },
    "live": {
-    "status": "not started"
+    "inception_date": "2026-12-14",
+    "last_date": "2026-12-14",
+    "n_trading_days": 0,
+    "nav": 100.0,
+    "total_return": 0.0,
+    "note": "fewer than 60 trading days: Sharpe not reported"
    },
    "flagship": false
   },
@@ -1558,7 +1918,12 @@
     "in_mcs90": true
    },
    "live": {
-    "status": "not started"
+    "inception_date": "2026-12-14",
+    "last_date": "2026-12-14",
+    "n_trading_days": 0,
+    "nav": 100.0,
+    "total_return": 0.0,
+    "note": "fewer than 60 trading days: Sharpe not reported"
    },
    "flagship": false
   },
@@ -1580,7 +1945,12 @@
     "in_mcs90": true
    },
    "live": {
-    "status": "not started"
+    "inception_date": "2026-12-14",
+    "last_date": "2026-12-14",
+    "n_trading_days": 0,
+    "nav": 100.0,
+    "total_return": 0.0,
+    "note": "fewer than 60 trading days: Sharpe not reported"
    },
    "flagship": false
   },
@@ -1602,7 +1972,12 @@
     "in_mcs90": true
    },
    "live": {
-    "status": "not started"
+    "inception_date": "2026-12-14",
+    "last_date": "2026-12-14",
+    "n_trading_days": 0,
+    "nav": 100.0,
+    "total_return": 0.0,
+    "note": "fewer than 60 trading days: Sharpe not reported"
    },
    "flagship": false
   }
