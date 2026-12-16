@@ -114,7 +114,7 @@ Confidence intervals are Politis-Romano stationary bootstrap (mean block 4 month
 - Subperiod Sharpe (baseline / ML / 60/40): 2009-13 0.26 / 0.61 / 1.22; 2014-18 -0.11 / 0.10 / 0.99; 2019-23 0.56 / -0.28 / 0.60; 2024-26 -0.50 / 1.24 / 0.87. The ranking of
   the two strategies flips in three of four blocks; there is no stable edge.
 
-![Equity curves, drawdown and rolling Sharpe](results/figures/equity_curves.png)
+![Equity curves, drawdown and rolling Sharpe](../results/figures/equity_curves.png)
 
 ## 6. What ML added, and what it did not
 
@@ -133,7 +133,7 @@ Confidence intervals are Politis-Romano stationary bootstrap (mean block 4 month
 - In-fold tuning did not help: the 8 fixed configurations run end-to-end have annual Sharpes 0.26 to 0.41, better than the tuned path (0.20). With so little data, picking
   a configuration each year adds selection noise.
 
-![Feature importance](results/figures/feature_importance.png)
+![Feature importance](../results/figures/feature_importance.png)
 
 ## 7. Limitations
 

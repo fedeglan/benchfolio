@@ -1,6 +1,6 @@
 # Combiner cards (16)
 
-All combiners are walk-forward (past data only), share the same caps (max(15%, 1/n)), volatility target and cost model, and are pre-registered in `prereg/round4/combiners.json`. Every combiner counts as a trial in the Deflated Sharpe (N=43).
+All combiners are walk-forward (past data only), share the same caps (max(15%, 1/n)), volatility target and cost model, and are pre-registered in `prereg/round4/combiners.json` (unchanged in round 5). Every combiner counts as a trial in the Deflated Sharpe (N=95 with the catalogue).
 
 | Name | Method | Reference |
 |---|---|---|
