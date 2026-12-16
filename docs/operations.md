@@ -26,6 +26,13 @@ Ledger NAV is in excess of cash, the same basis as the backtest (`cash_ret` is l
 on a decision date the trade back to target is charged with the same costs as the engine. A test runs the ledger day by day against the backtest engine and
 requires identical returns, costs and turnover. The first ledger row is the inception date (NAV 100); no history is backfilled.
 
+## Atomic days and fetch stamps
+A day is committed in order: the detail ledgers first (each written to a temporary file, synced and renamed), `nav.csv` last. `nav` is the commit marker and
+carries `n_pos` and `n_pos_sleeves`; after writing, the job reads every ledger back and checks the row counts against it. If a run dies mid-day the next run
+removes rows dated after the last `nav` date (`recover`), and refuses to continue if `nav.csv` is lost while several days of detail exist.
+`benchfolio fetch` records the time just before each download in `data/fetch_log.json`. A bar is final once the exchange has closed (equities after 16:45 ET)
+or, for crypto, once the next UTC day has begun; incomplete bars are dropped by comparing against that fetch time, never against the time of loading.
+
 ## What is committed each day
 `track_record/strategies/<name>/` and `track_record/combiners/<name>/` (nav, positions, trades, decisions, sleeve P&L), `track_record/summary.json`,
 `track_record/run_log.csv` (UTC time, as-of date, status, rows, detail), `track_record/_manifest.json` and `reports/tearsheet.md`.
@@ -56,9 +63,18 @@ pytest -q tests/test_ops.py
 ```
 
 ## Cost and runtime
-A daily run recomputes every strategy and all 16 combiners on the full history (the combiners are walk-forward). Measured on a laptop, single process:
-about 24 minutes for the first run (initialises 75 ledgers) and about 33 minutes for a catch-up of five trading days. A run with nothing new finishes in
-about 4 seconds. The job timeout is 120 minutes. `benchfolio fetch` takes about 4 minutes.
+A daily run with a new bar recomputes every strategy's targets and every ledger's fund simulation on the full history, and the 16 combiners walk forward.
+Measured on a laptop, single process, **under heavy load from unrelated jobs** (load average about 60), so these are upper bounds:
+- cold start (empty ledgers, no cache, 75 ledgers initialised): 43 minutes;
+- next trading day with the combiner cache warm: 54 minutes (the cache was hit for all 16 combiners; its saving, about 8 minutes of walk-forward
+  on an idle machine, was below the load noise, so no speed-up is claimed beyond that);
+- a run with nothing new: 4 seconds; a stale or lagging provider is skipped in 4 seconds with a `skip` row;
+- `benchfolio fetch`: about 3 minutes.
+Profile of the cost on an idle machine: strategy targets about 100 s, combiner walk-forward about 8 minutes (GBM 105 s, E2E 63 s, HMM 46 s, the rest
+under a minute each), and about 10 s per ledger simulation. The combiner weights are cached in `.benchfolio_cache/` (exact key: combiner, seed, code and
+every input up to the last month-end, so a hit returns what a fresh run returns; a month-end or any revised input is a miss). The workflow restores `data/`
+and the cache with `actions/cache` and has a 180-minute timeout; hosted runners are usually slower than a laptop, so the margin on the old 120-minute limit
+was not demonstrated. It has not been timed on a hosted runner.
 
 Local end-to-end check (a temporary copy of the repository): `benchfolio daily --asof <earlier day>`, then `benchfolio daily` (appended 5 days x 75 ledgers),
 then `benchfolio verify` (410 ledger files verified) and `benchfolio daily` again (no-op, no rows). A missing-data day is covered by `tests/test_ops.py`.

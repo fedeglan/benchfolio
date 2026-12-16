@@ -130,21 +130,27 @@ def cov_scale(W: pd.DataFrame, rets: pd.DataFrame, target: float, gross_cap: flo
     """Scale each decision row to `target` ann. vol (covariance of trailing returns <= d, shrunk to
     its diagonal), then cap gross. Rows without enough history are zeroed."""
     out = W.astype(float) * 0.0
-    for d, w in W.iterrows():
-        w = w[w.abs() > 1e-12]
-        if w.empty:
+    out_v = out.to_numpy().copy()
+    col_pos = rets.columns.get_indexer(W.columns)                     # W's columns inside rets (row-independent)
+    ends = rets.index.searchsorted(W.index, side="right")             # rows with label <= d, as rets.loc[:d]
+    Wv = W.to_numpy(dtype=float)
+    for i in range(len(W)):
+        nz = np.flatnonzero(np.abs(Wv[i]) > 1e-12)
+        if nz.size == 0:
             continue
-        R = rets.loc[:d, w.index].tail(window)
+        end = int(ends[i])
+        R = rets.iloc[max(end - window, 0):end, col_pos[nz]]            # the same rows and columns as .loc[:d, names].tail(window)
         if R.notna().all(axis=1).sum() < min_obs:
             continue
+        w = Wv[i, nz]
         S = R.fillna(0.0).cov().to_numpy() * ANN
         S = (1 - shrink) * S + shrink * np.diag(np.diag(S))
-        pv = float(np.sqrt(max(w.to_numpy() @ S @ w.to_numpy(), 0.0)))
+        pv = float(np.sqrt(max(w @ S @ w, 0.0)))
         if pv <= 0:
             continue
-        k = min(target / pv, gross_cap / w.abs().sum())
-        out.loc[d, w.index] = w * k
-    return out
+        k = min(target / pv, gross_cap / np.abs(w).sum())
+        out_v[i, nz] = w * k
+    return pd.DataFrame(out_v, index=out.index, columns=out.columns)
 
 
 class Sleeve:
