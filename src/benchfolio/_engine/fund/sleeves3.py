@@ -17,7 +17,7 @@ def _have(mkt, cols):
 
 def _rows(d_list, build, cols):
     rows = {d: w for d in d_list if (w := build(d)) is not None}
-    return pd.DataFrame(rows).T.reindex(columns=cols) if rows else pd.DataFrame(columns=cols, dtype=float)
+    return pd.DataFrame(rows).T.reindex(columns=cols) if rows else pd.DataFrame(columns=cols, index=pd.DatetimeIndex([]), dtype=float)
 
 
 class DualMom(Sleeve):

@@ -48,7 +48,7 @@ def test_strategy_cards_match_strategies_json():
 
 
 # Built from fragments so that this file does not itself contain the words it forbids.
-_BANNED = [("contam", "inated"), ("hold", "out"), ("hold-", "out"), ("in-", "sample"), ("in_", "sample"), ("pre-", "regist"),
+_BANNED = [("contam", "inated"), ("hold", "out"), ("hold-", "out"), ("in-", "sample"), ("\\bin_", "sample"), ("pre-", "regist"),
            ("pre", "reg\\b"), ("/Us", "ers/"), ("mahal", "anobis"), ("d", "qi"), ("dob", "by"), ("av", "aq")]
 _BANNED_RE = re.compile("|".join("".join(f) for f in _BANNED), re.I)
 _BANNED_CASE = re.compile("\\b" + "PA" + "CE" + "\\b")          # the upper-case acronym only

@@ -17,6 +17,15 @@ does nothing until you push the repository and enable Actions. Proof of concept;
 5. `benchfolio report`: refreshes `track_record/summary.json` and `reports/tearsheet.md`;
 6. verify again, commit with a bot identity, `git pull --rebase`, push. The `concurrency` group prevents two runs overlapping.
 
+## Where files live
+Data (`data/`), results (`reports/`) and ledgers (`track_record/`) are resolved from, in order: the global `--root DIR` option (`benchfolio --root DIR daily`),
+the `BENCHFOLIO_HOME` environment variable, then the current directory. An installed (non-editable) package therefore works from any directory.
+
+## Ledger basis
+Ledger NAV is in excess of cash, the same basis as the backtest (`cash_ret` is logged for reference only). Held weights drift with prices between decisions;
+on a decision date the trade back to target is charged with the same costs as the engine. A test runs the ledger day by day against the backtest engine and
+requires identical returns, costs and turnover. The first ledger row is the inception date (NAV 100); no history is backfilled.
+
 ## What is committed each day
 `track_record/strategies/<name>/` and `track_record/combiners/<name>/` (nav, positions, trades, decisions, sleeve P&L), `track_record/summary.json`,
 `track_record/run_log.csv` (UTC time, as-of date, status, rows, detail), `track_record/_manifest.json` and `reports/tearsheet.md`.

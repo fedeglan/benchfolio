@@ -18,7 +18,7 @@ Scope: every registered strategy and combiner, checked by reading the code and b
 Nothing was found that uses full-sample information in a strategy or a combiner, so no weight or signal changed. What the audit does flag, as selection effects rather than look-ahead:
 
 1. **The flagship rule is applied to the same history it is reported on.** The rule was fixed before the run, but its result is not out of sample. The live ledgers are the only clean evidence.
-2. **The strategy set and universe were informed by rounds 1-4** (which strategies existed, which ETFs were available). The trial count in the Deflated Sharpe (95) is a partial correction.
+2. **The strategy set and universe were informed by rounds 1-4** (which strategies existed, which ETFs were available). The trial counts in the Deflated Sharpe (49 combiner trials, 113 strategy trials, one DSR per family; see docs/stats.md) are a partial correction.
 3. **A diagnostic in round 4** (purged-CV rank IC of the GBM features, `scripts/run_round4.py`) was computed over the whole 2008-2022 window. It is a report only; it never fed a weight.
 4. **ETF survivorship** and value proxies based on price reversal (no free point-in-time valuations).
 5. **The window start** (first month with 20 strategies each having 36 months of data) is a data-availability rule, fixed in `protocols/round5/`.

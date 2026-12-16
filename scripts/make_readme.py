@@ -71,7 +71,7 @@ the three best are {', '.join(f'`{n}` ({f2(v)})' for n, v in best_s.items())}.
 The catalogue is not as diversified as its size suggests: the effective number of bets of the 1/N portfolio is {f2(ew['enb'])} (Meucci entropy of principal-component risk shares, [docs/stats.md](docs/stats.md)) and the equal-weight catalogue has
 {enb['effective_bets_equal_weight']:.1f} effective bets for {enb['n_strategies']} strategies.
 The flagship, chosen by a rule fixed before any round-5 backtest (default ERC; switch only if score >= ERC + 0.10 and paired p < 0.10 versus ERC; score = Sharpe - 0.02 x turnover),
-is **{fl}**. It qualified because ERC scored low here, not because it beats 1/N (p = {f2(res[fl.split(':')[-1]]['p_vs_EW'])}).
+is **{fl}**. {'No combiner met the switch condition, so the default stands' if not lb['qualifiers'] else 'It met the switch condition'}; it is not claimed to beat 1/N (p = {f2(res[fl.split(':')[-1]]['p_vs_EW']) if fl.split(':')[-1] != 'EW' else '-'}).
 
 Top five by net Sharpe (full table below):
 
@@ -82,7 +82,7 @@ Top five by net Sharpe (full table below):
 ### Full combiner table
 
 | Combiner | Sharpe (95% CI) | p vs 1/N | DSR (N={ds['combiner_family']['n_trials']}) | MCS p | In 90% MCS | Ann. vol | Return @10% vol | Max DD @10% vol | Turnover @10% vol | Cost drag @10% vol | Sharpe at 2x cost |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
+|---|---|---|---|---|---|---|---|---|---|---|---|
 """ + "\n".join(lines) + f"""
 
 ### Robustness by subperiod (descriptive)

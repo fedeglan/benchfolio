@@ -61,7 +61,7 @@
   "sector_pairs",
   "yc_equity_timing"
  ],
- "flagship": "x:LW_MV",
+ "flagship": "x:ERC",
  "combiners": [
   "x:EW",
   "x:IV",
@@ -80,12 +80,11 @@
   "x:HMM",
   "x:MV"
  ],
- "n_trials": 95,
  "limits": {
   "vol_target": 0.1,
   "scale_min": 0.25,
-  "scale_max": 2.0,
-  "gross_max": 3.0,
+  "scale_max": 6.0,
+  "gross_max": 5.0,
   "net_min": -0.5,
   "net_max": 1.5,
   "asset_max": 0.5,
