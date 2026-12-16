@@ -72,7 +72,7 @@ Diversification of the 1/N book (time-averaged weights, shrunk covariance of str
 diversification ratio {f2(ew['div_ratio'])} (weighted average volatility over portfolio volatility), effective number of bets {f2(ew['enb'])} by minimum torsion
 (Meucci-Santangelo-Deguest 2015), out of {ew['n_sleeves']} strategies. Equal capital is not equal risk: ERC spreads risk more evenly, with {f2(res['ERC']['enb'])} effective bets.
 The flagship follows a rule committed before the run it governs (local git timestamps, not externally verified): default ERC; switch only if score >= ERC + 0.10 and paired p < 0.10 versus ERC and the Sharpe difference is positive (score = Sharpe - 0.02 x turnover). The sign condition was added after seeing a run in which the literal rule picked a combiner significantly worse than ERC (see `protocols/round5/AMENDMENT.md`, item 14). The flagship is
-**{fl}**. {'No combiner met the switch condition, so the default stands' if not lb['qualifiers'] else 'It met the switch condition'}; it is not claimed to beat 1/N (p = {f2(res[fl.split(':')[-1]]['p_vs_EW']) if fl.split(':')[-1] != 'EW' else '-'}).
+**{fl}**. {('No combiner met the switch condition, so the default stands' + (f"; without the sign condition {', '.join(lb['qualifiers_without_sign_condition'])} would have qualified while having a lower Sharpe than ERC" if lb.get('qualifiers_without_sign_condition') else '')) if not lb['qualifiers'] else 'It met the switch condition'}; it is not claimed to beat 1/N (p = {f2(res[fl.split(':')[-1]]['p_vs_EW']) if fl.split(':')[-1] != 'EW' else '-'}).
 
 Top five by net Sharpe (full table below):
 
