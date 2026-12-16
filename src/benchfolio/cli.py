@@ -16,12 +16,14 @@ def main(argv: list[str] | None = None) -> int:
     b = sub.add_parser("backtest", help="walk-forward backtest of strategies and combiners")
     b.add_argument("--strategies", nargs="*"); b.add_argument("--combiners", nargs="*")
     b.add_argument("--out", default="reports/benchfolio/results.json")
-    lb = sub.add_parser("leaderboard", help="print the leaderboard (a backtest result file, or the published round-4 results)")
+    lb = sub.add_parser("leaderboard", help="print the leaderboard (a backtest result file, or the published round-5 results)")
     lb.add_argument("--results"); lb.add_argument("--kind", default="combiner", choices=["combiner", "strategy"])
     lb.add_argument("--plot", help="write a PNG snapshot")
     d = sub.add_parser("daily", help="append one paper-trading day to every ledger")
     d.add_argument("--root"); d.add_argument("--asof")
     sub.add_parser("report", help="regenerate summary.json and the tearsheet from ledgers and published results")
+    v = sub.add_parser("verify", help="check that committed ledger history is unchanged (append-only manifest)")
+    v.add_argument("--root")
     sub.add_parser("list", help="list registered strategies and combiners")
     a = ap.parse_args(argv)
     cfg = Config.load(a.config).apply()
@@ -33,7 +35,9 @@ def main(argv: list[str] | None = None) -> int:
     elif a.cmd == "fetch":
         from spl.data import fetch_all
         from spl.fund.market import fetch_aux
-        fetch_all(); fetch_aux()
+
+        from .ops import retry
+        retry(lambda: fetch_all(force=True)); retry(fetch_aux)
     elif a.cmd == "backtest":
         from .backtest import Backtest
         res = Backtest(cfg).run(a.strategies, a.combiners)
@@ -51,8 +55,13 @@ def main(argv: list[str] | None = None) -> int:
             print("wrote", lbd.plot(a.plot))
     elif a.cmd == "daily":
         from .tracker import Tracker
-        out = Tracker(a.root).update(a.asof)
-        print("ledgers with new rows:", [k for k, v in out.items() if v] or "none (already up to date)")
+        out = Tracker(a.root).daily(a.asof)
+        print(f"daily: {out['status']} ({out['rows']} rows)")
+    elif a.cmd == "verify":
+        from spl import config as C
+
+        from .ops import verify_history
+        print("ledger files verified:", verify_history(a.root or C.ROOT / "track_record"))
     elif a.cmd == "report":
         from spl import config as C
         from spl.fund import obs_reporting as RP

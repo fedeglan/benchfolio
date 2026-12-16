@@ -9,6 +9,7 @@ import pandas as pd
 from spl import config as C
 from spl.fund import obs_reporting as RP
 from spl.fund import observatory as OB
+from spl.fund.live_run import completed_asof as L_last_complete
 from spl.fund.market import Market, load_market
 
 from .registry import BUILTIN_STRATEGIES, list_combiners
@@ -23,16 +24,42 @@ class Tracker:
         self.combiners = list(combiners or list_combiners())
 
     def config(self) -> dict:
+        """Strategies, combiners and portfolio limits tracked by this ledger root."""
         from spl.fund import portfolio as PF
         return {"strategies": self.strategies, "combiners": ["x:" + c for c in self.combiners], "limits": dict(PF.LIMITS)}
 
     def update(self, asof: str | pd.Timestamp | None = None, market: Market | None = None) -> dict:
+        """Append one paper day to every ledger as of ``asof`` (default: last bar); returns rows appended per ledger."""
         mkt = market if market is not None else load_market()
         t = pd.Timestamp(asof) if asof else mkt.adj.index[-1]
         return OB.run_all(mkt, self.config(), t, root=self.root)
 
+    def daily(self, asof: str | pd.Timestamp | None = None, market: Market | None = None, now: pd.Timestamp | None = None) -> dict:
+        """Guarded daily step: verify history, check freshness, append, refresh manifest, log. Never writes a row without a new bar."""
+        from . import ops
+        self.root.mkdir(parents=True, exist_ok=True)
+        try:
+            ops.verify_history(self.root)
+            mkt = market if market is not None else load_market()
+            last = L_last_complete(mkt, now)
+            t = pd.Timestamp(asof) if asof else last
+            if asof is None and ops.check_fresh(last, now) == "lag":
+                ops.log_run(self.root, t.date(), "skip", "provider lag: expected bar not published yet")
+                return {"status": "skip", "rows": 0}
+            out = OB.run_all(mkt, self.config(), t, root=self.root)
+            rows = sum(len(v) for v in out.values())
+            ops.verify_history(self.root)
+            ops.write_manifest(self.root)
+            ops.log_run(self.root, t.date(), "appended" if rows else "noop", rows=rows)
+            return {"status": "appended" if rows else "noop", "rows": rows, "ledgers": out}
+        except Exception as e:
+            ops.log_run(self.root, asof or "", "FAIL", f"{type(e).__name__}: {e}")
+            raise
+
     def nav(self, kind: str, name: str) -> pd.DataFrame:
+        """NAV time series of one ledger; ``kind`` is 'strategies' or 'combiners'."""
         return pd.read_csv(self.root / kind / name / "nav.csv", parse_dates=["date"]).set_index("date")
 
     def summary(self) -> dict:
+        """Live summary of every ledger as a JSON-serialisable dict."""
         return json.loads(json.dumps(RP.write_summary(self.root), default=float))

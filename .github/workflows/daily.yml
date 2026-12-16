@@ -1,10 +1,10 @@
-# Daily paper-trading run. NOT ACTIVE until this repository is pushed and Actions is enabled by its owner.
-# Proof of concept: paper trading, no capital, not investment advice.
-name: daily-paper-run
+# Daily shadow run for benchFolio. WRITTEN AND TESTED LOCALLY, NOT ACTIVE until the owner pushes and enables Actions
+# (see docs/operations.md). Paper trading proof of concept: no capital, not investment advice.
+name: daily-shadow-run
 
 on:
   schedule:
-    # 22:30 UTC, Monday to Friday: after the US close in both EST (17:30 ET) and EDT (18:30 ET).
+    # 22:30 UTC Mon-Fri: after the US close in both EST (17:30 ET) and EDT (18:30 ET). Holidays are skipped by the job itself.
     - cron: "30 22 * * 1-5"
   workflow_dispatch: {}
 
@@ -12,31 +12,45 @@ permissions:
   contents: write
 
 concurrency:
-  group: daily-paper-run
+  group: daily-shadow-run
   cancel-in-progress: false
 
 jobs:
   run:
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.12.12"
           cache: pip
-      - name: Install
+          cache-dependency-path: requirements-daily.txt
+      - name: Install (pinned)
         run: |
-          pip install -r requirements.txt
-          pip install -e .
-      - name: Daily run (fetch public data, append to track_record/)
-        run: python scripts/daily_run.py
-      - name: Commit appended rows (append-only)
+          pip install -r requirements-daily.txt
+          pip install --no-deps -e .
+      - name: Verify committed history is intact (append-only manifest)
+        run: benchfolio verify
+      - name: Fetch public data (retries with backoff)
+        run: benchfolio fetch
+      - name: Daily step (skips when no new bar; fails on stale data or changed history)
+        run: benchfolio daily
+      - name: Refresh summary.json and tearsheet
+        run: benchfolio report
+      - name: Re-verify history, then commit and push
         run: |
-          git config user.name "paper-lab-bot"
-          git config user.email "paper-lab-bot@users.noreply.github.com"
-          git add track_record reports/tearsheet.md reports/figures
+          benchfolio verify
+          git config user.name "benchfolio-bot"
+          git config user.email "benchfolio-bot@users.noreply.github.com"
+          git add track_record reports/tearsheet.md
           if git diff --cached --quiet; then echo "nothing to commit"; else
-            git commit -m "Daily paper run $(date -u +%F)"
+            git commit -m "Daily shadow run $(date -u +%F)"
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
             git push
           fi
+      - name: Run log
+        if: always()
+        run: tail -n 5 track_record/run_log.csv || true

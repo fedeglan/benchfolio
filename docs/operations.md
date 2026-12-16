@@ -1,0 +1,55 @@
+# Operations: daily shadow run
+
+The daily job appends one paper-trading day to every ledger (one per strategy and one per combiner). It is written and tested, **not active**: it
+does nothing until you push the repository and enable Actions. Proof of concept; paper trading, no capital, not investment advice.
+
+## What runs
+`.github/workflows/daily.yml`, weekdays 22:30 UTC (after the US close in both EST and EDT), also on manual dispatch:
+
+1. install pinned dependencies (`requirements-daily.txt`, Python 3.12.12);
+2. `benchfolio verify`: every committed ledger must still start with the bytes recorded in `track_record/_manifest.json`; otherwise the job fails;
+3. `benchfolio fetch`: yfinance, FRED and CBOE downloads, 4 attempts with exponential backoff (5, 10, 20 s);
+4. `benchfolio daily`: checks freshness against a rule-based NYSE holiday calendar, then appends. Outcomes:
+   - bar present: rows appended (or `noop` if the day is already stored);
+   - one expected session missing (provider lag, or a holiday not in the calendar): `skip`, exit 0, no row written;
+   - two or more sessions missing: `StaleData`, the job goes red, no row written;
+   - history edited or a ledger file removed: `HistoryChanged`, the job goes red;
+5. `benchfolio report`: refreshes `track_record/summary.json` and `reports/tearsheet.md`;
+6. verify again, commit with a bot identity, `git pull --rebase`, push. The `concurrency` group prevents two runs overlapping.
+
+## What is committed each day
+`track_record/strategies/<name>/` and `track_record/combiners/<name>/` (nav, positions, trades, decisions, sleeve P&L), `track_record/summary.json`,
+`track_record/run_log.csv` (UTC time, as-of date, status, rows, detail), `track_record/_manifest.json` and `reports/tearsheet.md`.
+Ledgers are append-only: a date already present is skipped, past bytes are never rewritten.
+
+## Going live
+```bash
+git remote add origin <your repository>
+git push -u origin main
+```
+Then in the repository settings: Actions, allow workflows, and run `daily-shadow-run` once with "Run workflow". The first run creates each ledger with
+`inception_date` = that day's last complete bar. Nothing is backfilled: the live record starts at inception and the backtest is a separate column.
+The job needs `contents: write`; no secrets are used.
+
+## Recovering from a failed day
+- **StaleData (red):** the provider is behind. Re-run the workflow later; the next successful run appends every missing session in order (catch-up is
+  causal: each missing day's decision is recomputed from data up to that day).
+- **HistoryChanged (red):** someone edited a ledger. Restore it with `git checkout <last good commit> -- track_record` and re-run. Do not regenerate
+  the manifest by hand: it is rewritten by a successful run only.
+- **Other errors:** read the step log; `track_record/run_log.csv` has a `FAIL` row on the runner (not committed when the job fails).
+- A missed day needs no action; do not insert rows by hand.
+
+## Local checks
+```bash
+benchfolio verify
+benchfolio fetch && benchfolio daily && benchfolio daily     # the second call is a no-op
+pytest -q tests/test_ops.py
+```
+
+## Cost and runtime
+A daily run recomputes every strategy and all 16 combiners on the full history (the combiners are walk-forward). Measured on a laptop, single process:
+about 24 minutes for the first run (initialises 75 ledgers) and about 33 minutes for a catch-up of five trading days. A run with nothing new finishes in
+about 4 seconds. The job timeout is 120 minutes. `benchfolio fetch` takes about 4 minutes.
+
+Local end-to-end check (a temporary copy of the repository): `benchfolio daily --asof <earlier day>`, then `benchfolio daily` (appended 5 days x 75 ledgers),
+then `benchfolio verify` (410 ledger files verified) and `benchfolio daily` again (no-op, no rows). A missing-data day is covered by `tests/test_ops.py`.

@@ -25,7 +25,19 @@ def entities(cfg: dict) -> list[tuple[str, str, dict]]:
     return out
 
 
+def _current(root: Path, kind: str, name: str, asof: pd.Timestamp) -> bool:
+    p = root / kind / name / "nav.csv"
+    if not p.exists():
+        return False
+    last = pd.read_csv(p, usecols=["date"])["date"].iloc[-1]
+    return pd.Timestamp(last) >= pd.Timestamp(asof)
+
+
 def run_all(mkt, cfg: dict, asof: pd.Timestamp, root: Path = TR, log=print, only: list[str] | None = None) -> dict:
+    ents = [(k, n) for k, n, _ in entities(cfg) if not only or n in only]
+    if ents and all(_current(root, k, n, asof) for k, n in ents):   # nothing to append: skip the heavy rebuild
+        log("all ledgers already up to date")
+        return {f"{k}/{n}": [] for k, n in ents}
     targets = {n: S.by_name(n).targets(mkt) for n in cfg["strategies"]}
     done, cache = {}, {}
     for kind, name, ecfg in entities(cfg):
