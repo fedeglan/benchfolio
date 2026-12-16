@@ -10,6 +10,7 @@ import numpy as np
 import pandas as pd
 from scipy.optimize import linprog, minimize
 
+from ..features import price_returns
 from . import allocators3 as A3
 
 
@@ -47,7 +48,7 @@ def macro_ctx(mkt, index: pd.Index) -> pd.DataFrame:
     d = pd.DataFrame({"logvix": np.log(mkt.vix), "vix_slope": mkt.vix3m - mkt.vix,
                       "curve": (cv[10] - cv[2]) if (10 in cv.columns and 2 in cv.columns) else np.nan,
                       "spy_r12": spy / spy.shift(252) - 1,
-                      "spy_vol3": spy.pct_change(fill_method=None).rolling(63, min_periods=40).std() * np.sqrt(252),
+                      "spy_vol3": price_returns(spy.to_frame()).iloc[:, 0].rolling(63, min_periods=40).std() * np.sqrt(252),
                       "spy_r1": spy / spy.shift(21) - 1})
     return d.reindex(d.index.union(index)).ffill().reindex(index)
 

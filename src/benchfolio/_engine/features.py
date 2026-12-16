@@ -65,9 +65,15 @@ def carry_raw(adj, close, divs, macro) -> pd.DataFrame:
     return out
 
 
+def price_returns(adj: pd.DataFrame) -> pd.DataFrame:
+    """Simple returns from the last available price: a bar missing in the middle of a series does not erase the move,
+    the next available bar carries the return across the gap (NaN on the missing day itself and before inception)."""
+    return adj.ffill().pct_change(fill_method=None).where(adj.notna())
+
+
 def daily_features(adj, close, divs, macro) -> dict[str, pd.DataFrame]:
     """Raw (un-normalised) daily feature panels, date x asset, strictly causal."""
-    r = adj.pct_change(fill_method=None)
+    r = price_returns(adj)
     elig = eligibility(adj)
     f: dict[str, pd.DataFrame] = {}
     f["rev_1w"] = adj / adj.shift(5) - 1

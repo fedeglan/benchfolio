@@ -12,6 +12,7 @@ Rows already written are never modified: files are only appended to, and a date 
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
 import pandas as pd
@@ -21,7 +22,8 @@ from . import portfolio as PF
 from .market import Market, cost_bps
 
 FILES = {
-    "nav": ["date", "nav", "ret", "overlay_pnl", "cash_ret", "cost", "borrow", "turnover", "gross_lev", "net_lev"],
+    "nav": ["date", "nav", "ret", "overlay_pnl", "cash_ret", "cost", "borrow", "turnover", "gross_lev", "net_lev",
+            "n_pos", "n_pos_sleeves"],
     "positions": ["date", "ticker", "weight"],
     "positions_sleeves": ["date", "sleeve", "ticker", "weight"],
     "trades": ["date", "ticker", "delta_weight", "cost_bps", "cost"],
@@ -41,28 +43,107 @@ def read(name: str, root: Path | None = None) -> pd.DataFrame:
     return pd.read_csv(p) if p.exists() else pd.DataFrame(columns=FILES[name])
 
 
+def _key(name: str) -> str:
+    return "decision_date" if name.startswith("decision") else "date"
+
+
+def _atomic_write(p: Path, data: bytes) -> None:
+    """Write via a temporary file in the same directory, fsync and rename: a reader or a crash sees the old file or the new one."""
+    tmp = p.with_name(p.name + ".tmp")
+    with open(tmp, "wb") as f:
+        f.write(data)
+        f.flush()
+        os.fsync(f.fileno())
+    os.replace(tmp, p)
+
+
 def append_rows(name: str, rows: pd.DataFrame, key: str, root: Path | None = None) -> int:
-    """Append rows whose key date is not already stored. Existing bytes are never rewritten."""
+    """Append rows whose key date is not already stored. The previous bytes are kept as they are; the file is replaced atomically."""
     root = root or C.track_record_dir()
     root.mkdir(parents=True, exist_ok=True)
     p = _path(name, root)
     if rows.empty:
         return 0
-    rows = rows[FILES[name]].copy()
+    rows = rows[FILES[name]]
     if p.exists():
         have = set(pd.read_csv(p, usecols=[key])[key].astype(str))
         rows = rows[~rows[key].astype(str).isin(have)]
         if rows.empty:
             return 0
-        rows.to_csv(p, mode="a", header=False, index=False, float_format="%.10g")
+        body = rows.to_csv(header=False, index=False, float_format="%.10g").encode()
+        old = p.read_bytes()
+        _atomic_write(p, old + (b"" if old.endswith(b"\n") or not old else b"\n") + body)
     else:
-        rows.to_csv(p, index=False, float_format="%.10g")
+        _atomic_write(p, rows.to_csv(index=False, float_format="%.10g").encode())
     return len(rows)
 
 
+def recover(root: Path) -> list[str]:
+    """Drop the rows of a day that was started but never committed.
+
+    ``nav.csv`` is written last, so its final date is the last committed day. Any other ledger holding rows dated after
+    it belongs to an interrupted run and is cut back (atomically) to the committed state; nothing committed is touched.
+    With no nav file at all, files holding at most one date are the leftovers of an interrupted initialisation and are
+    removed; anything larger is refused, because it looks like a lost nav file and not like an interrupted run."""
+    notes: list[str] = []
+    nav_p = _path("nav", root)
+    committed = str(pd.read_csv(nav_p, usecols=["date"])["date"].astype(str).iloc[-1]) if nav_p.exists() and nav_p.stat().st_size else None
+    for name in FILES:
+        p = _path(name, root)
+        if name == "nav" or not p.exists():
+            continue
+        df = pd.read_csv(p)
+        k = df[_key(name)].astype(str)
+        if committed is None:
+            if k.nunique() > 1:
+                raise RuntimeError(f"{p} has several dates but nav.csv is missing: restore nav.csv, do not rebuild")
+            p.unlink()
+            notes.append(f"{name}: removed (uncommitted initialisation)")
+        elif (k > committed).any():
+            _atomic_write(p, df[k <= committed].to_csv(index=False, float_format="%.10g").encode())
+            notes.append(f"{name}: dropped {int((k > committed).sum())} uncommitted row(s) after {committed}")
+    return notes
+
+
+def commit_day(T: pd.Timestamp, frames: dict[str, pd.DataFrame], root: Path, hook=None) -> None:
+    """Write one day. Detail ledgers first, ``nav`` last (the commit marker), then read the day back and check the counts.
+
+    ``hook(name)`` is called before each file is written (the tests use it to inject a crash)."""
+    order = [n for n in frames if n != "nav"] + ["nav"]
+    for n in order:
+        if hook:
+            hook(n)
+        append_rows(n, frames[n], _key(n), root)
+    nav = read("nav", root)
+    row = nav[nav["date"].astype(str) == str(T.date())]
+    d = str(T.date())
+    got_pos = int((read("positions", root)["date"].astype(str) == d).sum())
+    got_sl = int((read("positions_sleeves", root)["date"].astype(str) == d).sum())
+    if len(row) != 1 or got_pos != int(row["n_pos"].iloc[0]) or got_sl != int(row["n_pos_sleeves"].iloc[0]):
+        raise RuntimeError(f"ledger read-back mismatch on {d}: nav rows {len(row)}, positions {got_pos}, sleeve positions {got_sl}")
+
+
+def _check_book(root: Path, prev: pd.Timestamp) -> None:
+    """The positions stored for the last committed day must match what the nav row says was held (no silent flat book)."""
+    nav = read("nav", root)
+    row = nav[nav["date"].astype(str) == str(prev.date())]
+    if row.empty or pd.isna(row["n_pos"].iloc[0]):
+        return
+    d = str(prev.date())
+    got = int((read("positions", root)["date"].astype(str) == d).sum())
+    if got != int(row["n_pos"].iloc[0]):
+        raise RuntimeError(f"positions of {d}: {got} rows stored, nav says {int(row['n_pos'].iloc[0])}")
+
+
 def completed_asof(mkt: Market, now: pd.Timestamp | None = None) -> pd.Timestamp:
-    """Latest date with a complete bar in prices and both VIX series (US close 16:00 ET + buffer)."""
-    now = pd.Timestamp.now(tz="America/New_York") if now is None else pd.Timestamp(now)
+    """Latest date with a complete bar in prices and both VIX series (US close 16:00 ET + buffer), judged at the time
+    the data were fetched (the oldest file stamp), or at ``now`` when no stamp exists."""
+    if now is None:
+        from benchfolio._engine.data import fetched_at
+        stamps = [t for t in (fetched_at(f) for f in ("adj_close.csv", "cboe_VIX.csv", "cboe_VIX3M.csv")) if t is not None]
+        now = min(stamps) if stamps else pd.Timestamp.now(tz="America/New_York")
+    now = pd.Timestamp(now)
+    now = now.tz_localize("America/New_York") if now.tzinfo is None else now.tz_convert("America/New_York")
     last = min(mkt.adj["SPY"].dropna().index[-1], mkt.vix.dropna().index[-1], mkt.vix3m.dropna().index[-1])
     if last.normalize() == now.tz_localize(None).normalize() and (now.hour, now.minute) < (16, 45):
         prior = mkt.adj.index[mkt.adj.index < last.normalize()]
@@ -86,15 +167,12 @@ def decide(mkt: Market, cfg: dict, T: pd.Timestamp) -> tuple[pd.Series, dict, bo
     return D.iloc[-1], {n: fr.components[n].loc[last] for n in cfg["sleeves"]}, bool(last == T)
 
 
-def _log_decision(T, tgt: pd.Series, comp: dict, root: Path):
-    append_rows("decision_dates", pd.DataFrame({"decision_date": [T.date()]}), "decision_date", root)   # also marks flat targets
+def _decision_frames(T, tgt: pd.Series, comp: dict) -> dict[str, pd.DataFrame]:
     d = pd.DataFrame({"decision_date": T.date(), "ticker": tgt.index, "weight": tgt.values})
-    append_rows("decisions", d[d["weight"].abs() > 1e-12], "decision_date", root)
-    rows = [pd.DataFrame({"decision_date": T.date(), "sleeve": n, "ticker": c.index, "weight": c.values})
-            for n, c in comp.items()]
-    if rows:
-        ds = pd.concat(rows)
-        append_rows("decisions_sleeves", ds[ds["weight"].abs() > 1e-12], "decision_date", root)
+    rows = [pd.DataFrame({"decision_date": T.date(), "sleeve": n, "ticker": c.index, "weight": c.values}) for n, c in comp.items()]
+    ds = pd.concat(rows) if rows else pd.DataFrame(columns=FILES["decisions_sleeves"])
+    return {"decision_dates": pd.DataFrame({"decision_date": [T.date()]}),          # also marks flat targets
+            "decisions": d[d["weight"].abs() > 1e-12], "decisions_sleeves": ds[ds["weight"].abs() > 1e-12]}
 
 
 def _load_decision(T, root: Path, name="decisions"):
@@ -117,17 +195,22 @@ def _short_borrow(w: pd.Series) -> float:
     return float(max(-w[w < 0].sum(), 0.0) * C.BORROW_BPS_PER_YEAR / 1e4 / 252.0)
 
 
-def run(mkt: Market, cfg: dict, asof: pd.Timestamp, root: Path | None = None, log=print) -> dict:
+def run(mkt: Market, cfg: dict, asof: pd.Timestamp, root: Path | None = None, log=print, hook=None) -> dict:
     root = root or C.track_record_dir()
     nav = read("nav", root)
     idx = mkt.adj.index
+    for note in recover(root):
+        log(f"recovered: {note}")
+    nav = read("nav", root)
     if nav.empty:
         T = asof
         tgt, comp, _ = decide(mkt, cfg, T)
-        append_rows("nav", pd.DataFrame([{"date": T.date(), "nav": 100.0, "ret": 0.0, "overlay_pnl": 0.0,
-                                          "cash_ret": 0.0, "cost": 0.0, "borrow": 0.0, "turnover": 0.0,
-                                          "gross_lev": 0.0, "net_lev": 0.0}]), "date", root)
-        _log_decision(T, tgt, comp, root)
+        frames = _decision_frames(T, tgt, comp)
+        frames["positions"] = pd.DataFrame(columns=FILES["positions"])
+        frames["positions_sleeves"] = pd.DataFrame(columns=FILES["positions_sleeves"])
+        frames["nav"] = pd.DataFrame([{"date": T.date(), "nav": 100.0, "ret": 0.0, "overlay_pnl": 0.0, "cash_ret": 0.0, "cost": 0.0,
+                                       "borrow": 0.0, "turnover": 0.0, "gross_lev": 0.0, "net_lev": 0.0, "n_pos": 0, "n_pos_sleeves": 0}])
+        commit_day(T, frames, root, hook)
         meta = {"inception_date": str(T.date()), "inception_nav": 100.0, "sleeves": cfg["sleeves"],
                 "allocator": cfg["allocator"], "limits": cfg.get("limits"), "nav_basis": "excess of cash (same as the backtest)",
                 "note": "Paper trading proof of concept. Backtest history ends at inception; live rows start the next trading day."}
@@ -143,6 +226,7 @@ def run(mkt: Market, cfg: dict, asof: pd.Timestamp, root: Path | None = None, lo
         prev = pd.Timestamp(idx[int(idx.searchsorted(T)) - 1])
         x = R.loc[T] - rf.loc[T]                                     # excess returns of the day
         cash = float(rf.loc[T])
+        _check_book(root, prev)
         held_prev = _weights_at(read("positions", root), prev)
         overlay = float((held_prev * x.reindex(held_prev.index).fillna(0.0)).sum())
         g = 1.0 + cash + overlay                                     # NAV growth factor shared by every book
@@ -176,26 +260,24 @@ def run(mkt: Market, cfg: dict, asof: pd.Timestamp, root: Path | None = None, lo
         tot = sum(stand.values())
         out_s = [{"date": T.date(), "sleeve": n, "pnl": spnl[n] - (stand[n] / tot if tot > 0 else 0.0) * (cost + borrow)}
                  for n in cfg["sleeves"]]
-        # write (append-only)
-        append_rows("nav", pd.DataFrame([{"date": T.date(), "nav": nav_new, "ret": ret, "overlay_pnl": overlay,
-                                          "cash_ret": cash, "cost": cost, "borrow": borrow,
-                                          "turnover": float(dw.abs().sum()), "gross_lev": float(held_prev.abs().sum()),
-                                          "net_lev": float(held_prev.sum())}]), "date", root)
         keep = held_new[held_new.abs() > 1e-12]
-        append_rows("positions", pd.DataFrame({"date": T.date(), "ticker": keep.index, "weight": keep.values}), "date", root)
         rows_s = [pd.DataFrame({"date": T.date(), "sleeve": n, "ticker": w.index, "weight": w.values})
                   for n, w in sleeve_new.items() if len(w)]
-        if rows_s:
-            ps = pd.concat(rows_s)
-            append_rows("positions_sleeves", ps[ps["weight"].abs() > 1e-12], "date", root)
+        ps = pd.concat(rows_s) if rows_s else pd.DataFrame(columns=FILES["positions_sleeves"])
+        ps = ps[ps["weight"].abs() > 1e-12]
         tr = pd.DataFrame({"date": T.date(), "ticker": dw.index, "delta_weight": dw.values,
                            "cost_bps": cbps.reindex(dw.index).values, "cost": (dw.abs() * cbps / 1e4).values})
-        append_rows("trades", tr[tr["delta_weight"].abs() > 1e-12], "date", root)
-        append_rows("sleeve_pnl", pd.DataFrame(out_s), "date", root)
+        frames = {"positions": pd.DataFrame({"date": T.date(), "ticker": keep.index, "weight": keep.values}),
+                  "positions_sleeves": ps, "trades": tr[tr["delta_weight"].abs() > 1e-12], "sleeve_pnl": pd.DataFrame(out_s)}
         # new decision from data <= T, only on an actual decision date (fills at the close of T+1)
         tg, comp, is_dec = decide(mkt, cfg, T)
         if is_dec:
-            _log_decision(T, tg, comp, root)
+            frames.update(_decision_frames(T, tg, comp))
+        frames["nav"] = pd.DataFrame([{"date": T.date(), "nav": nav_new, "ret": ret, "overlay_pnl": overlay, "cash_ret": cash,
+                                       "cost": cost, "borrow": borrow, "turnover": float(dw.abs().sum()),
+                                       "gross_lev": float(held_prev.abs().sum()), "net_lev": float(held_prev.sum()),
+                                       "n_pos": len(keep), "n_pos_sleeves": len(ps)}])
+        commit_day(T, frames, root, hook)
         done.append(str(T.date()))
         log(f"{T.date()}  nav {nav_new:.4f}  ret {ret:+.4%}  turnover {dw.abs().sum():.3f}")
     return {"processed": done}

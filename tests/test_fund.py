@@ -171,3 +171,53 @@ def test_live_nav_matches_backtest_engine(fmkt, tmp_path):
     L.run(fmkt, {**cfg, "_fr": fr_all}, end, root=other, log=lambda *_: None)
     for name in ("nav", "positions", "trades", "decisions", "sleeve_pnl"):
         assert (other / f"{name}.csv").read_bytes() == (tmp_path / f"{name}.csv").read_bytes(), name
+
+
+class _Crash(Exception):
+    pass
+
+
+@pytest.mark.parametrize("crash_before", ["positions", "positions_sleeves", "trades", "sleeve_pnl", "nav"])
+def test_a_crash_inside_a_day_leaves_no_half_written_ledger(fmkt, tmp_path, crash_before):
+    """Kill the run before each file of day 2 is written: the next run must recover and end byte-identical to a clean run."""
+    cfg = {"sleeves": ["risk_parity", "ts_trend"], "allocator": "IV"}
+    idx = fmkt.adj.index
+    a1, a2 = idx[1500], idx[1502]
+    L.run(fmkt, cfg, a1, root=tmp_path, log=lambda *_: None)
+
+    def boom(name):
+        if name == crash_before:
+            raise _Crash(name)
+    with pytest.raises(_Crash):
+        L.run(fmkt, cfg, a2, root=tmp_path, log=lambda *_: None, hook=boom)
+    nav = pd.read_csv(tmp_path / "nav.csv")
+    assert len(nav) <= 2                                            # the interrupted day is not committed (nav is the commit marker)
+    L.run(fmkt, cfg, a2, root=tmp_path, log=lambda *_: None)        # restart: recovery, then the day is redone
+    clean = tmp_path.parent / (tmp_path.name + "_clean")
+    L.run(fmkt, cfg, a1, root=clean, log=lambda *_: None)
+    L.run(fmkt, cfg, a2, root=clean, log=lambda *_: None)
+    for p in clean.glob("*.csv"):
+        assert (tmp_path / p.name).read_bytes() == p.read_bytes(), p.name
+    assert not list(tmp_path.glob("*.tmp"))
+
+
+def test_a_missing_positions_day_is_refused_not_read_as_a_flat_book(fmkt, tmp_path):
+    cfg = {"sleeves": ["risk_parity", "ts_trend"], "allocator": "IV"}
+    idx = fmkt.adj.index
+    L.run(fmkt, cfg, idx[1500], root=tmp_path, log=lambda *_: None)
+    L.run(fmkt, cfg, idx[1501], root=tmp_path, log=lambda *_: None)
+    pos = pd.read_csv(tmp_path / "positions.csv")
+    last = pos["date"].astype(str).max()
+    pos[pos["date"].astype(str) != last].to_csv(tmp_path / "positions.csv", index=False)       # lose the last day's rows
+    with pytest.raises(RuntimeError, match="nav says"):
+        L.run(fmkt, cfg, idx[1502], root=tmp_path, log=lambda *_: None)
+
+
+def test_lost_nav_file_with_a_long_history_is_refused(fmkt, tmp_path):
+    cfg = {"sleeves": ["risk_parity", "ts_trend"], "allocator": "IV"}
+    idx = fmkt.adj.index
+    L.run(fmkt, cfg, idx[1500], root=tmp_path, log=lambda *_: None)
+    L.run(fmkt, cfg, idx[1503], root=tmp_path, log=lambda *_: None)
+    (tmp_path / "nav.csv").unlink()
+    with pytest.raises(RuntimeError, match="nav.csv is missing"):
+        L.run(fmkt, cfg, idx[1504], root=tmp_path, log=lambda *_: None)

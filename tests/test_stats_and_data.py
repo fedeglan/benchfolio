@@ -51,3 +51,38 @@ def test_crypto_xs_with_too_few_coins_returns_an_empty_float_frame(mk2):
     t = S.by_name("crypto_xs").targets(dataclasses.replace(mk2, adj=mk2.adj[keep]))
     assert t.empty and list(t.columns) == ["BTC-USD", "ETH-USD", "LTC-USD"]
     assert all(dt == np.float64 for dt in t.dtypes) and isinstance(t.index, pd.DatetimeIndex)
+
+
+def test_crypto_bar_is_final_only_after_midnight_utc():
+    idx = pd.to_datetime(["2024-03-14", "2024-03-15"])
+    df = pd.DataFrame({"SPY": [1.0, 2.0], "BTC-USD": [10.0, 20.0]}, index=idx)
+    # 22:30 UTC on the 15th = 18:30 ET: the equity bar is final, the crypto bar of the 15th is still open
+    out = D.drop_incomplete_bars(df, pd.Timestamp("2024-03-15 22:30", tz="UTC"))
+    assert out.loc["2024-03-15", "SPY"] == 2.0 and np.isnan(out.loc["2024-03-15", "BTC-USD"])
+    assert out.loc["2024-03-14", "BTC-USD"] == 10.0
+    after = D.drop_incomplete_bars(df, pd.Timestamp("2024-03-16 00:05", tz="UTC"))
+    assert after.loc["2024-03-15", "BTC-USD"] == 20.0
+    # a frame with yfinance-style (field, ticker) columns is handled the same way
+    mi = pd.concat({"Adj Close": df}, axis=1)
+    out2 = D.drop_incomplete_bars(mi, pd.Timestamp("2024-03-15 22:30", tz="UTC"))
+    assert np.isnan(out2.loc["2024-03-15", ("Adj Close", "BTC-USD")]) and out2.loc["2024-03-15", ("Adj Close", "SPY")] == 2.0
+
+
+def test_fetch_time_not_read_time_decides_which_bars_are_final(tmp_path, monkeypatch):
+    monkeypatch.setattr(D.C, "data_dir", lambda: tmp_path)
+    when = pd.Timestamp("2024-03-15 14:00", tz="America/New_York")          # fetched mid-session
+    D.stamp_fetch("adj_close.csv", when=when)
+    assert D.fetched_at("adj_close.csv") == when and D.fetched_at("nope.csv") is None
+    df = pd.DataFrame({"SPY": [1.0, 2.0]}, index=pd.to_datetime(["2024-03-14", "2024-03-15"]))
+    # read a week later: judged at the fetch time, the 15th is an intraday bar and must go
+    assert list(D.drop_incomplete_bars(df, D.fetched_at("adj_close.csv")).index) == [pd.Timestamp("2024-03-14")]
+
+
+def test_returns_cross_a_one_day_gap_instead_of_losing_the_move():
+    from benchfolio._engine.features import price_returns
+    idx = pd.bdate_range("2024-01-01", periods=5)
+    p = pd.DataFrame({"A": [100.0, 110.0, np.nan, 121.0, 133.1], "B": [np.nan, 50.0, 55.0, 55.0, 60.5]}, index=idx)
+    r = price_returns(p)
+    assert np.isnan(r["A"].iloc[2]) and np.isclose(r["A"].iloc[3], 0.10)          # 110 -> 121 across the gap
+    assert np.isclose((1 + r["A"].fillna(0)).prod(), 1.331)                       # nothing lost over the whole path
+    assert np.isnan(r["B"].iloc[0]) and np.isnan(r["B"].iloc[1])                  # no return before/at inception

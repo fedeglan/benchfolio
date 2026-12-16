@@ -9,6 +9,7 @@ import requests
 
 from .. import config as C
 from .. import data as D
+from ..features import price_returns
 
 
 @dataclass
@@ -21,7 +22,7 @@ class Market:
 
     @property
     def rets(self) -> pd.DataFrame:
-        return self.adj.pct_change(fill_method=None)
+        return price_returns(self.adj)
 
     @property
     def rf_daily(self) -> pd.Series:
@@ -57,20 +58,24 @@ def fetch_aux(force: bool = True) -> None:
     """Download SVXY, CBOE VIX/VIX3M and FRED spot FX into data/ (gitignored)."""
     import yfinance as yf
     C.data_dir().mkdir(exist_ok=True)
+    started = pd.Timestamp.now(tz="UTC")
     d = yf.download(C.AUX_TICKERS, start=C.START_DATE, auto_adjust=False, progress=False)["Adj Close"]
     if isinstance(d, pd.Series):
         d = d.to_frame(C.AUX_TICKERS[0])
     d.index = pd.to_datetime(d.index).tz_localize(None)
-    D.drop_incomplete_bars(d).dropna(how="all").to_csv(C.data_dir() / "aux_adj_close.csv")
+    D.drop_incomplete_bars(d, started).dropna(how="all").to_csv(C.data_dir() / "aux_adj_close.csv")
+    D.stamp_fetch("aux_adj_close.csv", when=started)
     for n in C.CBOE_URLS:
-        D.drop_incomplete_bars(_cboe(n).to_frame()).iloc[:, 0].to_csv(C.data_dir() / f"cboe_{n}.csv", header=True)
+        started = pd.Timestamp.now(tz="UTC")
+        D.drop_incomplete_bars(_cboe(n).to_frame(), started).iloc[:, 0].to_csv(C.data_dir() / f"cboe_{n}.csv", header=True)
+        D.stamp_fetch(f"cboe_{n}.csv", when=started)
     for sid, _ in C.FRED_SPOT.values():
         D._fred(sid).to_csv(C.data_dir() / f"fred_{sid}.csv", header=True)
     D._fred(C.FRED_REAL10).to_csv(C.data_dir() / f"fred_{C.FRED_REAL10}.csv", header=True)
 
 
 def load_market() -> Market:
-    adj = D.drop_incomplete_bars(D.load_prices()[0])
+    adj = D.drop_incomplete_bars(D.load_prices()[0], D.fetched_at("adj_close.csv"))      # fetch time, not read time
     aux = pd.read_csv(C.data_dir() / "aux_adj_close.csv", index_col=0, parse_dates=True).sort_index()
     adj = adj.join(aux, how="outer")
     adj = adj.loc[adj[C.TICKERS].notna().any(axis=1)]
