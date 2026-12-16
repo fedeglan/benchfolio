@@ -7,3 +7,4 @@ __pycache__/
 *.egg-info/
 .DS_Store
 .claude/
+reports/round5/_cache.pkl

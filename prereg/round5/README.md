@@ -3,7 +3,7 @@
 Only row-count smoke tests of the new strategies had been run (no returns, no Sharpe) when this file was committed.
 
 ## Evaluation design
-- One walk-forward over the full available history. No holdout, no train/test split. Strategies have no fitted parameters; every learning combiner
+- One walk-forward over the full available history. No train/test split. Strategies have no fitted parameters; every learning combiner
   (EG, ONS, GBM, E2E, HMM, BL, NCO, shrinkage, DRO) estimates only from data available at each rebalance (expanding window, GBM/E2E refit every 12
   months with a 2-month purge).
 - Window start: the first month-end at which at least 20 catalogue strategies have 36 months of history. End: last available bar.

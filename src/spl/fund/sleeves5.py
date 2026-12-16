@@ -8,9 +8,17 @@ from __future__ import annotations
 
 import numpy as np
 import pandas as pd
-from dateutil.easter import easter
-from pandas.tseries.holiday import (AbstractHolidayCalendar, GoodFriday, Holiday, USLaborDay, USMartinLutherKingJr,
-                                    USMemorialDay, USPresidentsDay, USThanksgivingDay, nearest_workday)
+from pandas.tseries.holiday import (
+    AbstractHolidayCalendar,
+    GoodFriday,
+    Holiday,
+    USLaborDay,
+    USMartinLutherKingJr,
+    USMemorialDay,
+    USPresidentsDay,
+    USThanksgivingDay,
+    nearest_workday,
+)
 
 from .. import config as C
 from .market import Market
