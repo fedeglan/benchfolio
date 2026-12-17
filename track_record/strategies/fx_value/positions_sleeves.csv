@@ -1,0 +1,5 @@
+date,sleeve,ticker,weight
+2026-12-15,fx_value,FXA,0.5
+2026-12-15,fx_value,FXB,-0.5
+2026-12-15,fx_value,FXF,-0.5
+2026-12-15,fx_value,FXY,0.5
