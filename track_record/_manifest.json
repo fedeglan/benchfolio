@@ -1,515 +1,515 @@
 {
 "combiners/BL/decision_dates.csv": {
-"bytes": 36,
-"sha256": "05942c3df4aca8af96f88ef9742889e883a91f4684d6dfc94820a866c2a4971d"
+"bytes": 47,
+"sha256": "2387a587a7d97cd9c302ed7558d8c9b6dc99a829ec77b589db82653cf607a346"
 },
 "combiners/BL/decisions.csv": {
-"bytes": 3304,
-"sha256": "993eb1556160fb1bb25a42cc59756ae6218f14c4552c21dc35a282d7acb65ba8"
+"bytes": 4941,
+"sha256": "df4cfb4a5b38ad0c9baf2cd049cdec3f7002b0a839b9601c0105ffc9ef579b13"
 },
 "combiners/BL/decisions_sleeves.csv": {
-"bytes": 10059,
-"sha256": "8faedf78c335d5711e74def9b0f9cc4de25db5dadea14b99286516eb9482a576"
+"bytes": 15071,
+"sha256": "7cb02821e58aa05f57fffe7f6ed3bb88cc3273a3e9b13fea82722cf4b4997c65"
 },
 "combiners/BL/nav.csv": {
-"bytes": 227,
-"sha256": "86e85f2301d1aad338517b20ae9cf7acef3907d85e55adf4692739d52663cd7e"
+"bytes": 372,
+"sha256": "ca8042460afec5a8b882cccb6b3b5197ce965016d90f254055ad65f05619bf5c"
 },
 "combiners/BL/positions.csv": {
-"bytes": 1657,
-"sha256": "868873b275701e706c50283d9ec06ad2d61797b39229448fcff9b329e126a440"
+"bytes": 3295,
+"sha256": "36a5af055303b034632ad8212ba4e23ea0cb24f95707c4721fb2d4c4e884c7cd"
 },
 "combiners/BL/positions_sleeves.csv": {
-"bytes": 5042,
-"sha256": "4b4e1bc55622fb5c5b9030e135616c5b5a43c134af32734669fd3bc19d198c45"
+"bytes": 10050,
+"sha256": "ba3228749c2aac2c0135135aa8e724c89c35bda5aa6bfb318511460a93ecc283"
 },
 "combiners/BL/sleeve_pnl.csv": {
-"bytes": 1600,
-"sha256": "2cd678d137134d186189eb8fdf6578b91739f93884ecff279476fd9462c45dee"
+"bytes": 3174,
+"sha256": "4d361e3cb0e8af8dc606f7f375abcc93f9b861c27331e649e546a89744014c39"
 },
 "combiners/BL/trades.csv": {
-"bytes": 2662,
-"sha256": "f32d7b2ad2ea6cc2b9cf230cea9ad8a8c682c0ec905d1f4329ec9d228ae8b62b"
+"bytes": 5384,
+"sha256": "16875c956d30576bb8f349aa386cb3509aa6195f65ebbe7f92b756c9b1dd5360"
 },
 "combiners/CVAR/decision_dates.csv": {
-"bytes": 36,
-"sha256": "05942c3df4aca8af96f88ef9742889e883a91f4684d6dfc94820a866c2a4971d"
+"bytes": 47,
+"sha256": "2387a587a7d97cd9c302ed7558d8c9b6dc99a829ec77b589db82653cf607a346"
 },
 "combiners/CVAR/decisions.csv": {
-"bytes": 4654,
-"sha256": "ee46c985191b8301472232b443b3b73010948dcfedb1af5970cece593a06dbe7"
+"bytes": 6964,
+"sha256": "bdbb2405389033eb20ce3c88b7fc6aa3ae9bbcf24e95a4b62761f51534f99b9b"
 },
 "combiners/CVAR/decisions_sleeves.csv": {
-"bytes": 12555,
-"sha256": "15fddfdf009bc9c1fc8654243589c0806c3d1b037179b9dcc655ed5f2127db08"
+"bytes": 18801,
+"sha256": "8baff7c79f83007446641d9df82775437c83766fa54ad8a5e6d83e3541b1c740"
 },
 "combiners/CVAR/nav.csv": {
-"bytes": 226,
-"sha256": "f9c2f3f2042386c031044f80e5ef84f8d3122e7d32d1431bf4256ce281e5f06a"
+"bytes": 377,
+"sha256": "a68779dd683dc1729687e51bfd5efb76819fd6afd3988f7b1cf51c07fbf68370"
 },
 "combiners/CVAR/positions.csv": {
-"bytes": 2330,
-"sha256": "1ebc1ed5eadd436e0a94731cc4380a78b3e3696e49ebabb5aee535755544b025"
+"bytes": 4645,
+"sha256": "fe02a686becd034783c7236327b94aa0972500f75c6d40fdae630fe0b4864db0"
 },
 "combiners/CVAR/positions_sleeves.csv": {
-"bytes": 6282,
-"sha256": "cbe536502deffd196ee57a6e6fca46bd1dc0d7dc5849dbe8a75346e4d7e23cd6"
+"bytes": 12546,
+"sha256": "24cd6417cc604aa389b4ef84d75179398080a3f55231c104c010eee180779add"
 },
 "combiners/CVAR/sleeve_pnl.csv": {
-"bytes": 1792,
-"sha256": "6fa04d4ed456b5d75d18df5b65cb0af214878776830a34c97436510449c3c185"
+"bytes": 3553,
+"sha256": "6394033b34ad1ed9ef6d57d568adbd5ae31c5be08c435c1286bcf5f27c4ca16b"
 },
 "combiners/CVAR/trades.csv": {
-"bytes": 3710,
-"sha256": "f778e540be9e66d49e10acd6bae87923d434e09f23c1991ab40f70f64f0a373b"
+"bytes": 7534,
+"sha256": "4c321ea28b17703c5141ae3c6822ae3f361dcb24eff77633d50ad3750b652c6c"
 },
 "combiners/DRO/decision_dates.csv": {
-"bytes": 36,
-"sha256": "05942c3df4aca8af96f88ef9742889e883a91f4684d6dfc94820a866c2a4971d"
+"bytes": 47,
+"sha256": "2387a587a7d97cd9c302ed7558d8c9b6dc99a829ec77b589db82653cf607a346"
 },
 "combiners/DRO/decisions.csv": {
-"bytes": 4732,
-"sha256": "efe60fb01f41bb5d13ae8733b1f7c5df9ac189eafa62356f48c55d890aacf305"
+"bytes": 7093,
+"sha256": "fe8a88e79bae0f898da600eace65683d8d4a2a3f324edff7eb1800b4c85ffb8c"
 },
 "combiners/DRO/decisions_sleeves.csv": {
-"bytes": 43595,
-"sha256": "580d5d1d436f3a4071e086fb4020c1c1c7ba63d8dd86ea9fd3ef7683792107d4"
+"bytes": 65439,
+"sha256": "ee007757af6342e805994aebb0e2dc1dc6cac6ad726857ea919e777d4e64bdc9"
 },
 "combiners/DRO/nav.csv": {
-"bytes": 228,
-"sha256": "11db3ea29c529abd88ff01c6b2d28c4dcebc5261c5c7a5c5abd89855c1bc344d"
+"bytes": 373,
+"sha256": "808fabd48220e287eadcc840bc1878fb7ee7a3f56c4e43965f37e39644a32fc0"
 },
 "combiners/DRO/positions.csv": {
-"bytes": 2384,
-"sha256": "ce48ceacec12a5e8ff3ab438e5d002f973902244bb5b749927f75576c9588c37"
+"bytes": 4723,
+"sha256": "4fff97a4fdecde8d1103aa994b3aaca10ef98f2f6a18c1c96500bd07f681ffe4"
 },
 "combiners/DRO/positions_sleeves.csv": {
-"bytes": 21794,
-"sha256": "24a7a7e69ac4d4cb01e094b13ae36679d3f7949501bb57de5d414dcc0c929a81"
+"bytes": 43586,
+"sha256": "23a7e4d56e81c66e1d9bf1809145ad474941a20901eff8a0c2d2c8910553888a"
 },
 "combiners/DRO/sleeve_pnl.csv": {
-"bytes": 2257,
-"sha256": "316b8587af5666a844db3f0b80ff3f13d698b667463b7b526e51284f48341bc1"
+"bytes": 4460,
+"sha256": "b3071e3a87ee79c9597298c0566fc2667a6f31d79ced0e0f42fca3cddf1e826e"
 },
 "combiners/DRO/trades.csv": {
-"bytes": 3802,
-"sha256": "47a08ea153bd1b48e07215934fccdd5eb311c575c25340cefb78ac73aba1073e"
+"bytes": 7675,
+"sha256": "484453b6f0f88cb2b736b48b96ba6292cd5fd9645f56a827ec9a037aa75f62ee"
 },
 "combiners/E2E/decision_dates.csv": {
-"bytes": 36,
-"sha256": "05942c3df4aca8af96f88ef9742889e883a91f4684d6dfc94820a866c2a4971d"
+"bytes": 47,
+"sha256": "2387a587a7d97cd9c302ed7558d8c9b6dc99a829ec77b589db82653cf607a346"
 },
 "combiners/E2E/decisions.csv": {
-"bytes": 4743,
-"sha256": "7a2abd7b9591ef23503cd3ca8bfa8c0287c1c45419f50e2747dacff4f243f19b"
+"bytes": 7099,
+"sha256": "34d04d70f491f52215540c563f6d8045bbccd06520335944cf8dcb618492f860"
 },
 "combiners/E2E/decisions_sleeves.csv": {
-"bytes": 43547,
-"sha256": "c2a3bb3fe206f89e15447d27e7061f0b6f9cabd9a826ae27ddedc6aae0d73de8"
+"bytes": 65344,
+"sha256": "226f6a109947a142e3bfef962513e57af6ea8aa130a064d1cb906cad6e25f181"
 },
 "combiners/E2E/nav.csv": {
-"bytes": 228,
-"sha256": "2986007bcbd876a72d3dc0048a4ff1450b3cfff137969af8342c220da6839162"
+"bytes": 374,
+"sha256": "05f51dd333d5d57dfdee6c8aab3af2e91daf7b0baddcbbf0c978b524e42e2d3a"
 },
 "combiners/E2E/positions.csv": {
-"bytes": 2376,
-"sha256": "251183ef0e89fa5cc245c2426198f36ef4057bebaf1421088b73df5959032192"
+"bytes": 4734,
+"sha256": "dea9e33a4a4cf397fb802a78018e1e3c39f50795af2cdf3606f444bc2691000d"
 },
 "combiners/E2E/positions_sleeves.csv": {
-"bytes": 21747,
-"sha256": "12447559ba641876a112e4b91d49fecfd53a88ee54412da5efdd36bb98a397bd"
+"bytes": 43538,
+"sha256": "6b1ad918d843e4610a71ef9e57437c961e1786b7c945c53f814f5a394ff8153a"
 },
 "combiners/E2E/sleeve_pnl.csv": {
-"bytes": 2256,
-"sha256": "368897cca4ca890b04b212ef98fe8ee3347c72f77cbb031d3d12f26eeea20704"
+"bytes": 4456,
+"sha256": "8058577b20649e072c173290ecff69a61c0986740c83201b969dbde5d10fb7d9"
 },
 "combiners/E2E/trades.csv": {
-"bytes": 3791,
-"sha256": "bfc81098c4a2535abb959387493a1c3cb7556a5438a0a80f4b1424c851860379"
+"bytes": 7645,
+"sha256": "cc06747cd85de14304959bdf1f6e4325d9c8aa7a99ad2991734dcfd9d93e2952"
 },
 "combiners/EG/decision_dates.csv": {
-"bytes": 36,
-"sha256": "05942c3df4aca8af96f88ef9742889e883a91f4684d6dfc94820a866c2a4971d"
+"bytes": 47,
+"sha256": "2387a587a7d97cd9c302ed7558d8c9b6dc99a829ec77b589db82653cf607a346"
 },
 "combiners/EG/decisions.csv": {
-"bytes": 3356,
-"sha256": "d00d2ddb155ad5585b060a84fe1f37d2bcd84cdfd23c9df87ae10f955a7a7a26"
+"bytes": 5023,
+"sha256": "99cd7c22b29b4d280f3ff90951f49a75632149ba3e5e954335d398a9e912a70d"
 },
 "combiners/EG/decisions_sleeves.csv": {
-"bytes": 31382,
-"sha256": "f01fc7ff357e7df9ca06a3ab1faa50ec810bd264541e661ce921fab7a9280c92"
+"bytes": 47043,
+"sha256": "35a4a478179c221377d64d00f0018f3273ff199e17a4bbbc15ffee53b535f70d"
 },
 "combiners/EG/nav.csv": {
-"bytes": 226,
-"sha256": "1d6cfdd564aa17139727f0824e32ea0c110b0a9d808f506c2e9c263bef822a5e"
+"bytes": 373,
+"sha256": "a7dfa37e5f53b6ab90a74da5e7ee7fd672dbb684726520475cbac31fdb6eb23b"
 },
 "combiners/EG/positions.csv": {
-"bytes": 1681,
-"sha256": "50330fedbb558d8b3ca8164b07ff655183bbb107aae764827d172a2199b7d8c9"
+"bytes": 3347,
+"sha256": "d2997e89c7259fd6b320cdbe53de3ac82e04d74b699cff5a037836bd4942d31d"
 },
 "combiners/EG/positions_sleeves.csv": {
-"bytes": 15698,
-"sha256": "b1677e2a4d98991941c9e51ed7fb5b1374bc13ae3bed81ec532a3ab02963b3f2"
+"bytes": 31373,
+"sha256": "f32fa37485555deef3f94bba73ada712cdc4c4dc64a8d8f238dccf9793b219e9"
 },
 "combiners/EG/sleeve_pnl.csv": {
-"bytes": 1971,
-"sha256": "6651e38129f1203cf4d876b19f41e044957756e859d3545920b701124921e373"
+"bytes": 3906,
+"sha256": "ddfce6138bf95d2ac8de242d95ef0e106fe4680d7f1751c7bbc05dd9e7c7bacc"
 },
 "combiners/EG/trades.csv": {
-"bytes": 2687,
-"sha256": "3cfbcf364338f4e1b5e2d70148e6a79aed9b42dc23075bd91ee83d00991f0657"
+"bytes": 5307,
+"sha256": "60939ac8e47fd2aff411e1c69e4faf9aeb26a97c434b06ac3f5b3d1bc523d490"
 },
 "combiners/ERC/decision_dates.csv": {
-"bytes": 36,
-"sha256": "05942c3df4aca8af96f88ef9742889e883a91f4684d6dfc94820a866c2a4971d"
+"bytes": 47,
+"sha256": "2387a587a7d97cd9c302ed7558d8c9b6dc99a829ec77b589db82653cf607a346"
 },
 "combiners/ERC/decisions.csv": {
-"bytes": 4673,
-"sha256": "9bb09fae87de1edb00ed2c2c6884e7104c8d1a7f89833f4c0487d36031e57096"
+"bytes": 6997,
+"sha256": "fa9172e1d2e0ae7b512b04e67145c56bc5f70ef5f67b20c8293d0dabe6c9301c"
 },
 "combiners/ERC/decisions_sleeves.csv": {
-"bytes": 43446,
-"sha256": "66a7ad2791ff10950207d1b2f8f42caa3b504fff3b8ff320093e304ed9f5f79c"
+"bytes": 65177,
+"sha256": "0c61ebdb30529afb139769dcd55943701334cf118f78c71ee5f17ac574f55185"
 },
 "combiners/ERC/nav.csv": {
-"bytes": 226,
-"sha256": "0f873aab8e027c4c480cd28c8cfb5eb1db628122a7255cea9cba9ca3e24180de"
+"bytes": 374,
+"sha256": "a6220a79bc237b8d49236220423ee19f99b012217b3578249808ecfff95204e9"
 },
 "combiners/ERC/positions.csv": {
-"bytes": 2344,
-"sha256": "416a59e59a4731b25293d00c9bde439efececf2aa7d6f8787d70488db735828b"
+"bytes": 4664,
+"sha256": "cbbeca419fd59f5806937caedf5f66176001de42be843e27dba5b93ed00ce98f"
 },
 "combiners/ERC/positions_sleeves.csv": {
-"bytes": 21715,
-"sha256": "ba28f0d3504e51636513d26ae90063e4ac5b16c3679c147dec39e08c149f60a0"
+"bytes": 43437,
+"sha256": "79b69b48ba99732eff9e392096d9d3b4c13e309cdb76703338cc844587c7354e"
 },
 "combiners/ERC/sleeve_pnl.csv": {
-"bytes": 2251,
-"sha256": "661a9c808f95d7286c7482b823c3f9a7343e392275e274992e6444e1bba19196"
+"bytes": 4459,
+"sha256": "50456ac9ca3734fe2dfce8de17711e72e2535cb941a115376d9418190bce5e31"
 },
 "combiners/ERC/trades.csv": {
-"bytes": 3755,
-"sha256": "1642d668bbcfcc192c268dddc614a6d83da1e79af9d8c846a106485a61e19e97"
+"bytes": 7605,
+"sha256": "e7256635f6d56b7719b84e15f53bd5fb2b8177d7117c18a10a891f1e99966397"
 },
 "combiners/EW/decision_dates.csv": {
-"bytes": 36,
-"sha256": "05942c3df4aca8af96f88ef9742889e883a91f4684d6dfc94820a866c2a4971d"
+"bytes": 47,
+"sha256": "2387a587a7d97cd9c302ed7558d8c9b6dc99a829ec77b589db82653cf607a346"
 },
 "combiners/EW/decisions.csv": {
-"bytes": 4720,
-"sha256": "7255ff144dc940a588ac9a7525a4d381e01ea77c635656069a5b0c3dd2c52c99"
+"bytes": 7072,
+"sha256": "708946163cb3282cf2c81db4b75db3393dbbb9335b2a4357a47161c13bf49c62"
 },
 "combiners/EW/decisions_sleeves.csv": {
-"bytes": 43478,
-"sha256": "1ce8409540ccfff3f062a5bdd55c6b3de97c1d144c4f3020d75157c48a76e770"
+"bytes": 65242,
+"sha256": "4ec153c791bee204ae31db7ea64fd874ab3705a7cb2d7017293172e9066f1e84"
 },
 "combiners/EW/nav.csv": {
-"bytes": 228,
-"sha256": "901481378247af06b336cb9f5bc708689b5d794b6cea9a33ece2a3f48313bf9d"
+"bytes": 375,
+"sha256": "2bf355b8988e67b512baee8fb86ebf1093172bc495c47cfc4ab4c1108bf57a9d"
 },
 "combiners/EW/positions.csv": {
-"bytes": 2362,
-"sha256": "1735759e7e99c060058fd73cf310fd3e6b5c6f3a931e65c844708aa5b72dcc05"
+"bytes": 4711,
+"sha256": "3f2f712a53eb3796ed31b047a0a77341285d6f5ddddb79cc30d05e9d35828977"
 },
 "combiners/EW/positions_sleeves.csv": {
-"bytes": 21714,
-"sha256": "8680bb9b275b29d40450dd4c467e88298a2e803a91e5ce8f9d16b3668ed06239"
+"bytes": 43469,
+"sha256": "762f30007b926a07ada8c7f01e53a4e029f519da5d52dbe2c57f94aa9b4238f1"
 },
 "combiners/EW/sleeve_pnl.csv": {
-"bytes": 2250,
-"sha256": "0443c969ffbdcd5da61b1a3006edd11514750ca23cd9f118babe0ef18ac49f78"
+"bytes": 4459,
+"sha256": "248a8cbd9ce427147c6b0de117f80fc76b8c771c24df6f5396a3a4714bd101b6"
 },
 "combiners/EW/trades.csv": {
-"bytes": 3774,
-"sha256": "0afc1221d5c06e18a581e86398a7a54cc18dd4a453b62de15d993c8cdd864e51"
+"bytes": 7648,
+"sha256": "5eccc6927d694b10904d09c6da3e4d8b21b5c28d90134e919f5f4ddbed5729d9"
 },
 "combiners/GBM/decision_dates.csv": {
-"bytes": 36,
-"sha256": "05942c3df4aca8af96f88ef9742889e883a91f4684d6dfc94820a866c2a4971d"
+"bytes": 47,
+"sha256": "2387a587a7d97cd9c302ed7558d8c9b6dc99a829ec77b589db82653cf607a346"
 },
 "combiners/GBM/decisions.csv": {
-"bytes": 4682,
-"sha256": "7dc95884eaea6b21b82559ae8f7ee7c3d068d0d6a548526c3349add0fba39e02"
+"bytes": 7014,
+"sha256": "9da142d046beb734e8879e663b4d6a6cc5e23b3bcd9fb00eaa27eb74150483e9"
 },
 "combiners/GBM/decisions_sleeves.csv": {
-"bytes": 43562,
-"sha256": "78d9986e21dea8478b517d6f1b71b8891d8d0cd68bf22e70b46f3a11eeaf4b5d"
+"bytes": 65404,
+"sha256": "171e716a08fa415148309726257210e1b0869c41fc0c7b454bfb7f7762619113"
 },
 "combiners/GBM/nav.csv": {
-"bytes": 225,
-"sha256": "278e69eeaf1102c7b9ce1a7889da1d9ae888302341e262bf191ddca83d9cb015"
+"bytes": 371,
+"sha256": "f3f14c3245b67dc7eaeae14dc5ea9dad734f44f4a81fdfbd5987d24aceb84b30"
 },
 "combiners/GBM/positions.csv": {
-"bytes": 2343,
-"sha256": "6e7d8b141ec300f13a5e8d02ef582d9db4d62c6e69f823e6456f1385a58e7fe2"
+"bytes": 4673,
+"sha256": "50b2a630b54735773b97c746283f3aa283b48d28a25337eae9614592476fb295"
 },
 "combiners/GBM/positions_sleeves.csv": {
-"bytes": 21726,
-"sha256": "ba16854bbdb99bc999214dda6d517f4c8f4009fa41e409d867e1d33e7517bb03"
+"bytes": 43553,
+"sha256": "ddf7239a09e07b31b61d3185d5e047eeed370a2cec07539d732c97711d2af00a"
 },
 "combiners/GBM/sleeve_pnl.csv": {
-"bytes": 2254,
-"sha256": "74ddad9ea3d0ac9f0193d74eed5322a40cc5b6a0a52a96bfe0a16d89c726575f"
+"bytes": 4461,
+"sha256": "d5de1a1c8180c2d4ed6c6fa524df4dc8f24fef59b6628083bf83f6bdab03c237"
 },
 "combiners/GBM/trades.csv": {
-"bytes": 3757,
-"sha256": "e6692f88d97b261c24beb6c3d8d6f30dc2fab21652fec510f93881141440d0b5"
+"bytes": 7562,
+"sha256": "55e2fb1ae8eadd12feb2807cfdb3b52f6c429985259bc19fca352ce600839c57"
 },
 "combiners/HMM/decision_dates.csv": {
-"bytes": 36,
-"sha256": "05942c3df4aca8af96f88ef9742889e883a91f4684d6dfc94820a866c2a4971d"
+"bytes": 47,
+"sha256": "2387a587a7d97cd9c302ed7558d8c9b6dc99a829ec77b589db82653cf607a346"
 },
 "combiners/HMM/decisions.csv": {
-"bytes": 4654,
-"sha256": "af3be5e4dd8712b89ee3c29190484608154a1ec26063276f2a44ba6792616f69"
+"bytes": 6967,
+"sha256": "7dbef10730ccf5f7be40a9c1ad8a8dbc248c4f00b746e7d05bf3b85a791c2eef"
 },
 "combiners/HMM/decisions_sleeves.csv": {
-"bytes": 43631,
-"sha256": "c6c84af6bf4bd0a552d4d3a7eb4fe093c6d57d232445122510a0e582e76df7fc"
+"bytes": 65451,
+"sha256": "5aae5e5a5bd06637ef60f6dd70bc8eaeb514c22f14651a7db83f34af293f63d0"
 },
 "combiners/HMM/nav.csv": {
-"bytes": 226,
-"sha256": "3da0c32b93cb3d407f8fa259975a16181a01c9332cf0d0a4ef40a77642cef478"
+"bytes": 376,
+"sha256": "8528b7d104038209bf62dc426aaf9595ccd3fecde209553b214cb1f7c796b6af"
 },
 "combiners/HMM/positions.csv": {
-"bytes": 2330,
-"sha256": "39009296914045e087da20e8109ea9667d79fb0d07bbfabdc708bdea38060d24"
+"bytes": 4645,
+"sha256": "cc340e5d18265200957c51f3c292ee03b3a77000c45381356d01e33f294dce85"
 },
 "combiners/HMM/positions_sleeves.csv": {
-"bytes": 21779,
-"sha256": "5b7d920485800f3b54ad35b9b7ffd4f7357baa6515e8bd0b8cd03aaedac33256"
+"bytes": 43622,
+"sha256": "1d51aed05683a89c2e5b09b6e74886ed535ef9d90c21d01bb5a769a226c82895"
 },
 "combiners/HMM/sleeve_pnl.csv": {
-"bytes": 2251,
-"sha256": "08543ce49c014dea615329b670c208bde1c339ff7c1f36889b5835ed11ff8b52"
+"bytes": 4452,
+"sha256": "0335524ac1b77c54a98eb401927d8b0a112c986450a5b1cc1e8bbd19898dfd3b"
 },
 "combiners/HMM/trades.csv": {
-"bytes": 3729,
-"sha256": "4e68ddceb99c40267d47a1bf09f9d9a7f3bc50ce830b52724ab7e9d507296a4d"
+"bytes": 7591,
+"sha256": "a2a188ed1840394e1bf717d41be41c0c5885b2e2338cc122b8622e224736d2bd"
 },
 "combiners/HRP/decision_dates.csv": {
-"bytes": 36,
-"sha256": "05942c3df4aca8af96f88ef9742889e883a91f4684d6dfc94820a866c2a4971d"
+"bytes": 47,
+"sha256": "2387a587a7d97cd9c302ed7558d8c9b6dc99a829ec77b589db82653cf607a346"
 },
 "combiners/HRP/decisions.csv": {
-"bytes": 4689,
-"sha256": "a8307324f7adbb7d36a7473fac381793a1ebee65f8798b6666a8fbcbf83f7b9d"
+"bytes": 7022,
+"sha256": "d94dce58e9d7c3ebc0a5f38e37600df7d5688d077360184df1891e30bf834ac2"
 },
 "combiners/HRP/decisions_sleeves.csv": {
-"bytes": 43847,
-"sha256": "dbd7a90dcadadad2d44bb8bb948aea15f4713b39833284910f85cc40354cd14c"
+"bytes": 65800,
+"sha256": "ebd9026417d4f14e0e17e74a4d9c2033fe9cd8accd6ddafb9f204258925c6066"
 },
 "combiners/HRP/nav.csv": {
-"bytes": 228,
-"sha256": "48f3947d1e29c57ddfcecb84925eaf72f59655628ce568d1d98561f71bb4480f"
+"bytes": 376,
+"sha256": "d09b5acfa7517ab632b5b7469b5645a79666bd2fb76d6cbcd063c46c82e8452c"
 },
 "combiners/HRP/positions.csv": {
-"bytes": 2355,
-"sha256": "f776859dba7057e1128e7809e7b10c80f622e2361271c05625ac83ca3f00a9ad"
+"bytes": 4680,
+"sha256": "4508dbe83b1271fb9d2e133173bcc1f3f904d1edacc2a612f163327d494b95d3"
 },
 "combiners/HRP/positions_sleeves.csv": {
-"bytes": 21905,
-"sha256": "635381fdb62a71b72f2ebc78f4b0aa65a41450137a2fd9c3302a4dbf79597244"
+"bytes": 43838,
+"sha256": "515d09148d577f269211c17aa3abc4292ad5eeab0ccd5012dae9649bf404d5d1"
 },
 "combiners/HRP/sleeve_pnl.csv": {
-"bytes": 2252,
-"sha256": "63a7da3c039286aaaab8d9979ac730d7796c8bc9b30a2810b94ec8e38f412171"
+"bytes": 4457,
+"sha256": "2adb29cb2a96c81ced540901e0f590c166b20df0b9b4e5f3ea39ee2826aad078"
 },
 "combiners/HRP/trades.csv": {
-"bytes": 3759,
-"sha256": "aed39e4b29ce5406014019fee595992042624d404e0617b15e173e0b58bc032b"
+"bytes": 7618,
+"sha256": "05029c3f54373355517d61cd341bad8570fa6455af255ac588a4ddbf7f934a9f"
 },
 "combiners/IV/decision_dates.csv": {
-"bytes": 36,
-"sha256": "05942c3df4aca8af96f88ef9742889e883a91f4684d6dfc94820a866c2a4971d"
+"bytes": 47,
+"sha256": "2387a587a7d97cd9c302ed7558d8c9b6dc99a829ec77b589db82653cf607a346"
 },
 "combiners/IV/decisions.csv": {
-"bytes": 4711,
-"sha256": "6ffee613aae04e866fcd3d15e525929dc1c669e573c85caeb3984ef59e06dc5d"
+"bytes": 7058,
+"sha256": "e471aa01ac15dfa7c9242062e312e60f26e9660929e11f5d57dcd551c1f5bb1e"
 },
 "combiners/IV/decisions_sleeves.csv": {
-"bytes": 43430,
-"sha256": "7cc59b9c9d09f7abd6bfe72805664f0ea1876d9a29ce523f99f6f331e31b72a8"
+"bytes": 65149,
+"sha256": "ba5ada84b8d838e7caf5c66f984e9b011340756b243a4c508612fc9e162d053a"
 },
 "combiners/IV/nav.csv": {
-"bytes": 228,
-"sha256": "6bae9a613a9c9984ebc6573aad47557fafe59d90598561cde79d788c5e0c2edc"
+"bytes": 375,
+"sha256": "c9058b8d7f8399e01cf9081bde74e4a63c48560a772165c67027f7ecd496ccf2"
 },
 "combiners/IV/positions.csv": {
-"bytes": 2362,
-"sha256": "5be313f82dc83702de71376f8479e43148274bc90c9952e07b59d0770da70c9d"
+"bytes": 4702,
+"sha256": "86b06a776ac09ae3ef6058d399dea4376147e8b5b4a29ee5bfb1fc0fd37841bd"
 },
 "combiners/IV/positions_sleeves.csv": {
-"bytes": 21690,
-"sha256": "198aa945321ab6c2255d79628e4a446f59406a06c52b5da70db4434f12cb2e35"
+"bytes": 43421,
+"sha256": "a7b759080040fea9f26a337fe3e907642094a6903bc2c9f74633bed966e37ddd"
 },
 "combiners/IV/sleeve_pnl.csv": {
-"bytes": 2251,
-"sha256": "be3866e207e0221404325c969611fc27febabfa25d5129f7df5fe056b109a172"
+"bytes": 4450,
+"sha256": "b78d2f753c0b7ec45c5c6751e39487bed698a45af490909ce954c181e15ee1db"
 },
 "combiners/IV/trades.csv": {
-"bytes": 3783,
-"sha256": "360032e397aa16804f15f1749f240297c56333b851505770db8f9a42e62650c3"
+"bytes": 7647,
+"sha256": "3d012741be1d45ab76df93f229906653e69fd4da88aeb1ad062adb596db3cd81"
 },
 "combiners/LW_MV/decision_dates.csv": {
-"bytes": 36,
-"sha256": "05942c3df4aca8af96f88ef9742889e883a91f4684d6dfc94820a866c2a4971d"
+"bytes": 47,
+"sha256": "2387a587a7d97cd9c302ed7558d8c9b6dc99a829ec77b589db82653cf607a346"
 },
 "combiners/LW_MV/decisions.csv": {
-"bytes": 3541,
-"sha256": "de8a254ad1949f8c4294fe4f87200b3a33e570353e0b8881b9432f6559438cdc"
+"bytes": 5302,
+"sha256": "a5b572e93980964c98f10495a3354a4907cda38c342f8a70bccfc3a4351a09a1"
 },
 "combiners/LW_MV/decisions_sleeves.csv": {
-"bytes": 27167,
-"sha256": "1639e6e56c9b295c0815e5ca5056a2087c771778e109d7aa0f82dbcd6ef13dbd"
+"bytes": 40730,
+"sha256": "0b1463ad526f9a9232e2c1293f9de898a7e1ac83949772f1e0642583eb3c4446"
 },
 "combiners/LW_MV/nav.csv": {
-"bytes": 228,
-"sha256": "54f28a52e79ef64dfb020c4676deb2b15950177501fa4f4081e591930e9b91c1"
+"bytes": 376,
+"sha256": "ebcbdd2aed09732c6518bab16f52539f3ed8dbbe26814c09b371d5305880cd2b"
 },
 "combiners/LW_MV/positions.csv": {
-"bytes": 1777,
-"sha256": "eba60863c83c2263c82b44bad1ff49fada80939a1da7a1e688f7c8fd781573ac"
+"bytes": 3532,
+"sha256": "00c99c9bc1e03f0484e90ee2d48a177d85f744654f5868282d5864dbef4ba12e"
 },
 "combiners/LW_MV/positions_sleeves.csv": {
-"bytes": 13600,
-"sha256": "a7d39066f7358c1ff2c8e9a4ce6cf50b38bf103bf1babed3ae62484aba1ad384"
+"bytes": 27158,
+"sha256": "d79f4269afd244814b29c3dc027b5eb8a4cd1630d909707edef75c47deb2d313"
 },
 "combiners/LW_MV/sleeve_pnl.csv": {
-"bytes": 1867,
-"sha256": "d44da83690245cc5e94e638061c2910494a329deb431e49f2d800ee83a2af912"
+"bytes": 3701,
+"sha256": "38f91085e7703118754e3b2b794511c00052cb39f9e964b7b39096d9bb4266dc"
 },
 "combiners/LW_MV/trades.csv": {
-"bytes": 2832,
-"sha256": "f0c61cbb6673b1099351cbc04c6ab159815a729b1261325b96d1969ef55a78de"
+"bytes": 5714,
+"sha256": "9ad62fb89ec56b4b4ec1b1ec9d5cceb2a97c765b3c48ded105d1195d987e56ea"
 },
 "combiners/MDP/decision_dates.csv": {
-"bytes": 36,
-"sha256": "05942c3df4aca8af96f88ef9742889e883a91f4684d6dfc94820a866c2a4971d"
+"bytes": 47,
+"sha256": "2387a587a7d97cd9c302ed7558d8c9b6dc99a829ec77b589db82653cf607a346"
 },
 "combiners/MDP/decisions.csv": {
-"bytes": 4681,
-"sha256": "e59bf09d36b4074daa69d5ca79d3e6fe26ec0c614df53fe10bbc5e3545e801d6"
+"bytes": 7008,
+"sha256": "3c3b0ab8467ea9249b9555de9a2167e68ecb4fc7b158185495f50d397f393ba0"
 },
 "combiners/MDP/decisions_sleeves.csv": {
-"bytes": 17846,
-"sha256": "2cf9ffdb9886d742bbecf06a11195da1d6b1b639afa0f983e82b072257340748"
+"bytes": 26781,
+"sha256": "a2fd6b280c0e3bf6224ab0941b2dd83b6fd039916dc04b8ae492d73ad3e5e424"
 },
 "combiners/MDP/nav.csv": {
-"bytes": 222,
-"sha256": "54b74de9a28134a957cf3a802007a6dd017223a6f2d62fa13f3b7cb24a1127a1"
+"bytes": 367,
+"sha256": "b317c8a0c966562e786330589cad3358811931499250946d7457bc61bc620cf6"
 },
 "combiners/MDP/positions.csv": {
-"bytes": 2343,
-"sha256": "7d5add2e0f91fcd2d0f41731df4a8ff67b826c29d32d48dc00cd5d5a75afe848"
+"bytes": 4672,
+"sha256": "03b4ce4fa633e1dbaa3d1949316349c724395348f51ebe9ac24513784417feb1"
 },
 "combiners/MDP/positions_sleeves.csv": {
-"bytes": 8891,
-"sha256": "ac779a35f2e01f030af43ce7cdd4757208ccaebc5a40e42162d1802da2a6f838"
+"bytes": 17837,
+"sha256": "a72e72f6337dab69318ae8a033e764851f45ce66715c34392b7e0999e9b1a183"
 },
 "combiners/MDP/sleeve_pnl.csv": {
-"bytes": 2017,
-"sha256": "bee4eec2faf923a68d0e5660ae3d5f9134c041faac05389f05716e42e9760e26"
+"bytes": 3992,
+"sha256": "bcd734f21b612a0f1e2c62a72b00bcce888162f1b35eace15f221be3e20b8143"
 },
 "combiners/MDP/trades.csv": {
-"bytes": 3746,
-"sha256": "b65d95c779e2972b7e9a3fb312ac0504f073957f479934276ebccd2f5e0629ba"
+"bytes": 7607,
+"sha256": "07e174a020b8e6701499a85dd33643d1920e0c53eb050057798e4a83004f389b"
 },
 "combiners/MV/decision_dates.csv": {
-"bytes": 36,
-"sha256": "05942c3df4aca8af96f88ef9742889e883a91f4684d6dfc94820a866c2a4971d"
+"bytes": 47,
+"sha256": "2387a587a7d97cd9c302ed7558d8c9b6dc99a829ec77b589db82653cf607a346"
 },
 "combiners/MV/decisions.csv": {
-"bytes": 4081,
-"sha256": "8760977037c241123d18de6d3e512d93206b2bd6cb9e6c5c0336d7a64d4455fb"
+"bytes": 6113,
+"sha256": "52ace28769c12ba06c7feba84c86490174a69b5de5b43697a4cb543b4bfa68aa"
 },
 "combiners/MV/decisions_sleeves.csv": {
-"bytes": 28464,
-"sha256": "33056915897a4265624a6ffea73aa9aff6374e63057263c7d226d45414ba499e"
+"bytes": 42684,
+"sha256": "95c076719891ce0f4b676dc0f852960f12a97f5637410004bc27d56a5d73035e"
 },
 "combiners/MV/nav.csv": {
-"bytes": 228,
-"sha256": "56d4c88f7ef3733ca3149065964bdb7d6ad7b6746f2fdc296812b6590ddf211d"
+"bytes": 375,
+"sha256": "ccd976dd7a04fd868d53d4682815d08a732f21151f218c26f1549a288e448a3d"
 },
 "combiners/MV/positions.csv": {
-"bytes": 2048,
-"sha256": "4c5b26bbd5ca47a930bdf1908f0d8222f3024e2c07e6d5c60c380150a6a4ff03"
+"bytes": 4072,
+"sha256": "05621ef89755477019d9bb014fc5fee6910a9bab7e3f32e6829b2fc40b73f32b"
 },
 "combiners/MV/positions_sleeves.csv": {
-"bytes": 14231,
-"sha256": "b63dc3076424c029bf58b42413861b89eb19bcf5ae12e0e9a7eecff82c8b8c2e"
+"bytes": 28455,
+"sha256": "b63924fe4be7c70665b6db7dc5528335a7149ed645944dd161c1510d54f75606"
 },
 "combiners/MV/sleeve_pnl.csv": {
-"bytes": 1913,
-"sha256": "b9fcdecdd26ff50325aa4718b6c982cedfc9a8a932c9adce4fb9b31fd120e832"
+"bytes": 3790,
+"sha256": "a9d905339c9de4177fda5db7d09acbebde233cf556593b395aad92d7a63dafb8"
 },
 "combiners/MV/trades.csv": {
-"bytes": 3267,
-"sha256": "f2e9758b1a6431ca5dc06f8d1cab3a21eb4ed371b03395140f25697cb2cf4122"
+"bytes": 6600,
+"sha256": "f16ee94068cde592683c5ef5b53228754af2585bf1675224eee2f16a127befee"
 },
 "combiners/NCO/decision_dates.csv": {
-"bytes": 36,
-"sha256": "05942c3df4aca8af96f88ef9742889e883a91f4684d6dfc94820a866c2a4971d"
+"bytes": 47,
+"sha256": "2387a587a7d97cd9c302ed7558d8c9b6dc99a829ec77b589db82653cf607a346"
 },
 "combiners/NCO/decisions.csv": {
-"bytes": 4725,
-"sha256": "57b2b6d2c8c2e777269c5e3faa4ee4d879856e21627895e3648e0865a975880c"
+"bytes": 7078,
+"sha256": "547ee449589db0f11a3d3e4930bd48fd453d3c368d64d4ca47239f46a3c71874"
 },
 "combiners/NCO/decisions_sleeves.csv": {
-"bytes": 43505,
-"sha256": "d18eca41d2b12f16bb4585b257afab3c97f5979fc6da186f1777e9d4c13c387b"
+"bytes": 65260,
+"sha256": "0b13f019e6ea5ef7768d28c64cc2fde977acb4bc3b233976ae52b7a55b1d3e49"
 },
 "combiners/NCO/nav.csv": {
-"bytes": 228,
-"sha256": "e321e078bfe3abed1bf3054ad54bd2f234e65f25c3ac7245be4b3f1334f8d29f"
+"bytes": 374,
+"sha256": "1cd23540e5153fe5d78ba3381653f76dbcfc5a8060a8bd21d3b2d88162ad370c"
 },
 "combiners/NCO/positions.csv": {
-"bytes": 2364,
-"sha256": "9a01bb21655adfa62a3b262ac2792c2f39ba186681bd89a78c5cf74edc02e2d3"
+"bytes": 4716,
+"sha256": "aba59b1f141e6a4e2e26de2aad1f70872cd5b11dd6cd1f8b797f6d9a61a01fdf"
 },
 "combiners/NCO/positions_sleeves.csv": {
-"bytes": 21716,
-"sha256": "25f04ab7d2204c8ba936dcfec3a724cc2218825a5f0189951a0efda6da167f2e"
+"bytes": 43496,
+"sha256": "d6ca39b463aaa59e06269634b2b2fc69ddaa33dd8166b87ab0393920c2bdd62e"
 },
 "combiners/NCO/sleeve_pnl.csv": {
-"bytes": 2250,
-"sha256": "0758dee215392f5a08fbab8d3234e80c92d71b4538d8509e5a7d3416e44bbd47"
+"bytes": 4457,
+"sha256": "828f54d05b47d1caab0ceb688e40baeca2b1efd7f2b2420f0175876b4dec4adc"
 },
 "combiners/NCO/trades.csv": {
-"bytes": 3773,
-"sha256": "b9740e0173e25db1161df53bee9f054cb7be5cc773382811d726c232a8135405"
+"bytes": 7641,
+"sha256": "d51ae2033dd9e493af477f515747fcfe0f9cd6d3d6737c911798ff12c0e6ee5b"
 },
 "combiners/ONS/decision_dates.csv": {
-"bytes": 36,
-"sha256": "05942c3df4aca8af96f88ef9742889e883a91f4684d6dfc94820a866c2a4971d"
+"bytes": 47,
+"sha256": "2387a587a7d97cd9c302ed7558d8c9b6dc99a829ec77b589db82653cf607a346"
 },
 "combiners/ONS/decisions.csv": {
-"bytes": 4836,
-"sha256": "5dc912fcf305c4a7778613cb014e20b5c6b5c0a8ea408c1a0bbb6de689ffe99b"
+"bytes": 7242,
+"sha256": "5ccc83cb01b91f5dd6ad7af700b9d56ca87db2a317e1f87a3f0cb2ae5804809f"
 },
 "combiners/ONS/decisions_sleeves.csv": {
-"bytes": 44319,
-"sha256": "cf7c42d7d878974a9b1b6c8a7b11a4b2da5933ecfed15f2e36a097c3d0ea7f32"
+"bytes": 66492,
+"sha256": "742b22d2d0e0e4fcc78877f2dfd80d2cb3c9dca4de60416a9a452fa960dc5d3b"
 },
 "combiners/ONS/nav.csv": {
-"bytes": 229,
-"sha256": "4f824a200cc70fb0fce393224696dd4944a5cea60efb83bda2814792985781a3"
+"bytes": 378,
+"sha256": "c5db85968708cd2f8cb4b80f61a5043aa472d84d8486ce281f15616656b612af"
 },
 "combiners/ONS/positions.csv": {
-"bytes": 2425,
-"sha256": "3367d56bac5953de155592b6f4675dfa0ae368f5218641a3ea38f98570388cbb"
+"bytes": 4827,
+"sha256": "cdde6a2cdf6edb71797e5188461a5d457b5ab72059c30e0dddb96c787a2ce89d"
 },
 "combiners/ONS/positions_sleeves.csv": {
-"bytes": 22115,
-"sha256": "5366631359168da79d1433267094cfc217b09bb5dc19a0dad14f1cdc032b3b42"
+"bytes": 44310,
+"sha256": "e62f3204cb5624ccc936fd31ecbc942dc8a305ad4532da24484c6dc279ff2ccf"
 },
 "combiners/ONS/sleeve_pnl.csv": {
-"bytes": 2256,
-"sha256": "49318072a821ebd75557903f0317a512cc44a4f08f59a0e8f6dd2ab564b34bf7"
+"bytes": 4463,
+"sha256": "8b77f1fd7f8b3c9f7af815dbb8f479ccf4a69fcca222ec5e9f52e79da485ebf5"
 },
 "combiners/ONS/trades.csv": {
-"bytes": 3835,
-"sha256": "d4acd8f5ebc733f3b634c0c88376de9107a6cf7895a82df5233b4c98c7630b02"
+"bytes": 7710,
+"sha256": "54208b2876db6e6db63eaff406d953ec7b4f57e20664fddb7886868d77460fd3"
 },
 "strategies/all_weather/decision_dates.csv": {
 "bytes": 25,
@@ -524,20 +524,20 @@
 "sha256": "e22b4b88224d1da8c4f68c159a425beeaf1508a294e1a622b0a0b0fc179c971e"
 },
 "strategies/all_weather/nav.csv": {
-"bytes": 225,
-"sha256": "273574ed8483602f11fa48e23f4db609228593342ed6831cc3f5641e26a9c462"
+"bytes": 330,
+"sha256": "e0072860f2c8e3244c32bf02b6f4e82acbd11b87278cd07a1d91244da1d1591b"
 },
 "strategies/all_weather/positions.csv": {
-"bytes": 161,
-"sha256": "e3277cf2130f118c630305bd749128ee03aa689fa43a2281342ff6f7e68e09ed"
+"bytes": 303,
+"sha256": "94690ff5dd0cc58687bd602327586bb64ba00635fc2be53a484025ceff516562"
 },
 "strategies/all_weather/positions_sleeves.csv": {
-"bytes": 228,
-"sha256": "918f40e7cb55515bc3988c77e21bc252834b792aad2bfd9b82864a02c9666ae3"
+"bytes": 430,
+"sha256": "57b683a8dce30c9a6be925a0daa2016caef028803b8fbe704430768939510209"
 },
 "strategies/all_weather/sleeve_pnl.csv": {
-"bytes": 56,
-"sha256": "6b9e535afe08d437f99103544d3cdd6d1c995dccb655b070b4f0d6882b51c420"
+"bytes": 95,
+"sha256": "a2c2ca0c33847cc256916e37897d641d3e217344684c793a70ef43030ea2b717"
 },
 "strategies/all_weather/trades.csv": {
 "bytes": 270,
@@ -556,20 +556,20 @@
 "sha256": "da9920056e8d6dc0e4d55a7ae571b0907e54b869af4510f86d02559cb526abd9"
 },
 "strategies/asset_class_mom/nav.csv": {
-"bytes": 227,
-"sha256": "d51f313f5530adfd5cff7c19785f85acc6e90117024e386cbe11fa422cba39ad"
+"bytes": 351,
+"sha256": "c33bb4976ed6e6c166d08fc4932c43374e5ce1bacb27624db8920ec2655abbd4"
 },
 "strategies/asset_class_mom/positions.csv": {
-"bytes": 779,
-"sha256": "8c644acee9a8f98fdd00ff0660e87397fb5c7d727a7dfaab44f119a7589f4132"
+"bytes": 1544,
+"sha256": "83665181e59ddeee313c1d1a8b297a859bfbf818cc3c33f709a9070686da1a72"
 },
 "strategies/asset_class_mom/positions_sleeves.csv": {
-"bytes": 1202,
-"sha256": "0a81e8a0395246cec49f44f6581e2ade525f33b391424eba7a724d33beac9f0e"
+"bytes": 2383,
+"sha256": "8f8c8da15a42ec5430bc67df00918463acae6e81249461bb8733026af3389a2f"
 },
 "strategies/asset_class_mom/sleeve_pnl.csv": {
-"bytes": 60,
-"sha256": "5ea00ebeaa8b9cc30874edb75a44d2c5be1f6919bcfcd141cfd26cdf8258ebf4"
+"bytes": 102,
+"sha256": "1f100607daa36d7d51ece02ecffb56cc708813f85a522c5f1e6d52c996e56e28"
 },
 "strategies/asset_class_mom/trades.csv": {
 "bytes": 1267,
@@ -588,20 +588,20 @@
 "sha256": "996747ac8b2484fce6008f8405b44d55666215cfce4492f411413e565d23bbba"
 },
 "strategies/bab_country/nav.csv": {
-"bytes": 227,
-"sha256": "d0c2ad8fc57ff9a858878469f63d097dfb9f121291f69effd4c0be71dcb48d54"
+"bytes": 349,
+"sha256": "d2b17cfc5b90296dd79ce8f775469d1c5a2e1976d2739d1e70263bc62c839c90"
 },
 "strategies/bab_country/positions.csv": {
-"bytes": 667,
-"sha256": "531763c6af03f71766013b648e77bab034e90ae8520512fb33a892e1810ba628"
+"bytes": 1313,
+"sha256": "6e2cecc2083aea5fd195be6a552d3d08699fad4f5f63d3ad47499f8f2cb53216"
 },
 "strategies/bab_country/positions_sleeves.csv": {
-"bytes": 938,
-"sha256": "01a862d32d4a9496a5fa794a61e25cb9d8c5c0e5ad95b1fe4eb2f605b6d8600a"
+"bytes": 1848,
+"sha256": "f6d19fd9c9a3261c3e29f54bca3d975bd886384944f1d7799d23e3873072836d"
 },
 "strategies/bab_country/sleeve_pnl.csv": {
-"bytes": 56,
-"sha256": "5ae833ce1722f9ff3f92b92fb5abff86d77d4b64c906f5ed23a4ab036945b2dd"
+"bytes": 95,
+"sha256": "79b30281d3108665e3552a972afde2c8604100c8be5fd30d7aafba1da8db1358"
 },
 "strategies/bab_country/trades.csv": {
 "bytes": 1083,
@@ -620,20 +620,20 @@
 "sha256": "1b28a2beabe98629634ef778c9e6f75e253e7b07804c1b8743d6b7cb81285abb"
 },
 "strategies/bond_carry/nav.csv": {
-"bytes": 191,
-"sha256": "e8424884e1181f03d63977cf8a892fda56bf063bb57c8a2ee963673c37107ce5"
+"bytes": 288,
+"sha256": "cfd076bbe68a2d2699b91511cb2fc0a334156c0710e550f32fd899ef0d3ecde2"
 },
 "strategies/bond_carry/positions.csv": {
-"bytes": 97,
-"sha256": "6d540bb41add951a14be3417ca64b2769b6eebc328a4dc61e545ea9e6ca30bf0"
+"bytes": 210,
+"sha256": "ac4f5a81c6fef3860ecd145286b8e4465401310dcbee5d0d2b6d1fffe26bb1cd"
 },
 "strategies/bond_carry/positions_sleeves.csv": {
-"bytes": 148,
-"sha256": "aa44d0f7cf2c46d970a8da5b32346940fab75e6d73af4bd4d353d736967464a4"
+"bytes": 305,
+"sha256": "b430a4773ad5b43506a78ccb914a20d0af238ea474907d308d2c85d74b5222e1"
 },
 "strategies/bond_carry/sleeve_pnl.csv": {
-"bytes": 46,
-"sha256": "6abd798dce8742935918ab66a9e5d08c6a25b3161f31c0af1a4832b26c85f0dc"
+"bytes": 83,
+"sha256": "e2acf177ddf23b4d3ea041ddac4ce2a46ad47149d189bc8d4dd489cf9d93be9c"
 },
 "strategies/bond_carry/trades.csv": {
 "bytes": 153,
@@ -652,20 +652,20 @@
 "sha256": "73853806069ed06eaccac4571bfd5ebd952b88c5ac3419844fa431a8926d9e6b"
 },
 "strategies/bond_mom/nav.csv": {
-"bytes": 191,
-"sha256": "ffc9486bd0d71d0692a71b967f4c8379a258e4315400c1400e6cca6705ea113a"
+"bytes": 288,
+"sha256": "030187cde73e82463c79b8bb48f4de76777eee20669564c41fde5520bc0a7309"
 },
 "strategies/bond_mom/positions.csv": {
-"bytes": 136,
-"sha256": "96fa23bd0d6ac9e407b0110473be50d5e84d482049bf94e8a77246337e8324df"
+"bytes": 307,
+"sha256": "ccf5af77c44e3e5bcdee1acc1a41df46964cba7d338e42b32fca5d70b188ab09"
 },
 "strategies/bond_mom/positions_sleeves.csv": {
-"bytes": 197,
-"sha256": "86ac2d072a412f3e84a24b0ecb30bd38219780545d35fc1a5104ad1156e93dc9"
+"bytes": 422,
+"sha256": "6faa76d25905a322f5ba2eefdae127de9e997f0eb4ae7a11b34d8af4fd0475e1"
 },
 "strategies/bond_mom/sleeve_pnl.csv": {
-"bytes": 44,
-"sha256": "a7b396b7a24fcac42a3c2242fb174ecbb43cc94210732b962ea156af555ee29d"
+"bytes": 79,
+"sha256": "c7f4cddc9c2e16e232cdf1448921389bac4bdad5e2f622f5cda8fa0ceb1c25be"
 },
 "strategies/bond_mom/trades.csv": {
 "bytes": 212,
@@ -684,20 +684,20 @@
 "sha256": "e98160ef7546912e5d3ad51e555400d2747586168e75f9d57cbfcc27972e358d"
 },
 "strategies/classic_6040/nav.csv": {
-"bytes": 226,
-"sha256": "849fa93cf8bb06f768570b8c8d33767dd427185f0a6c824c127805ea215bf68c"
+"bytes": 332,
+"sha256": "b871ee208f5967460b593e20b10eff1fced4e0b82f20f1caac4dedec4a27518a"
 },
 "strategies/classic_6040/positions.csv": {
-"bytes": 75,
-"sha256": "616ee91e74262f1b8107c581115296c9babb3d80809ba64037a611446d1250ae"
+"bytes": 131,
+"sha256": "3caa99805e04b9e30d274c02d772c09592024ee64e4e90f016ef9295ae3ac270"
 },
 "strategies/classic_6040/positions_sleeves.csv": {
-"bytes": 108,
-"sha256": "918a881dfb99204fb06baeb4de5a86df051240b844be581c877c183a83d6a0f0"
+"bytes": 190,
+"sha256": "e317e4e4882d512f214543ea2f14ffc128e5883860c51fece9fa98763c934863"
 },
 "strategies/classic_6040/sleeve_pnl.csv": {
-"bytes": 57,
-"sha256": "0a1d2e723582b74a9f42dfd645a5006cb1287251c61aab9f5e1906044091ee55"
+"bytes": 96,
+"sha256": "5b2d96bff542f39d5d67cf2a7988289daddcfa40e21baa07c0f7b26cff1e715f"
 },
 "strategies/classic_6040/trades.csv": {
 "bytes": 131,
@@ -716,20 +716,20 @@
 "sha256": "4f63779a6768fc19f9d7be2ad94add1639e03da256009e819e479ba2728a914b"
 },
 "strategies/cmdty_mom/nav.csv": {
-"bytes": 226,
-"sha256": "35733514d55b3b74d7ceece4856a9c80321ce774bd2f4674b622baefad409b4a"
+"bytes": 334,
+"sha256": "816ab273cfc9828af943b209094b0a8aa927f2c5c90bded4a77b4ebbf271aaa7"
 },
 "strategies/cmdty_mom/positions.csv": {
-"bytes": 133,
-"sha256": "80e0431ee00bcef5ff411b249ee151f08201fcda78ce780828fee7c4bb6ef663"
+"bytes": 247,
+"sha256": "d3108be73f9cb192106f96b81261027abc9679cab5540c3ed6272614246c595f"
 },
 "strategies/cmdty_mom/positions_sleeves.csv": {
-"bytes": 180,
-"sha256": "c206ab11e64c8cb374895142a92d03f73b2cfdbf8534369b086cb74141a46ab8"
+"bytes": 334,
+"sha256": "b38cc054b6d2bfa357e3f8160afc1b47110990a4b118a8df1ec80b96cdbe923b"
 },
 "strategies/cmdty_mom/sleeve_pnl.csv": {
-"bytes": 54,
-"sha256": "a1845e567d160c3ae1c3fc7f87438f2784ddbf18a6cf95f5aa70c34ccace5996"
+"bytes": 90,
+"sha256": "e1cd13bc5c9591ec85a294cbd96c8c5815ad2ae6f0765a6c50007fc980ef90cf"
 },
 "strategies/cmdty_mom/trades.csv": {
 "bytes": 225,
@@ -748,20 +748,20 @@
 "sha256": "d53689d69e4f619c45cf4f0ec9936803446e8376fda63a21a542d3e49d92d033"
 },
 "strategies/cmdty_value/nav.csv": {
-"bytes": 226,
-"sha256": "e89de4ec6f4867b9ec0b96db998d27822ce5430c92d8d02b033755add8cbcf44"
+"bytes": 333,
+"sha256": "2218bf001c9ee96b2b6a22deeea7774106277de03ce98b0a1f053907b38bfa1d"
 },
 "strategies/cmdty_value/positions.csv": {
-"bytes": 133,
-"sha256": "1c8c8686ac2f8fe72e87ee6cc013211546212c713a0e26637839ce1cf7814e3d"
+"bytes": 246,
+"sha256": "a362edb8e59ae5e8cf85bc29cee37d57daf482189a6db3422453227d6cc2fc6f"
 },
 "strategies/cmdty_value/positions_sleeves.csv": {
-"bytes": 188,
-"sha256": "593d0db95530135a51738b50a2caf13cbb39e52f3474eb91a297371ab7a71490"
+"bytes": 349,
+"sha256": "c6f44b62502416334414f9568ec55ea9aca7ff3d22b80c16026d82c6796097a7"
 },
 "strategies/cmdty_value/sleeve_pnl.csv": {
-"bytes": 56,
-"sha256": "9c4ec7ed4a9d9e27bb73e92ab70e6bc4118ba80559bcfdfff29723d00ed600a7"
+"bytes": 94,
+"sha256": "337abd262021e8402194ee191ceaea698f3af4f2b1c06004673556c9e2ccee60"
 },
 "strategies/cmdty_value/trades.csv": {
 "bytes": 225,
@@ -780,20 +780,20 @@
 "sha256": "4d58e29f76a480f14d983bf0bf813fc2bcca5685e00f098918872c4e3ac4db07"
 },
 "strategies/country_mom/nav.csv": {
-"bytes": 226,
-"sha256": "f6c0f2b8f6f31e40ddbff794acd00345355aa13f39eb3b58fb41c00b7d29c749"
+"bytes": 333,
+"sha256": "fd84768ef785b9608db329f0451c72734f2ac2a779ae457d770b3ca387ea4ff9"
 },
 "strategies/country_mom/positions.csv": {
-"bytes": 256,
-"sha256": "2c1ac785a37021323f2e9224de6bcdaff0e0883bd0285d5ce8c88e627a584f58"
+"bytes": 491,
+"sha256": "fe5e3a099cf8758b5ed487ec189fbe8d235c5e25fcd1e565a56da50e0c797d6b"
 },
 "strategies/country_mom/positions_sleeves.csv": {
-"bytes": 359,
-"sha256": "96dd6bce47515356c30754d87f409bf22464fe7ecec1f420a5fce150278ba945"
+"bytes": 690,
+"sha256": "545c9924650dd96316b6fa9231d54c549e125213162014f6313f18d7842590bd"
 },
 "strategies/country_mom/sleeve_pnl.csv": {
-"bytes": 56,
-"sha256": "57fe536d3f0cba5343c3d80496b0e73c9a80d0f056ec77ad76eb71a331ce4530"
+"bytes": 94,
+"sha256": "ae5f05f6b0db91c246016e4632a7f720a8e627ec905388fc6223454db0d37ed0"
 },
 "strategies/country_mom/trades.csv": {
 "bytes": 420,
@@ -812,20 +812,20 @@
 "sha256": "4691bafd0582b3956f7bb0bbc2cba8a0d44b0bb2c321ccdfd2da6a4503a442d9"
 },
 "strategies/country_value/nav.csv": {
-"bytes": 225,
-"sha256": "09ba5d10a15e2456411c9b27e4fd08657afd5a1f698bb50cf11d25f623dca394"
+"bytes": 331,
+"sha256": "c4bae91c7836d07b2f9cbc1c32f37c4521dd8a3b6c30ed5f3f44a96fbb0b9d49"
 },
 "strategies/country_value/positions.csv": {
-"bytes": 247,
-"sha256": "23bb7e773467b71fc56999b2d5617d9bb7f706eb3301af9f25a293d5a2b649d4"
+"bytes": 474,
+"sha256": "24323f82289ec01857e719109d4343915814ff31945c188e0653d69818cb1069"
 },
 "strategies/country_value/positions_sleeves.csv": {
-"bytes": 366,
-"sha256": "ed44596c1bb7bd1905aaeddd68fa3eb6ce3d23506d20a8ee7b94479108a6f9b1"
+"bytes": 705,
+"sha256": "a8db1d4fbff5e83039f14d4293d2116c7bc9b01b0cd6a0abdfb9d13bf69dfdd7"
 },
 "strategies/country_value/sleeve_pnl.csv": {
-"bytes": 58,
-"sha256": "8613f28386a9f22f5628625a7e7968bba1e684849817b92c09f3eddb9ac81bfe"
+"bytes": 98,
+"sha256": "22c23dc0c5d1b3269110861b34adc90d74bd6c3051b94621eda7872670596af2"
 },
 "strategies/country_value/trades.csv": {
 "bytes": 411,
@@ -836,24 +836,24 @@
 "sha256": "7bd578e02c250bd0fb1bda843344999d7030f6dd71a6d4efb1f25ba1e8cc0c77"
 },
 "strategies/credit_trend/nav.csv": {
-"bytes": 178,
-"sha256": "c053a7dc63be6b3ebf02540f1e6cecd473563301b656d64793109b926951738f"
+"bytes": 228,
+"sha256": "ebc8641b33563debf369e881903f665f0ddde7112ed00c9f2b129fdf5dfc0f8b"
 },
 "strategies/credit_trend/sleeve_pnl.csv": {
-"bytes": 42,
-"sha256": "2ff2a2bad4c8455da4798c89a2dbf60300b92a5f3443a91b360553836b628b94"
+"bytes": 68,
+"sha256": "ab66e3ce2b0204cc5263333b2d24bc1f7e0ffd3c963e51bd590016c9785f869e"
 },
 "strategies/crypto_trend/decision_dates.csv": {
 "bytes": 25,
 "sha256": "7bd578e02c250bd0fb1bda843344999d7030f6dd71a6d4efb1f25ba1e8cc0c77"
 },
 "strategies/crypto_trend/nav.csv": {
-"bytes": 178,
-"sha256": "c053a7dc63be6b3ebf02540f1e6cecd473563301b656d64793109b926951738f"
+"bytes": 228,
+"sha256": "ebc8641b33563debf369e881903f665f0ddde7112ed00c9f2b129fdf5dfc0f8b"
 },
 "strategies/crypto_trend/sleeve_pnl.csv": {
-"bytes": 42,
-"sha256": "2986b01d76ac025096ee4770144cc0ca66a71566ef0f41cdc81fca38942ad313"
+"bytes": 68,
+"sha256": "49a048ac330ef9dbe1676ffd97bea0dd768528172a115fb9515638ad81aadb57"
 },
 "strategies/crypto_xs/decision_dates.csv": {
 "bytes": 25,
@@ -868,20 +868,20 @@
 "sha256": "de48fe3c7fd73f29e2ac1b98e6612c00aff0b1d6501559006f312bc19fc6983e"
 },
 "strategies/crypto_xs/nav.csv": {
-"bytes": 224,
-"sha256": "206aed980ca410436f2d6424e653dea703a0248cfc7e3655d604086b29d46d1e"
+"bytes": 331,
+"sha256": "1bde45db98f5d7c4b9b1a2f35129c56fe9913f17aedb990ce063383213bed771"
 },
 "strategies/crypto_xs/positions.csv": {
-"bytes": 149,
-"sha256": "dfbac930cbbdfd41644d055dacd7ed40ec8a8e1fce3146017d9b174e15aedf1c"
+"bytes": 279,
+"sha256": "409b00a6bd43626325df366bc66e5c7c7221d5139b68bd56eedf778470eda904"
 },
 "strategies/crypto_xs/positions_sleeves.csv": {
-"bytes": 196,
-"sha256": "23e55981d135453cf609bac4a0b977a1db2f09e5294af9ed8119827882b7296f"
+"bytes": 366,
+"sha256": "2590b9ca8efef8762e2ed7fe9ed61d5e62015fcc1be80c28188581eb9b7074c1"
 },
 "strategies/crypto_xs/sleeve_pnl.csv": {
-"bytes": 53,
-"sha256": "be8dd5b90cca74a74de52b37ea24a5093a17bc4d530fe4dd95fe5c60facab337"
+"bytes": 89,
+"sha256": "15fc3663e3227977205cbfe0b7ef538700258039d4b9402e6a8627ed4ee18b1c"
 },
 "strategies/crypto_xs/trades.csv": {
 "bytes": 245,
@@ -900,20 +900,20 @@
 "sha256": "0d247aeee264ff0fc595ba2a8cdf8f73400ff700c0cf2d6a74856cae9bc372c3"
 },
 "strategies/curve_slope/nav.csv": {
-"bytes": 191,
-"sha256": "7170223fe2eed7ec5f55dd562866c819453f53a10ceb0983c99d4fd7c82f536a"
+"bytes": 290,
+"sha256": "c22d445e1f24d094bd3af69538e99e99c7156bdb23e34a68dd487ef1a31cc742"
 },
 "strategies/curve_slope/positions.csv": {
-"bytes": 58,
-"sha256": "2046ea9b4abe904d90f62ef1c46bbde0168849a8dec8efeca3f70e4d0bfcb40b"
+"bytes": 115,
+"sha256": "6d126d474a5940ebe7485e1d4090f1d6af567b3b404f1cf77e113066fa13284d"
 },
 "strategies/curve_slope/positions_sleeves.csv": {
-"bytes": 89,
-"sha256": "99de20fe4debc30a3a2544473a30343039c1b7668fcb98233658090ea61afaaf"
+"bytes": 170,
+"sha256": "a2ab85799ab93bac0a77d36c0991608307c8d20760c63faebcf7c827608f3469"
 },
 "strategies/curve_slope/sleeve_pnl.csv": {
-"bytes": 47,
-"sha256": "fb7211c8c2c6b6c5e5aae9f10cacc9f8a91a70ad6ec27a86a121ff785f37c1bb"
+"bytes": 86,
+"sha256": "a52be2c34c92a21b24276e90cf2344835d74c51efd1f0aeb33c9d785a10cf82b"
 },
 "strategies/curve_slope/trades.csv": {
 "bytes": 96,
@@ -932,20 +932,20 @@
 "sha256": "2ec4a115fa63baaf58a3eeb5b72066445abff45131e806a7400a88025b931a56"
 },
 "strategies/daa/nav.csv": {
-"bytes": 217,
-"sha256": "4207d2f58947f315efdc4966dc63db3b8026f2728711e5bfdfc7bef39b5215de"
+"bytes": 309,
+"sha256": "b24de9ff52ae43db555f444c5b21057b9cb496e71f92e40a6cd040e459ab5fc4"
 },
 "strategies/daa/positions.csv": {
-"bytes": 212,
-"sha256": "3640fcc68590c1d38139d83d69edcc9b2ff116ec4e7553dee0ff2ac892bc8e48"
+"bytes": 408,
+"sha256": "d264b4627355f7ab49fdcb03355c117d339acd3b0bcaec74ebaf9f622d936de1"
 },
 "strategies/daa/positions_sleeves.csv": {
-"bytes": 247,
-"sha256": "818bfd4bd0d28e63a645810ce4e051f9c5839fcf29f7efea89a4d049994cc44c"
+"bytes": 471,
+"sha256": "5223ae86a18793b9f2d9f04d0d0938c375b8a78157771ccd7cd0c7eb00c9cd6c"
 },
 "strategies/daa/sleeve_pnl.csv": {
-"bytes": 48,
-"sha256": "f508e032ede70054f659dca87c0296d5a9cb1883ce8008368db0e4371b73e41b"
+"bytes": 80,
+"sha256": "8d56a0f3356300940056d4ce07d9f88c1db157641ee59c81371c9875816fd825"
 },
 "strategies/daa/trades.csv": {
 "bytes": 353,
@@ -964,20 +964,20 @@
 "sha256": "b92a0fc5b7e2f4629cf5340627232f88659ad0fc3de4717252b95dd27a2c9b0e"
 },
 "strategies/donchian_breakout/nav.csv": {
-"bytes": 226,
-"sha256": "70ba3f71ffa6e974c510f70c96730cf2eaca13b6aa955d475b85f134545bc876"
+"bytes": 339,
+"sha256": "5094bc5c8ac29250604696d6ff1127b8fe5d2179c699135c171cbd6927782e53"
 },
 "strategies/donchian_breakout/positions.csv": {
-"bytes": 1311,
-"sha256": "b51c7a4cae720dac83e3d5beb092ce0b93ec6e4c84621bae6d5a985a2a8f77be"
+"bytes": 2606,
+"sha256": "53e1f123a093e6a02f7373f991794f7bf1b4e0eda7e51842201194aa718a9834"
 },
 "strategies/donchian_breakout/positions_sleeves.csv": {
-"bytes": 2092,
-"sha256": "3502c6c11111538a2bc395ed817ba1b0d32b596aaf71ed2a39aeb8a4abb13201"
+"bytes": 4161,
+"sha256": "7b76a85f2807ab0609e1e798de941edfc6067bd798f28e569264d05ab24acef6"
 },
 "strategies/donchian_breakout/sleeve_pnl.csv": {
-"bytes": 61,
-"sha256": "a078125fd191bc84c271649da4e4ad9be20d00de8811590e7dd0915ef34fb81d"
+"bytes": 105,
+"sha256": "a95b8d2d04a3e2ac9d47a8bfaea6fd734989622d6ac215fb7e59b4b79c3b4fe7"
 },
 "strategies/donchian_breakout/trades.csv": {
 "bytes": 2093,
@@ -996,20 +996,20 @@
 "sha256": "8831b2d35e09cacc4212b685fc6db2e02a3f233bae5ddb2c510980ed6523f382"
 },
 "strategies/dual_mom/nav.csv": {
-"bytes": 193,
-"sha256": "1b0e9e9de87172d499ef3124415fcf6e0ea2b5c9ebcbb7a634cc63311872f03d"
+"bytes": 285,
+"sha256": "5cf7f389efab3165d38fe32e4073a7e55b4efa99a15c35566919a793cbd73192"
 },
 "strategies/dual_mom/positions.csv": {
-"bytes": 38,
-"sha256": "1be9cee58ba3df67f34b1c76cb4bbb111c0c16f07f0c8a1ec8c00ef51e26fa93"
+"bytes": 66,
+"sha256": "a8860ed839f38f5d0ca641cf5a5c1e24f07ea2d9555397d5620ec21636ad1661"
 },
 "strategies/dual_mom/positions_sleeves.csv": {
-"bytes": 54,
-"sha256": "4cce88e4701b48f3b81912dddc613563238ccf0d22aad92c70aceb3d40e6f249"
+"bytes": 91,
+"sha256": "8fa6eed5127371ac5f6910ab90d29ef1bbcf0dc32edf830192cce9ef35231292"
 },
 "strategies/dual_mom/sleeve_pnl.csv": {
-"bytes": 44,
-"sha256": "2d0ccb351ea25b3eb69350bda8adc98ab497e41c15359f983f01d5326731705d"
+"bytes": 81,
+"sha256": "2395c0ec8cb99cd0f9438d2a1a8dcda564ee3b3a1edc24e1a6303835c352f226"
 },
 "strategies/dual_mom/trades.csv": {
 "bytes": 67,
@@ -1028,20 +1028,20 @@
 "sha256": "4482fcf0733d50a741faf593ad829c5073f9c3702a7d6d3aec71ac0732c34a49"
 },
 "strategies/em_dm_mom/nav.csv": {
-"bytes": 226,
-"sha256": "aeb0640706135608bdf54481888ed65593f8baa9ca94650d0d6d2b7f83da0f7b"
+"bytes": 333,
+"sha256": "63d0ff500b4e5a7ebf078aca18877355dd767e1f57c8db4d34d447d6c89fa713"
 },
 "strategies/em_dm_mom/positions.csv": {
-"bytes": 76,
-"sha256": "bb5b522fb8e05d46f94350c7774c6e1c436154c21e8b9e6bd9970a37189ab5ed"
+"bytes": 132,
+"sha256": "65f2e881e987862c664a795aa3bc2850c8428f9dfe1cf5a605d1bcdda250dfba"
 },
 "strategies/em_dm_mom/positions_sleeves.csv": {
-"bytes": 103,
-"sha256": "aa2e56d6832efae1c0bb72de5348f89e26682780bc08b3608f9073168363ae31"
+"bytes": 179,
+"sha256": "48cbebfa2bedee8bb7e7c3c4735c4f628e41c751a7122fa41911afc3567fc774"
 },
 "strategies/em_dm_mom/sleeve_pnl.csv": {
-"bytes": 54,
-"sha256": "71445121dab0ea23e32fc82c0f686c599a1c6ef6d82d530edbb945145d7401eb"
+"bytes": 89,
+"sha256": "146dea8ab8ac07d7592f76ec938aee9e6d1ef4725a63f8746a5f64b4680e756a"
 },
 "strategies/em_dm_mom/trades.csv": {
 "bytes": 132,
@@ -1060,20 +1060,20 @@
 "sha256": "c166ce87b887a0a54cc93921095691febce8d5fcfb20b4b453b5d1eb68542011"
 },
 "strategies/faber_gtaa/nav.csv": {
-"bytes": 226,
-"sha256": "4d4461bc907d6c60de1293056d14c73e67201d237a61b3006001a17ced03fca3"
+"bytes": 332,
+"sha256": "05e6d113e8fd2e31f9bfdfc3c5572729fdf2fe8adb7764fd0ef7b4e923a38bb7"
 },
 "strategies/faber_gtaa/positions.csv": {
-"bytes": 75,
-"sha256": "a987f81a3d15c24958909989610a87861dad2e6c99429ddec5f85e484a7ebaf6"
+"bytes": 131,
+"sha256": "2359d0290646c9d61be8fc34c11bf164f6e3843351aa38c70a2145a7c8ffb784"
 },
 "strategies/faber_gtaa/positions_sleeves.csv": {
-"bytes": 104,
-"sha256": "021f6883909865d4b4895cafdd655f8c69075aeedb03c749132ffce6a6679c0b"
+"bytes": 182,
+"sha256": "7adb0af4fe980c26378e7f9fa81675455bdc19b4d9cb01c05dfa49cfe7ecf432"
 },
 "strategies/faber_gtaa/sleeve_pnl.csv": {
-"bytes": 55,
-"sha256": "0ca01d8c9d606aec9fba9a0324e565347528d99470fc1d05d045259119d3a9ef"
+"bytes": 92,
+"sha256": "0d4008215b083df479f0aea13d9c1c390889ef4d0ca334cb6a3fc8f642c9231b"
 },
 "strategies/faber_gtaa/trades.csv": {
 "bytes": 131,
@@ -1092,20 +1092,20 @@
 "sha256": "910a5babb381da8ec6c0d6f303cc78841e5ab8c1332d66fa304fba1291c8fd56"
 },
 "strategies/factor_mom/nav.csv": {
-"bytes": 225,
-"sha256": "55e41afbd74e397d4ad781a0ffe1988132b736d1ec7ba56f5f6f6579ffd43e16"
+"bytes": 334,
+"sha256": "60f01b79e829765c857b12f96a2cdf00c2726c0de48e9cefbebaf3da97a63843"
 },
 "strategies/factor_mom/positions.csv": {
-"bytes": 186,
-"sha256": "33df4e5bfa522ed905de1a2e18a87ac24fe4875f79e9311361925264eae66af3"
+"bytes": 358,
+"sha256": "284d1785138e7234c3176d5a3612adcf18e3c75d997d2e14a1b54e1ff5faa95a"
 },
 "strategies/factor_mom/positions_sleeves.csv": {
-"bytes": 259,
-"sha256": "966a3124f02e50e7200edfef3c6612a14495d4efa561afd3df0028569cf34b8d"
+"bytes": 497,
+"sha256": "435edeeabc6c1c0567f203b950070af1c76182f64decc9d1de40a79f46dd8350"
 },
 "strategies/factor_mom/sleeve_pnl.csv": {
-"bytes": 55,
-"sha256": "9a74a4eb0a1260af996f55ec06cab0dbda6da1565735270d2e301b7403d6236e"
+"bytes": 93,
+"sha256": "9ebba7ae09f36d64a95fdb95f2d104ae325601048431d5f70f72f0aaf1cbb6fc"
 },
 "strategies/factor_mom/trades.csv": {
 "bytes": 314,
@@ -1124,20 +1124,20 @@
 "sha256": "911283c4970abbe7f30d2c2148e65b079599c20555862553d947af12b5a6175a"
 },
 "strategies/fx_carry_value/nav.csv": {
-"bytes": 225,
-"sha256": "6055dbc82957d879f66bc5b5315814206c065f2074402697042cd1004d68fb3c"
+"bytes": 347,
+"sha256": "ae190c2359153c898ffa2cf9f951950ad266ac4d8ae93b8d82709afd135b619e"
 },
 "strategies/fx_carry_value/positions.csv": {
-"bytes": 161,
-"sha256": "730c9aa2ae0a7b10ee0c4eee1e52030f24941cc79282ceb5c939a53b1718c37f"
+"bytes": 331,
+"sha256": "4f5099f7f34549c973539dcf1f044ed59238b35c196b3da1e64da0cdfab2748c"
 },
 "strategies/fx_carry_value/positions_sleeves.csv": {
-"bytes": 258,
-"sha256": "d3d1109c65e96083c3a1825c3692d365f82c74a29eeb0c7b8824ef3aac3480ef"
+"bytes": 518,
+"sha256": "7a1e644500b35e1760cacd963791f3ac9b25490bee6d4b208dd7eb32493ef9fe"
 },
 "strategies/fx_carry_value/sleeve_pnl.csv": {
-"bytes": 59,
-"sha256": "cc893f554e1acbf98710956582859944f97d262548300f95c9d92fc31e436224"
+"bytes": 102,
+"sha256": "f6d9a2032f606883de41304311d1e35fa4bb48a310446b0e85750c21956fa105"
 },
 "strategies/fx_carry_value/trades.csv": {
 "bytes": 265,
@@ -1156,20 +1156,20 @@
 "sha256": "90ade1b3f9afbcfcde8fba9cc89c20761250b0ce9def1238b9bf1ba50390909b"
 },
 "strategies/fx_mom/nav.csv": {
-"bytes": 191,
-"sha256": "beaf9ef30aeec801c93128a0ed0e516e8ac41354808ed88cea4274f05a05fdc8"
+"bytes": 290,
+"sha256": "41511f4298c1b1a9beba953fc2f73f5f8edd45eb711cfd7ff68e1e3048ebf6cc"
 },
 "strategies/fx_mom/positions.csv": {
-"bytes": 97,
-"sha256": "856b728c96e9e75c1f55c8a941e07d5f271600e8be4e2245cd91c4b59fc0a2c0"
+"bytes": 211,
+"sha256": "d77492dc19115f095be638b4e22dea2eb108f340519b74b8cc72e01a0c11e90f"
 },
 "strategies/fx_mom/positions_sleeves.csv": {
-"bytes": 132,
-"sha256": "14aa230615d7533ecbf0b57af38c5dd83a3436e8cd54c293a5d17062d2c5417b"
+"bytes": 274,
+"sha256": "7cd3bf0120716d033c11055dce7a1c6130441974d2d36904fca1dfd32568bad5"
 },
 "strategies/fx_mom/sleeve_pnl.csv": {
-"bytes": 42,
-"sha256": "4bd24a02bdcca4b9faf47bd91af6c6cabe07271360fa3aaf8a734d02a558f21c"
+"bytes": 76,
+"sha256": "ca2575141395e11b5e6324101ded84a6523123e5e78a80585d971275e4ca41b9"
 },
 "strategies/fx_mom/trades.csv": {
 "bytes": 157,
@@ -1188,20 +1188,20 @@
 "sha256": "c6fa2c702b6c8dc8a8f0d6ccefddf8518816f1fb4b945bc94d84876a69dece7d"
 },
 "strategies/fx_value/nav.csv": {
-"bytes": 191,
-"sha256": "beaf9ef30aeec801c93128a0ed0e516e8ac41354808ed88cea4274f05a05fdc8"
+"bytes": 288,
+"sha256": "f22da87cc551bb0a7655f888494d634e0ca634b9f329041de28eb367af70c568"
 },
 "strategies/fx_value/positions.csv": {
-"bytes": 97,
-"sha256": "fbf3ab2c019f8a2ec00bf5748e3be6a2fbe52444212049dca48d2bdc625cbed7"
+"bytes": 211,
+"sha256": "8005dd1e37c688373f08b5089c63c107d726f9f8d617f8866b8b5ea4065ede2e"
 },
 "strategies/fx_value/positions_sleeves.csv": {
-"bytes": 140,
-"sha256": "f39d77c3a3e7ea8f11893e645699019e0e0a42c956f49b202527a750d2199800"
+"bytes": 290,
+"sha256": "6b70f47f7b354b1ee9217d05154f88bd90a18d2f4467a0eb9ee81ae1e2b44a10"
 },
 "strategies/fx_value/sleeve_pnl.csv": {
-"bytes": 44,
-"sha256": "8da7a166bb952b2e77aa2fe24bc5203cf45c67046619c05351f5608e4143e5ad"
+"bytes": 79,
+"sha256": "467c36b9c64dc93d56b6cc616b6ef30571452582d195b8c632c8fae9c45d69a3"
 },
 "strategies/fx_value/trades.csv": {
 "bytes": 157,
@@ -1212,12 +1212,12 @@
 "sha256": "7bd578e02c250bd0fb1bda843344999d7030f6dd71a6d4efb1f25ba1e8cc0c77"
 },
 "strategies/gold_real/nav.csv": {
-"bytes": 178,
-"sha256": "c053a7dc63be6b3ebf02540f1e6cecd473563301b656d64793109b926951738f"
+"bytes": 228,
+"sha256": "ebc8641b33563debf369e881903f665f0ddde7112ed00c9f2b129fdf5dfc0f8b"
 },
 "strategies/gold_real/sleeve_pnl.csv": {
-"bytes": 39,
-"sha256": "f696d54adaa235303a56fca98ca2bdae4551ea070c752304d58b1c3f10089ad3"
+"bytes": 62,
+"sha256": "03e3a4c408cf8a7e9d58a68bb0e716cae44e132fe6df135d3240ac9cbe1355f6"
 },
 "strategies/halloween/decision_dates.csv": {
 "bytes": 25,
@@ -1232,20 +1232,20 @@
 "sha256": "9d8c6c7ede12a16ca37be60e93818b28736ba004ee5d92d0a6e7a336837398fd"
 },
 "strategies/halloween/nav.csv": {
-"bytes": 193,
-"sha256": "597b32300790168bbc43341e8d15376a9765da671125e7b0cb8686eb4f5f32b5"
+"bytes": 281,
+"sha256": "dd9c0fc2869318e152f2cf16df2c6ac4c67d688d260a0ba9512c8acc2740c5ac"
 },
 "strategies/halloween/positions.csv": {
-"bytes": 38,
-"sha256": "b51029bc425083e900bfdb75360e62aa5389e84753effbfd5c29caeefac0e0f4"
+"bytes": 65,
+"sha256": "f9642acf7d055c5900cd19c245d7b71f819f93d5e88a293db26f1e65badeeabd"
 },
 "strategies/halloween/positions_sleeves.csv": {
-"bytes": 55,
-"sha256": "428b52e26365e83ecf705d6f45ca190821c65ec1c30942beaa12f1271292e781"
+"bytes": 92,
+"sha256": "2be7901945183f415bb5f87929e7a5d7afd851e3a53c359060fe234e14f49098"
 },
 "strategies/halloween/sleeve_pnl.csv": {
-"bytes": 45,
-"sha256": "ea7c70da91dd21342ffad0bee7fb53f39a0dc95a33b3fdb2facc3a4ddd0ba402"
+"bytes": 81,
+"sha256": "871621c41a3b30cccb9b89a282d57810a9e099218db36e84c55b1b49ab98d65b"
 },
 "strategies/halloween/trades.csv": {
 "bytes": 67,
@@ -1256,12 +1256,12 @@
 "sha256": "7bd578e02c250bd0fb1bda843344999d7030f6dd71a6d4efb1f25ba1e8cc0c77"
 },
 "strategies/january_size/nav.csv": {
-"bytes": 178,
-"sha256": "c053a7dc63be6b3ebf02540f1e6cecd473563301b656d64793109b926951738f"
+"bytes": 228,
+"sha256": "ebc8641b33563debf369e881903f665f0ddde7112ed00c9f2b129fdf5dfc0f8b"
 },
 "strategies/january_size/sleeve_pnl.csv": {
-"bytes": 42,
-"sha256": "f39a319f39627cee741cb922cc8442ee11b39a3bbdf757fbcacb325f10b9483a"
+"bytes": 68,
+"sha256": "bda00cbf5d1a7acc0f7593c8a310bbe409bc9ebe5aefc8da7f7a2a60813790ee"
 },
 "strategies/low_beta/decision_dates.csv": {
 "bytes": 25,
@@ -1276,20 +1276,20 @@
 "sha256": "45c140c8e0e6b787a0a3153c4dda651c21ae08d7235d967b1d3a35d747302a66"
 },
 "strategies/low_beta/nav.csv": {
-"bytes": 226,
-"sha256": "2c00a31807b505c22cda45cd0f5ac5a1fcb4ed223b36e9ac42f6ba76b986e840"
+"bytes": 347,
+"sha256": "3417ae3722793450bab42af41aaa7f11daf231a70e5ccf40cc96ea5ca8311220"
 },
 "strategies/low_beta/positions.csv": {
-"bytes": 106,
-"sha256": "9cb14de894e5f076042ba0240619f7de51a24d99fb2586b4f2e7ca201538da6b"
+"bytes": 194,
+"sha256": "77928f9ce22f19e5113ce3578f15f7c5d42a2e6152e2bbd87e5bfe685042720a"
 },
 "strategies/low_beta/positions_sleeves.csv": {
-"bytes": 140,
-"sha256": "76180596a5f106cf5e26d7cc79e2f6264d129193782d25053689f76feae4366e"
+"bytes": 255,
+"sha256": "97392a3bc3d7d98109d85ba3247699c27acab0177ea7bedec1ad6b36418f6d89"
 },
 "strategies/low_beta/sleeve_pnl.csv": {
-"bytes": 53,
-"sha256": "78028e593d3a012419c67060f71caca7cc6e48d01340e6e79e9e2cccb5891a04"
+"bytes": 89,
+"sha256": "162a4d3065cdbb783d7f8913e548a8aeb9657708620aa2406402d17eff619cc4"
 },
 "strategies/low_beta/trades.csv": {
 "bytes": 179,
@@ -1308,20 +1308,20 @@
 "sha256": "889c0d781530ea4fdf2508487599d66078150cc04443b967577fb4c81d6610b0"
 },
 "strategies/low_vol_sector/nav.csv": {
-"bytes": 224,
-"sha256": "ae10fdb39764764a4a4379a79008c9640ebce60f4eb9a400cab8a7ce77e1961d"
+"bytes": 333,
+"sha256": "210347e4bf9f862853be449c78d243fa4466d1982d90282e4dc516efc0c95572"
 },
 "strategies/low_vol_sector/positions.csv": {
-"bytes": 185,
-"sha256": "92af870fff482f1faba2dd717b92c63d933f7c5ec9b2c9b7cfc498d43a956a63"
+"bytes": 357,
+"sha256": "b306bbc5673c5ff4a765007a02c63e8421dc21ace454b7cd376fba9503d0c0c0"
 },
 "strategies/low_vol_sector/positions_sleeves.csv": {
-"bytes": 282,
-"sha256": "7fdcf27ab167f45ff423c7b4c97eef941f0157a946275882e5c412cf1ffae2ea"
+"bytes": 544,
+"sha256": "639bead8b8c5f72e64f3ed25b3d19b5d82b709250474889894ad5683d0803ce3"
 },
 "strategies/low_vol_sector/sleeve_pnl.csv": {
-"bytes": 59,
-"sha256": "e5eecac24d2cd7bb9ac99ed5ed784ba5b1c02673e0d1cda59415de472b4eda8f"
+"bytes": 101,
+"sha256": "188fafbf26a7098ecaa521e5a5d0dcfe68f4573ce001bbcbb2fc08d43b299606"
 },
 "strategies/low_vol_sector/trades.csv": {
 "bytes": 307,
@@ -1340,20 +1340,20 @@
 "sha256": "24e123ae7a983a762af33b8322433102733910706d8084ce6f9e76b29c9e2f7e"
 },
 "strategies/ma_crossover/nav.csv": {
-"bytes": 228,
-"sha256": "03c89469277e03d6131e1f93fc82a99de6ea0b6b9d2f375613be71f5142f071b"
+"bytes": 341,
+"sha256": "94cb2c28ad10274e8e4e42202b8de22b4e459a43ed81efa172f0bf6abbda7806"
 },
 "strategies/ma_crossover/positions.csv": {
-"bytes": 1305,
-"sha256": "49ec027045cab98bc534d92c4801ab53bd6616421116dab86848af0411b7d283"
+"bytes": 2591,
+"sha256": "29cfe692472a44fb8b9d59b1f6aaf74def9dbae8b45dbbb2b7cf503de6fade8f"
 },
 "strategies/ma_crossover/positions_sleeves.csv": {
-"bytes": 1871,
-"sha256": "fb6254b06cad4080706aeeed44cbe54ff1f866ff0c91a8f7576fa34b8950ed84"
+"bytes": 3716,
+"sha256": "4f6366a7ee5052c720d6f6a591587b7ec8e802d3dbcbf0792729469075b28e87"
 },
 "strategies/ma_crossover/sleeve_pnl.csv": {
-"bytes": 57,
-"sha256": "d5dbefb33f668185aed5efa6ab68cdd4eda8cf7c79b9685e6695746982b0b1d4"
+"bytes": 96,
+"sha256": "d2aca9b1d423f74ed2a6e42a451886dee417b1a68c3b0d75e52744df50dd6495"
 },
 "strategies/ma_crossover/trades.csv": {
 "bytes": 2090,
@@ -1372,20 +1372,20 @@
 "sha256": "92d2177a13e1a740a8ea5a91f16f2e3b2fe71a016fbe4bfd87d72cdfb2ad1610"
 },
 "strategies/macd_trend/nav.csv": {
-"bytes": 227,
-"sha256": "f429fe264e9c62a40cab2ec98374431057fde8ee88422312ae1d9f494e7b7106"
+"bytes": 338,
+"sha256": "9746a05140f2e2bec7b576a3c3f5665098fc7b1341622687451fb0f0ab04af44"
 },
 "strategies/macd_trend/positions.csv": {
-"bytes": 1297,
-"sha256": "90fa7f3ebdf9fbe96dd79e8737149d7a86b0902c8830529e9c1a07b34fc651f5"
+"bytes": 2579,
+"sha256": "c1d27411b81e98d9ed53ede8daea3080866547cf361a69d1e1994343ad5dbed8"
 },
 "strategies/macd_trend/positions_sleeves.csv": {
-"bytes": 1777,
-"sha256": "a0c54d6aa3da932b6f309227e145f95fdd2f4e0c04e07da615fc0d8ecdfa6797"
+"bytes": 3532,
+"sha256": "54960de60b255531586104897acaa89ce82311aab519abaca50e54ee068c9926"
 },
 "strategies/macd_trend/sleeve_pnl.csv": {
-"bytes": 55,
-"sha256": "ffaff6670c42bcd6a8bf1b5d575b396570fa95b1061132e26853d3680ec77306"
+"bytes": 92,
+"sha256": "3edec5eb7c8dcd1558eaf80e9970ec8be8a652880fc70f5cb31a68c2f8d665d5"
 },
 "strategies/macd_trend/trades.csv": {
 "bytes": 2080,
@@ -1404,20 +1404,20 @@
 "sha256": "83ed7aa3805a0bf10d74517988d2ced80d6fd293fabf990c2a6f36b09297e940"
 },
 "strategies/min_variance/nav.csv": {
-"bytes": 225,
-"sha256": "e0e84763f9a5d37c601f1faf1c92b27e3e4fc53708dcb0dcf90acd56302578d4"
+"bytes": 331,
+"sha256": "7fef5f6e422d96404db39dada64ee16af1a1529adf2e49ee57c7b5ed83c15bdd"
 },
 "strategies/min_variance/positions.csv": {
-"bytes": 187,
-"sha256": "59478565536b62785d89b913ee765b0e8c1d94a606ef21f4a265aafb527a0089"
+"bytes": 358,
+"sha256": "9a496f6d3c4bc76d362c9db3867afb2e9e6375b0f0a215e68534835ebff74c08"
 },
 "strategies/min_variance/positions_sleeves.csv": {
-"bytes": 272,
-"sha256": "76fbca3c9b038cb5a3d7797afd5d1aa56eab1ea60b9d52701a4e5027266942e7"
+"bytes": 521,
+"sha256": "59fba3dc92a2089ec560c50a80f9d18f7be01fce1072c2aad290fda285a1a757"
 },
 "strategies/min_variance/sleeve_pnl.csv": {
-"bytes": 57,
-"sha256": "f278882b467ace00e619724cdb54699f75ccda35430da894e99cb48b79939530"
+"bytes": 97,
+"sha256": "38197f847b0964de20744f8df10e0985d35af35b0bf8f0600fb0493f9d4ae16b"
 },
 "strategies/min_variance/trades.csv": {
 "bytes": 312,
@@ -1436,56 +1436,56 @@
 "sha256": "e3872a68555922cb916d7a5da46a87bd2476af5db3795e3a7c9d42e6ea7c740d"
 },
 "strategies/paa/nav.csv": {
-"bytes": 193,
-"sha256": "597b32300790168bbc43341e8d15376a9765da671125e7b0cb8686eb4f5f32b5"
+"bytes": 283,
+"sha256": "38dd21369355a99d3b6851f4c1a0af249fd945a379e44638c29a911310a59361"
 },
 "strategies/paa/positions.csv": {
-"bytes": 38,
-"sha256": "ba2e325e21873eb2d5e3abfff7ae35cdb7000c58a552fd9225784c58c2f2bc7a"
+"bytes": 66,
+"sha256": "e443d804c5eae4038780081cd1524003d1f27a80fe192dd890d5275d02c5b9b9"
 },
 "strategies/paa/positions_sleeves.csv": {
-"bytes": 49,
-"sha256": "fc897bf501442cc62ac388fb01c1b24093ad497cfc5a72d51fe5ca1a45f22067"
+"bytes": 81,
+"sha256": "3ea42473b95d609d96eb0aa43df342fa0593956775e84db4da354d790393e4b9"
 },
 "strategies/paa/sleeve_pnl.csv": {
-"bytes": 39,
-"sha256": "5302371b1f1e7319b665bb0210a4f0d2ddcdcf985a8f873cc252ca06a7ed1c46"
+"bytes": 70,
+"sha256": "48a13dd6083f1204d37279d9eb989dfb50471013003c0f07a20be02e6ea42990"
 },
 "strategies/paa/trades.csv": {
 "bytes": 67,
 "sha256": "4a4aa593393a038eab1033ceb13a54d446ee93cadd9a7f5e1d9bacabd03da7ae"
 },
 "strategies/pairs_rev/decision_dates.csv": {
-"bytes": 36,
-"sha256": "05942c3df4aca8af96f88ef9742889e883a91f4684d6dfc94820a866c2a4971d"
+"bytes": 47,
+"sha256": "2387a587a7d97cd9c302ed7558d8c9b6dc99a829ec77b589db82653cf607a346"
 },
 "strategies/pairs_rev/decisions.csv": {
-"bytes": 309,
-"sha256": "623ab985e613bbd252b336969431908432a47df8668ed8fd079707eae4370f9d"
+"bytes": 480,
+"sha256": "c1eeb03c463d274adb7f45eb2d320ea72c156c4b3e486fa1b10a2928821c24d5"
 },
 "strategies/pairs_rev/decisions_sleeves.csv": {
-"bytes": 416,
-"sha256": "2ef30b9b34cc197b68608fcd9510efa49920c2a6f1b517eb35aa8e279c2263cf"
+"bytes": 647,
+"sha256": "893be4ff75c78a6b8d5f40ef5219b3f0124a669fd344a7211e53469e10e5a3e6"
 },
 "strategies/pairs_rev/nav.csv": {
-"bytes": 219,
-"sha256": "a95f859549ff9afd609fd590e2438a82f78104528238afa40d2f963fbcdbab74"
+"bytes": 348,
+"sha256": "e70bd8ae087ec151683182476b7d827c17905f3d32be6c91abc2fb6805d20b82"
 },
 "strategies/pairs_rev/positions.csv": {
-"bytes": 129,
-"sha256": "d2f8cd6c52d25d39dec7590269c708e857c5a2404ed8025d319b69c6ddc022f0"
+"bytes": 300,
+"sha256": "a1a921aa3b4601a811a4346e2a661efe49f5a5e33c623342b4e5b8a667ea663d"
 },
 "strategies/pairs_rev/positions_sleeves.csv": {
-"bytes": 176,
-"sha256": "be18b5fd099c86030ca6c9b496471105e5b7066e5847bd7cd6e0be37263d21c0"
+"bytes": 407,
+"sha256": "82b2a3e3a9eb28e56e9fed99944291f7002cad243349f251cbba8d32109f2f69"
 },
 "strategies/pairs_rev/sleeve_pnl.csv": {
-"bytes": 52,
-"sha256": "f52e5ebd1605aa52e63cb29577cc4efc9dacb2141377196000ce48e6e4c05a2d"
+"bytes": 88,
+"sha256": "53b74e3ce4771aff9a8a5a9d76005825890f4587764cc881fe2cb85478c4e711"
 },
 "strategies/pairs_rev/trades.csv": {
-"bytes": 213,
-"sha256": "657c7b7b26a030b3250bf52ccc6b38b3dfedba0cb49947c1cb5706555c41aa37"
+"bytes": 495,
+"sha256": "66fcc5bc6ccd3e0ac0312971531226b0aa67f06c39e092582fbf27a464dc736f"
 },
 "strategies/permanent_portfolio/decision_dates.csv": {
 "bytes": 25,
@@ -1500,20 +1500,20 @@
 "sha256": "c655c068e1e77df12064a54deb064452a281661d09b2c8009318c67ca04dad66"
 },
 "strategies/permanent_portfolio/nav.csv": {
-"bytes": 226,
-"sha256": "7efbaf727955d12b83808843ef3c52e6346b8af93b6af0cdd1dc4dbbfc77ded3"
+"bytes": 333,
+"sha256": "83892bc5820f8d1a22c88720b8192b85e1f72c40feba202965e80f63a7af52b3"
 },
 "strategies/permanent_portfolio/positions.csv": {
-"bytes": 131,
-"sha256": "667e65588d85841708e87c768bef7bbf7a99aabadb9d3e318e20b57549829efe"
+"bytes": 243,
+"sha256": "f7196a361515447cc4170ceebf4ddb0203ad8d3f62b19665fddb389b60d0c7a9"
 },
 "strategies/permanent_portfolio/positions_sleeves.csv": {
-"bytes": 218,
-"sha256": "85a4fc6bbe19e65fca721d3a7dfb6d4f3279fbfbfab7a77d51cea096d7fcc56b"
+"bytes": 410,
+"sha256": "d1ed64f8337fa16dc12af79ab973e58f2e609533d2f24c8de2feadf551c530fc"
 },
 "strategies/permanent_portfolio/sleeve_pnl.csv": {
-"bytes": 64,
-"sha256": "5c435555242ced8eca5505502ad0f45c968bf65cb450b76e5c488465a1b2e0a0"
+"bytes": 111,
+"sha256": "928e336b7c1eab8a6943b56af66d834d91a62daba80db5b7caec68d32b29d23f"
 },
 "strategies/permanent_portfolio/trades.csv": {
 "bytes": 223,
@@ -1524,12 +1524,12 @@
 "sha256": "7bd578e02c250bd0fb1bda843344999d7030f6dd71a6d4efb1f25ba1e8cc0c77"
 },
 "strategies/pre_holiday/nav.csv": {
-"bytes": 178,
-"sha256": "c053a7dc63be6b3ebf02540f1e6cecd473563301b656d64793109b926951738f"
+"bytes": 228,
+"sha256": "ebc8641b33563debf369e881903f665f0ddde7112ed00c9f2b129fdf5dfc0f8b"
 },
 "strategies/pre_holiday/sleeve_pnl.csv": {
-"bytes": 41,
-"sha256": "a06afda9da29b6626bc9473d1b129f29a23e6d329a46c49a7a4082807c76fade"
+"bytes": 66,
+"sha256": "d1dc7102a3c891a67747b6a8d40f7288eefc1cbb1d17e502dcf19471cc19f915"
 },
 "strategies/quality_spread/decision_dates.csv": {
 "bytes": 25,
@@ -1544,20 +1544,20 @@
 "sha256": "26157dff96e17f1569087f0cb0ef8dbb1ab8ac35eebe434f564d2fdd25ee6e13"
 },
 "strategies/quality_spread/nav.csv": {
-"bytes": 194,
-"sha256": "3222de4ca4015a89bb71c004a4116dfa1d28187d3a530f4d7cf6d8ffceb2fb53"
+"bytes": 291,
+"sha256": "a1d7d232bf3dbaf61b022746dd078a69c5e26ea6e5c0808eba784969f1ac10e1"
 },
 "strategies/quality_spread/positions.csv": {
-"bytes": 59,
-"sha256": "b3f53e3eed1cc108742325ef5761af6f15b4f1d65b07e7ece5e50df0327345b4"
+"bytes": 117,
+"sha256": "f02d88bf779c4279e2799a6c15d965a05b8f537a3f27cfe6c247bf47a9cd0a07"
 },
 "strategies/quality_spread/positions_sleeves.csv": {
-"bytes": 96,
-"sha256": "e1794f58fd4df308844239dc5c0866c9edc6bd7c1fbcc51dc761815ee0a9a394"
+"bytes": 184,
+"sha256": "b6cfd1f5945203ed6cbbbde495d9bc33358538e27b20d01a90ad54ad0626efa8"
 },
 "strategies/quality_spread/sleeve_pnl.csv": {
-"bytes": 51,
-"sha256": "42f727a62055ffd56e4980c0de2abc3c6608119df79d48d25374231f324eee36"
+"bytes": 92,
+"sha256": "95d313dae9fa36416054dcddd4cd60d30661230fad63c3a5692c1a99d436b606"
 },
 "strategies/quality_spread/trades.csv": {
 "bytes": 98,
@@ -1576,20 +1576,20 @@
 "sha256": "e3806d5d19dc2453d2b231f9cd75750b49d37d811cc8a6e6ecb82e7f80a0aeac"
 },
 "strategies/residual_mom/nav.csv": {
-"bytes": 225,
-"sha256": "ac9db0981813a09faadef2442567ac1c955f7676df5687074d64336a4737bba3"
+"bytes": 335,
+"sha256": "19c58786e89fcb815b30f815f7d961f4f498669c64c790a96c3291486fb43e7e"
 },
 "strategies/residual_mom/positions.csv": {
-"bytes": 190,
-"sha256": "f5774a40945700e42cbf0012a905b51ea8d960e44049598e284c4b332468487c"
+"bytes": 358,
+"sha256": "456c3cfb004ee256211a2c43125e294a1b25ca7a24ad9e95b67e5a376635d8b3"
 },
 "strategies/residual_mom/positions_sleeves.csv": {
-"bytes": 275,
-"sha256": "0dac0b1043615ca0572d063b41400c5a76de38bf068e39cb1f424f7acc5ba414"
+"bytes": 521,
+"sha256": "f7a39fbd39f6bde4fa80f1808c62d3630f04cc934b6db0be1d3a220685e4d2f6"
 },
 "strategies/residual_mom/sleeve_pnl.csv": {
-"bytes": 57,
-"sha256": "b06e79c49591b1a75ac1f6272a9c58dd23b0ceb0d80a59ec5785bf0572c65568"
+"bytes": 97,
+"sha256": "7848ddcb1bb16db2fe98623ecb57b94dcd21a9aa13d3390b0c759ef54f1b01e2"
 },
 "strategies/residual_mom/trades.csv": {
 "bytes": 318,
@@ -1608,20 +1608,20 @@
 "sha256": "a870202a4f14655557387cf0d023a98a27c0fb3c7d270ed33dc9e7b2b84f240a"
 },
 "strategies/risk_parity/nav.csv": {
-"bytes": 219,
-"sha256": "e128770c1fbcda2f0bcec48f8a315a64521002143386efb95f9b415086327413"
+"bytes": 311,
+"sha256": "3f86eab4f13b12aa6440483897b7ef6e84d9fff87d7327a61904d3c95a8eb518"
 },
 "strategies/risk_parity/positions.csv": {
-"bytes": 304,
-"sha256": "190925379ce456ba92305b7fec96ddf853a88d00f3e50d0707cd1314004a17d0"
+"bytes": 589,
+"sha256": "35be72fc5e61babd46a43c883e0e2f9c557db3148caeab4708f8125cd0c7186d"
 },
 "strategies/risk_parity/positions_sleeves.csv": {
-"bytes": 431,
-"sha256": "f480e5748b8cdfbc38315bb61a68ca2e86556ed67083c30236c33a19815b8b0e"
+"bytes": 836,
+"sha256": "97de637cabfc175aea6441e61db3b454c91f52a1d0208c673944c934073b89d0"
 },
 "strategies/risk_parity/sleeve_pnl.csv": {
-"bytes": 56,
-"sha256": "3cede6375da31014b935a4d518e4596ee51455f42b9c6fafb9dce93329890746"
+"bytes": 95,
+"sha256": "743453eef05f48c9f87913038842d2974493dc4324205154f8c192154506a18b"
 },
 "strategies/risk_parity/trades.csv": {
 "bytes": 504,
@@ -1632,12 +1632,12 @@
 "sha256": "7bd578e02c250bd0fb1bda843344999d7030f6dd71a6d4efb1f25ba1e8cc0c77"
 },
 "strategies/santa_claus/nav.csv": {
-"bytes": 178,
-"sha256": "c053a7dc63be6b3ebf02540f1e6cecd473563301b656d64793109b926951738f"
+"bytes": 228,
+"sha256": "ebc8641b33563debf369e881903f665f0ddde7112ed00c9f2b129fdf5dfc0f8b"
 },
 "strategies/santa_claus/sleeve_pnl.csv": {
-"bytes": 41,
-"sha256": "dde972adc6dc484e14fa277b0e5f3f5712bb01304f88a9546ba25906bbb1127c"
+"bytes": 66,
+"sha256": "0ea40bbdb3db475b8ea81178b7e6d82099a016b0aaa1865cd545337888eb2e9e"
 },
 "strategies/sector_mom/decision_dates.csv": {
 "bytes": 25,
@@ -1652,20 +1652,20 @@
 "sha256": "d251715ccbf66bb70c5530a65fa636ba3dc4830325fcfb492913ccaf76c00da9"
 },
 "strategies/sector_mom/nav.csv": {
-"bytes": 225,
-"sha256": "84f92133039e070fd99c011fb1a534d0e30cf97d2647725e22b2e42bbf1c5e7b"
+"bytes": 332,
+"sha256": "570a0129c73b3ca59e4017fe8970b9eebc15fcb0368bcaea9c7ab0469ae7ec6d"
 },
 "strategies/sector_mom/positions.csv": {
-"bytes": 190,
-"sha256": "c21cf3d84716340009d42dd3f4ce40202f01a99da2637bc73bdb1e165b6902be"
+"bytes": 361,
+"sha256": "9cd0491ff44da9a1ce3a50cad2a5d060a287c749fef289c5b930a04b07b8c2a2"
 },
 "strategies/sector_mom/positions_sleeves.csv": {
-"bytes": 263,
-"sha256": "7dda95457b3123b6c6fd0c3b735b23f372b76e0eb781c4a976687a295edb4655"
+"bytes": 500,
+"sha256": "dbe61390cce77c01360118d1cdd5a799f912402bd4fdf43e917c19c6e802106f"
 },
 "strategies/sector_mom/sleeve_pnl.csv": {
-"bytes": 55,
-"sha256": "a4018682b15024f945e5393f317ecf46c55de01da1bee54a3e395f36f0105186"
+"bytes": 92,
+"sha256": "c320a0794487cad55d4bb7d358c2c18daa8e656ff0698e1e5adc8f257829183e"
 },
 "strategies/sector_mom/trades.csv": {
 "bytes": 318,
@@ -1684,20 +1684,20 @@
 "sha256": "a99ea6d62a6952c1d7d02510a21c438876b27aac5f11a3d8cd6e7cd7626607cf"
 },
 "strategies/sector_pairs/nav.csv": {
-"bytes": 224,
-"sha256": "cd4b1918e0a5ace93eb27ac30ba6407435601c20af3fef5bde980baf954eefa5"
+"bytes": 332,
+"sha256": "1bfc82e43283a51511641c7618438b4bb29277dc860b21b0a129e96b3575fdcc"
 },
 "strategies/sector_pairs/positions.csv": {
-"bytes": 161,
-"sha256": "ba6051985ea51ba61be37126ce4401b614ea9ce1ff955aa579202804c881a5db"
+"bytes": 303,
+"sha256": "3a60c33495af658ada0968ec2498cf237dc643e62c9ff10bf05f8eb50e0ec4d4"
 },
 "strategies/sector_pairs/positions_sleeves.csv": {
-"bytes": 233,
-"sha256": "0074cb958443f57006d3a48d0fc04826bcfc1f1961c477767a3444ece66600b0"
+"bytes": 440,
+"sha256": "b8244a12e2103594ae711c44e3af873722b518e720e11eb074573d9e230f5f08"
 },
 "strategies/sector_pairs/sleeve_pnl.csv": {
-"bytes": 57,
-"sha256": "dce8a785017eebff44a7dee4bd28ae43d37e9fc48509dc5b73d0d963757fbc9a"
+"bytes": 97,
+"sha256": "fbf30a7709c17b82ad51e6ed00ab8bcbead591c54f35392eed337ad023c073d9"
 },
 "strategies/sector_pairs/trades.csv": {
 "bytes": 271,
@@ -1716,20 +1716,20 @@
 "sha256": "424fd43b78a0b4e1610b4ddf89be2e782b15cbcb39cf03df657626e559039f35"
 },
 "strategies/sector_value/nav.csv": {
-"bytes": 224,
-"sha256": "8349d2ab74d36c813087ccf5961fa0dc97d2dd91e268f3baa2558815597d4e0d"
+"bytes": 334,
+"sha256": "1ce80f02b18b1189db4811e5e0769df8f45992e3a8983b12dbd3707e5b9a1967"
 },
 "strategies/sector_value/positions.csv": {
-"bytes": 191,
-"sha256": "abf9166ec0909c0597778b212c2e14904dac4001567a11fdc6726659ed5ce2af"
+"bytes": 363,
+"sha256": "54f5d18bed9ce6b2c07eabd931b76a5a728c8b8230a58a9a3375c95b2e25d9ed"
 },
 "strategies/sector_value/positions_sleeves.csv": {
-"bytes": 276,
-"sha256": "be6760d8b85cf73f10aa460890f0505a036e844b078d566d9b03dc3945026a26"
+"bytes": 526,
+"sha256": "f7d0ce3e289f24673c504bfec7b2c15e70bf8aec270ebb2c93695722c5ed0db1"
 },
 "strategies/sector_value/sleeve_pnl.csv": {
-"bytes": 56,
-"sha256": "7634f49cef718eee37f34627d9c9a633883d6891c3239c79382ba50c16b04e1f"
+"bytes": 96,
+"sha256": "a95a207ba2dda822a4580d50da159d08a7d158e21f3f1ed1b99f52bd04e80d3f"
 },
 "strategies/sector_value/trades.csv": {
 "bytes": 319,
@@ -1748,20 +1748,20 @@
 "sha256": "747f8490f541fb88ebaad5373496f443b4cb4dd4027db11cade006bc32808769"
 },
 "strategies/sell_in_may_sectors/nav.csv": {
-"bytes": 223,
-"sha256": "073d803758a79ee18c8610c0010c13eab53fcf251d6629b43106b21c5174ef1d"
+"bytes": 344,
+"sha256": "7f7b532f35accf8e4496a5ab445ab6f67beecb1552e932177ee9144d28dfb7b0"
 },
 "strategies/sell_in_may_sectors/positions.csv": {
-"bytes": 218,
-"sha256": "7cc3e7d4ae484f731c0b97fa66d824b18c1cef7bc839ed0b30482bdb1b6356cc"
+"bytes": 417,
+"sha256": "781d6f1642440d6c96bce197496a890d4fafc5bef64b52e6536a9a24073a609b"
 },
 "strategies/sell_in_may_sectors/positions_sleeves.csv": {
-"bytes": 365,
-"sha256": "0751390960728c0b419e4aed5e2a2e653c6c0e5ac7185f06d831ef42b68181e3"
+"bytes": 704,
+"sha256": "ba4d17467d6f3156e417a828f9faca8ef900ce2f23d8d4c81b4b6c9bb11ab870"
 },
 "strategies/sell_in_may_sectors/sleeve_pnl.csv": {
-"bytes": 63,
-"sha256": "1615b2d126c10645c59eebb82e73640719a478c26a13468ca5335b097005bb7f"
+"bytes": 109,
+"sha256": "f9a847176f55c5e40e2458eff61b018aed2f71885bd675ecf88ab4b5fe4591a0"
 },
 "strategies/sell_in_may_sectors/trades.csv": {
 "bytes": 361,
@@ -1780,20 +1780,20 @@
 "sha256": "8fb06a8b9b3bee1fa4088343b1c04a130d610abc70569ee9f7ccf2ce13746592"
 },
 "strategies/size_trend/nav.csv": {
-"bytes": 191,
-"sha256": "7170223fe2eed7ec5f55dd562866c819453f53a10ceb0983c99d4fd7c82f536a"
+"bytes": 288,
+"sha256": "0418f55fc85c76bc86a3e44203a5c6f5d139f220b6f9c33a7202610c7d2efb0a"
 },
 "strategies/size_trend/positions.csv": {
-"bytes": 58,
-"sha256": "1320b8fd6eb8943c197f2311e692f3046d2a7f126b3700ffbbfa707428bfaaa7"
+"bytes": 115,
+"sha256": "d3ef41d32b2a2c25e9924e56198183cdd1a73d020e93364e66479455c9f960fb"
 },
 "strategies/size_trend/positions_sleeves.csv": {
-"bytes": 87,
-"sha256": "15185427da8208892404a7b9a7f971904f71a4f9f6198ff4248489e05f2110f2"
+"bytes": 166,
+"sha256": "61a2eb773044f778edf7fb862c99d469936ec6e5d16f7be72071f37b1398a69e"
 },
 "strategies/size_trend/sleeve_pnl.csv": {
-"bytes": 46,
-"sha256": "2bcc80e45e91bb8c279bf78025a4781b6be30b38cd6be56fe33cf1fea1a7e264"
+"bytes": 83,
+"sha256": "4eab2ce310c9a1899a46bcf7ed60f79af9a0b2cdbe4ac426f24541ce59434467"
 },
 "strategies/size_trend/trades.csv": {
 "bytes": 96,
@@ -1812,20 +1812,20 @@
 "sha256": "3e0f2cbb58b48fbd7dd5d937972257b44334ec7a0807611cf8104fabc1bd4a7b"
 },
 "strategies/st_reversal/nav.csv": {
-"bytes": 226,
-"sha256": "535c6bc17b012f3b292a54fbd85c838aa64d5da7c3d95eb36bea529279218cca"
+"bytes": 346,
+"sha256": "b82d8988b4d7ad33410b1c79029ff27fa18ced437fec60a54acb54be0a246261"
 },
 "strategies/st_reversal/positions.csv": {
-"bytes": 1295,
-"sha256": "170c34c9c74a39ed56a10d53d2d608c6c2897bb0b327c15042e6db18be48071b"
+"bytes": 2569,
+"sha256": "f7b01f3ec7e8008e1b9b2e6fb2bfc0021ae40d098a4ab636fb8ddb9981455eb9"
 },
 "strategies/st_reversal/positions_sleeves.csv": {
-"bytes": 1818,
-"sha256": "ece6e0cd9fa0e07343aeb583cf019048110e9d1913fa5b241206d0f5dda527b7"
+"bytes": 3608,
+"sha256": "681e9a2f8be05354e4c53193942af7cf732fbdeab331430e6b41088d0ff4fe64"
 },
 "strategies/st_reversal/sleeve_pnl.csv": {
-"bytes": 56,
-"sha256": "f1ab70b6ee0cb64dbabb24e6805f4e5f479cb75a3bfab74b41b981c5836036fc"
+"bytes": 93,
+"sha256": "14c808a97dbe5c439fa8020a0237878f7d4979d4f62f0f1987ddc298a512bd67"
 },
 "strategies/st_reversal/trades.csv": {
 "bytes": 2083,
@@ -1844,36 +1844,36 @@
 "sha256": "87efbc8c9d6d374758ae84ec8ef704653e58b4177737265a501069b7ee7e7d38"
 },
 "strategies/tail_hedge/nav.csv": {
-"bytes": 226,
-"sha256": "b78f3992527e787c0185d3cae7fbc8cdf8574e98729808bb03422efeefb217ac"
+"bytes": 334,
+"sha256": "81b7971197fd80442f18a39947e04951e26ca52bd8394d55d53c770331571ac9"
 },
 "strategies/tail_hedge/positions.csv": {
-"bytes": 48,
-"sha256": "ba496128d35f58640466b23ec7c4ba251f665af0d7c8a74454563c4e01c730eb"
+"bytes": 78,
+"sha256": "85cf701ac93e2e83407ba3550b68bf42005685295a83ef093b60a6665901ffd3"
 },
 "strategies/tail_hedge/positions_sleeves.csv": {
-"bytes": 66,
-"sha256": "9aaf9de76a343c027a2eb341b2954187acc8cff9fe95df8ed4b690c731864b6d"
+"bytes": 107,
+"sha256": "dc922a7e29e5eb6d36ce66b31c1bc472835f266a7b08868e0cd98b6a3dd16c2e"
 },
 "strategies/tail_hedge/sleeve_pnl.csv": {
-"bytes": 55,
-"sha256": "27a38931c61d7da4ab31d5da42cc897761bb2e082910d8aea8cc23435290c5e6"
+"bytes": 93,
+"sha256": "b8af0724928728299de7e0d3060719ebc633dcd1853ff082d6e1d555e891acec"
 },
 "strategies/tail_hedge/trades.csv": {
 "bytes": 87,
 "sha256": "c953b693510bc3cd20a8b1e7ad4499756240613cc48919aca9d5bab9821bbeea"
 },
 "strategies/tom_seasonality/decision_dates.csv": {
-"bytes": 36,
-"sha256": "05942c3df4aca8af96f88ef9742889e883a91f4684d6dfc94820a866c2a4971d"
+"bytes": 47,
+"sha256": "2387a587a7d97cd9c302ed7558d8c9b6dc99a829ec77b589db82653cf607a346"
 },
 "strategies/tom_seasonality/nav.csv": {
-"bytes": 178,
-"sha256": "c053a7dc63be6b3ebf02540f1e6cecd473563301b656d64793109b926951738f"
+"bytes": 228,
+"sha256": "ebc8641b33563debf369e881903f665f0ddde7112ed00c9f2b129fdf5dfc0f8b"
 },
 "strategies/tom_seasonality/sleeve_pnl.csv": {
-"bytes": 45,
-"sha256": "ab0eb0904b4b301e42394efd3ded16e000d26efb993ef99e15ecc8d81f9213ae"
+"bytes": 74,
+"sha256": "123eaed36ae85b6a9f9a607f03cbdd2e57053ef3a25385d8b26571d7c21a2765"
 },
 "strategies/trend_bonds/decision_dates.csv": {
 "bytes": 25,
@@ -1888,20 +1888,20 @@
 "sha256": "a934d4f4fbbfde08b7279457f7ce79f83db8b5ced495352e2469bbf7d2ae84f8"
 },
 "strategies/trend_bonds/nav.csv": {
-"bytes": 218,
-"sha256": "9ac00ad22411db966d2e514e1cf1f02d231046db62bf2540c07ebeec46f1ee7c"
+"bytes": 322,
+"sha256": "8eadaca1139d6e1b415c63b0bbbade8707a2e9c035075223eae6fa090cc69d1d"
 },
 "strategies/trend_bonds/positions.csv": {
-"bytes": 316,
-"sha256": "315f599524d28acc0322e520928049f5ed2e5031eb748fe595332e498a83a7a3"
+"bytes": 616,
+"sha256": "eb67d4364860d709f3c44dbc5a8e490b5e4d61e587fbd97de7f6302eb9f341cf"
 },
 "strategies/trend_bonds/positions_sleeves.csv": {
-"bytes": 443,
-"sha256": "4745e1fda032fc7b24ea8774277eb04e786ea1322882f9bcad4898009c3ef48c"
+"bytes": 863,
+"sha256": "d4a6e034e38e7d8d4168fdbe24ac1871ce140638479882730d9de84b524eb63e"
 },
 "strategies/trend_bonds/sleeve_pnl.csv": {
-"bytes": 56,
-"sha256": "a3eb9abfdeee0df51c9dc5fff5b9cf912e1dab48837f624da097e02b54f8d2b3"
+"bytes": 94,
+"sha256": "e30a23096b619a192245190994212c61315caf8ad4a49a3a8871a767b7607dc0"
 },
 "strategies/trend_bonds/trades.csv": {
 "bytes": 513,
@@ -1920,20 +1920,20 @@
 "sha256": "a631b6158932a98071df732bebb061cd9f85dac67ce7c911db2fcde1671e707d"
 },
 "strategies/trend_commodity/nav.csv": {
-"bytes": 225,
-"sha256": "01cca1cf8b5eef146a460e8e9b7590c7fd49c173a89a7b07d15689ef49e68ea2"
+"bytes": 342,
+"sha256": "b6bd501f87b598baa07b1d907ec1a3b13fabc16f85589b52e858051af7f7dfc6"
 },
 "strategies/trend_commodity/positions.csv": {
-"bytes": 219,
-"sha256": "d66263f4a841e3efb2e07e53adffed00032114d0f1762a28e1fc4303a87c0a1a"
+"bytes": 421,
+"sha256": "9f714590b8f46fc041b96855f11fd43627b3f98d272cf5a53dca62ab53c1ca06"
 },
 "strategies/trend_commodity/positions_sleeves.csv": {
-"bytes": 338,
-"sha256": "32acabc02e3829afff095d0f9b71608969bfb08549e80704e2f87cbb6511bc75"
+"bytes": 652,
+"sha256": "66a13bca497b11c89afbe4046799f82b5dc0389f0c7be632c4de857f9af9aa18"
 },
 "strategies/trend_commodity/sleeve_pnl.csv": {
-"bytes": 60,
-"sha256": "5538fd68b80c1f0c3e92c987e645af0f88ac26c5c590554103cbeeb073891eb0"
+"bytes": 102,
+"sha256": "ecfb5027c58d297b0c31a19203d7f7e75bd7d93d189811caaa58b25cfa7c18a8"
 },
 "strategies/trend_commodity/trades.csv": {
 "bytes": 364,
@@ -1952,20 +1952,20 @@
 "sha256": "15df3f1fbff80b39c4851cfc6cd8bbbf7c0695819dd44709bb3bbd785789eeb7"
 },
 "strategies/trend_equity/nav.csv": {
-"bytes": 228,
-"sha256": "e5ae56b08e39ca31989dd3717a0e0f7f6157d93c28e1b20ec01653dc4ff9f68f"
+"bytes": 348,
+"sha256": "1bc3d544214e6bb5fcc10cebe022e918c40b942fc9b82cecea3237ec71edf34c"
 },
 "strategies/trend_equity/positions.csv": {
-"bytes": 573,
-"sha256": "f5e24e4b1f5d6f013195ab752d19984a4e2258847828ff363a553d5c92dbd060"
+"bytes": 1126,
+"sha256": "93ef1ab21b24690ae753134c47edc37d5949abbcfe729ee4aebbc0aebdb7d54b"
 },
 "strategies/trend_equity/positions_sleeves.csv": {
-"bytes": 827,
-"sha256": "9d9a8c44b32d18e9f304e95ffe47ff353e599470d688a154864125880d84b35d"
+"bytes": 1627,
+"sha256": "8a3358da26774631a0e122477f879be49eec7a6da5161f72b6c18107aeca2fdb"
 },
 "strategies/trend_equity/sleeve_pnl.csv": {
-"bytes": 57,
-"sha256": "0c6df287ef2502935488a1521e4f12163287e9e971e0db381945df8a9c58757f"
+"bytes": 96,
+"sha256": "1ef51a1093bdd1d0cde61f8302496abe5971cebb6bbf617bbe56eefa4dd20495"
 },
 "strategies/trend_equity/trades.csv": {
 "bytes": 930,
@@ -1984,20 +1984,20 @@
 "sha256": "a106e58faeb5aeabd17ca737a03e8d7b08f38e19adf760f7c220a75e49957ae6"
 },
 "strategies/trend_fx/nav.csv": {
-"bytes": 226,
-"sha256": "71b66d40d5d1d352c7b04c810fe8a7c3780834455e02964092b74b8374538752"
+"bytes": 345,
+"sha256": "a71e73f8c3e0501007f37265c9f70f75521e910234bc9444a328f55130878f74"
 },
 "strategies/trend_fx/positions.csv": {
-"bytes": 222,
-"sha256": "3affb25db139f9c8643726efa9751ff70563a9b9ca5dbe13f45b76e99aedc76c"
+"bytes": 427,
+"sha256": "e797c5490f0e0f950231fbcf47c82b998e7578b6180b57180c54ad500a1c7e62"
 },
 "strategies/trend_fx/positions_sleeves.csv": {
-"bytes": 292,
-"sha256": "2ba59d591d8e3a3f3a4f3dea9dcbfcdcdc34adf1d77845598ab2bab2a57436f1"
+"bytes": 560,
+"sha256": "8057fb28817dc2520851267c69814293e2a53a492d3a64ed36f499dd4389b5ad"
 },
 "strategies/trend_fx/sleeve_pnl.csv": {
-"bytes": 53,
-"sha256": "7e57d9836bdda5a44337db6589d54842154b1db4e1b644a63634fff03bbaad55"
+"bytes": 88,
+"sha256": "ea2256228b545558b10e5c86e391096b13d65cd5f7e1b5677564b74106288b93"
 },
 "strategies/trend_fx/trades.csv": {
 "bytes": 368,
@@ -2016,20 +2016,20 @@
 "sha256": "1c4621c0d0a45fd2e037e066eaf94502b0d7bbf14611c3ae1daff6d5f3bc328e"
 },
 "strategies/ts_trend_v2/nav.csv": {
-"bytes": 227,
-"sha256": "a0742c6dc6eb028edb840065cc7ecaf966a814592206cfcd96800588fa3acf1b"
+"bytes": 348,
+"sha256": "1e70114406b6b85fd6048d5cd2e518182b6758e43cbc515189f33b8f22162095"
 },
 "strategies/ts_trend_v2/positions.csv": {
-"bytes": 1313,
-"sha256": "25b0f2e7c5107d33e8f10f7f2ca7ac31d2e16920e3eca726a5e51fde948b199a"
+"bytes": 2604,
+"sha256": "a6088a80f9b2f3376adc84986f8821c3a0ce0bfe5990846a105541a14c389de4"
 },
 "strategies/ts_trend_v2/positions_sleeves.csv": {
-"bytes": 1836,
-"sha256": "6d2bb455d007906c2dcd909c8e263d29325267f5ef92982b45c6390a869749b3"
+"bytes": 3643,
+"sha256": "b62bd8151476f3bfb9eecb1fb012fb6c09b40df8e701782ff52718cb2cd14e0c"
 },
 "strategies/ts_trend_v2/sleeve_pnl.csv": {
-"bytes": 56,
-"sha256": "73677712d116d554f71de0f61ee90c7506aa9bb41620cceb4beae857654b13ab"
+"bytes": 94,
+"sha256": "c4ea37c43a922a3734b940340a0573dd46ec00e80b209eb28abddaa30c9dbab7"
 },
 "strategies/ts_trend_v2/trades.csv": {
 "bytes": 2098,
@@ -2048,20 +2048,20 @@
 "sha256": "ba9383462055ecbe60cc992657a01e3a93ccf52cbfaf20a42196d9d68fc34248"
 },
 "strategies/tsmom_12m/nav.csv": {
-"bytes": 227,
-"sha256": "6e5e92bda6d52a292e8e11dc459feaf1f5a56f136e5c23dc03ae22492fdb59b8"
+"bytes": 339,
+"sha256": "8d27450fb80b1b6bbb5d66cd33142a429e556fc5df21fec9b1dbf2fad2d5058a"
 },
 "strategies/tsmom_12m/positions.csv": {
-"bytes": 1294,
-"sha256": "2681d0a0f3da15a09a1c0b434b0777cdb4116fcdae6a808185a421d24596fefe"
+"bytes": 2569,
+"sha256": "47698b5bf43eaf9ba3170143648688d94f93752725d5c4121239985be9e477e7"
 },
 "strategies/tsmom_12m/positions_sleeves.csv": {
-"bytes": 1731,
-"sha256": "d532d300aa3aeb3591b7b460c8c150ff054757ef188552643df9fa719f8dbb7a"
+"bytes": 3436,
+"sha256": "b091e3b8857bc49f1206904c639e9d89515d5cf54a11841a5f19685801fc5ec8"
 },
 "strategies/tsmom_12m/sleeve_pnl.csv": {
-"bytes": 54,
-"sha256": "27d4cea483f5fcbc15a4cd7404a975daadd9cd1d6c73681c9a1d68b209215605"
+"bytes": 90,
+"sha256": "0a6e70831680ffeab79cd63914e9fd71d720762f6ccbdb86102c675811076480"
 },
 "strategies/tsmom_12m/trades.csv": {
 "bytes": 2081,
@@ -2080,20 +2080,20 @@
 "sha256": "7d6c2bf849aba9eb64b6d83dd2a2c933fd2ce3c89fa31cf3b2041aab16b8818b"
 },
 "strategies/vaa/nav.csv": {
-"bytes": 193,
-"sha256": "597b32300790168bbc43341e8d15376a9765da671125e7b0cb8686eb4f5f32b5"
+"bytes": 283,
+"sha256": "bded3695825ba5d6870ea796685831d336683a9bf30310a180844206e594196a"
 },
 "strategies/vaa/positions.csv": {
-"bytes": 38,
-"sha256": "a24672565eb093ba9599fcab7ca2deaa12ac98f01ebf173b45bbb45cf084b4f3"
+"bytes": 66,
+"sha256": "c73580b239afded7900926cd57b4b467c55e699de850bac0be91190150df9865"
 },
 "strategies/vaa/positions_sleeves.csv": {
-"bytes": 49,
-"sha256": "c7e30f3b42af11968b5237e2b2012dfe14e1d01574e3a6f9b2c15e0c97dc7bc6"
+"bytes": 81,
+"sha256": "2f3e3ecddb3693121f1be2e0136e5c89ee2af3de4bb0475272656dda700fc71c"
 },
 "strategies/vaa/sleeve_pnl.csv": {
-"bytes": 39,
-"sha256": "6fc7d90a8afd54a032517e3539441011cb1815a064e690896b433a8048fd4a19"
+"bytes": 70,
+"sha256": "f0f89b2b99c7893fd2e4267463418e4a24b78d42fe3401b20dd617decc6d913d"
 },
 "strategies/vaa/trades.csv": {
 "bytes": 67,
@@ -2112,36 +2112,36 @@
 "sha256": "3ecbda18351dc7055647981e06e8a7238b9a4ad5e2f768d1a5b0d7f34597b15c"
 },
 "strategies/value_trend/nav.csv": {
-"bytes": 225,
-"sha256": "24877daa463a1cdafe144f535fed389424800057551aadaa46dc3e0c90d9bf2a"
+"bytes": 333,
+"sha256": "7ef16f38e090d038651fb8346167ab024af20f4e8e77950cb72af5c1804daa86"
 },
 "strategies/value_trend/positions.csv": {
-"bytes": 76,
-"sha256": "a201d852b7568e03329441af526c95c469e36077e857cf6a3453e26e6bc91e13"
+"bytes": 133,
+"sha256": "3ea5573aabae2645ef5e2eafbb3422b26660c8c75027697dfbeb1ae2309fd748"
 },
 "strategies/value_trend/positions_sleeves.csv": {
-"bytes": 107,
-"sha256": "05809d4dec45611f40781f6c00e9a221c3f5a25a32abc032ce08b6c6407ecb06"
+"bytes": 188,
+"sha256": "477471e54701067a41434fb3a62c7f834b75c52fe654fcf3cd6df20ff223522b"
 },
 "strategies/value_trend/sleeve_pnl.csv": {
-"bytes": 56,
-"sha256": "839f19aacecc598c3f9139cfc7be01fee2f81c33abf429009f2c626c51d192d4"
+"bytes": 95,
+"sha256": "3f9b14674adabaa3d7360d305291a4d5b2d2ccf3f9cb6e3d5f099c42ce9206ce"
 },
 "strategies/value_trend/trades.csv": {
 "bytes": 132,
 "sha256": "b8f338d645584f6f73f9d10e46412954aa3bd7a1ec9c299b990fb5907e5ec213"
 },
 "strategies/vix_carry/decision_dates.csv": {
-"bytes": 36,
-"sha256": "05942c3df4aca8af96f88ef9742889e883a91f4684d6dfc94820a866c2a4971d"
+"bytes": 47,
+"sha256": "2387a587a7d97cd9c302ed7558d8c9b6dc99a829ec77b589db82653cf607a346"
 },
 "strategies/vix_carry/nav.csv": {
-"bytes": 178,
-"sha256": "c053a7dc63be6b3ebf02540f1e6cecd473563301b656d64793109b926951738f"
+"bytes": 228,
+"sha256": "ebc8641b33563debf369e881903f665f0ddde7112ed00c9f2b129fdf5dfc0f8b"
 },
 "strategies/vix_carry/sleeve_pnl.csv": {
-"bytes": 39,
-"sha256": "b72ed298ebe0f62b2fa994aba1b67d8935927b739856e1246f22fc7cabe3e47b"
+"bytes": 62,
+"sha256": "f207053c32601c71b44ee205a5f01fa53a3271e6a6cbcd2dcb4fe6498bf32e06"
 },
 "strategies/vol_managed_spy/decision_dates.csv": {
 "bytes": 25,
@@ -2156,20 +2156,20 @@
 "sha256": "55cf1661c539c9c85a42528c21b83edd56107d32f3f9060f49143aa8826119d3"
 },
 "strategies/vol_managed_spy/nav.csv": {
-"bytes": 226,
-"sha256": "e3cb826a1a2118fb5e0f077d96b5af8854e046e79f68eee78ecd73cfde996b0f"
+"bytes": 332,
+"sha256": "af5727e8e8b476d6c76b1699a98c95b38ca549757dbc0dde60a08183080aa591"
 },
 "strategies/vol_managed_spy/positions.csv": {
-"bytes": 47,
-"sha256": "3b698c5edbe5d04594e3a60ca53d5c81e8d285b98a230566e8eb36ba9b22e9ca"
+"bytes": 75,
+"sha256": "c44efd61e24928bcbf8d74b6a36ff26910bc7e07547af23fb8937fb77c37657e"
 },
 "strategies/vol_managed_spy/positions_sleeves.csv": {
-"bytes": 70,
-"sha256": "06664c6b78089f156270c0734722329ad0ddcf1020c71112690006c030e0936d"
+"bytes": 114,
+"sha256": "1b9ab4b6438cd2262a4f77376740a31986cbc9584499ea537268f180a55a59ee"
 },
 "strategies/vol_managed_spy/sleeve_pnl.csv": {
-"bytes": 60,
-"sha256": "dbfe141b3f274935bd6be0dfc5829c1cb7f98b8fe40e7bdb24d87ce709e1fac3"
+"bytes": 102,
+"sha256": "8148eea32107bfae9ed7649285724e146f442a06ead00b96e4e98e9c95c71c92"
 },
 "strategies/vol_managed_spy/trades.csv": {
 "bytes": 85,
@@ -2188,20 +2188,20 @@
 "sha256": "6fd7360687edd6747c1dbde1d78b9eb27137c27e6729606cc803e10d7a1d6786"
 },
 "strategies/vrp_term_structure/nav.csv": {
-"bytes": 193,
-"sha256": "597b32300790168bbc43341e8d15376a9765da671125e7b0cb8686eb4f5f32b5"
+"bytes": 281,
+"sha256": "dd9c0fc2869318e152f2cf16df2c6ac4c67d688d260a0ba9512c8acc2740c5ac"
 },
 "strategies/vrp_term_structure/positions.csv": {
-"bytes": 38,
-"sha256": "b51029bc425083e900bfdb75360e62aa5389e84753effbfd5c29caeefac0e0f4"
+"bytes": 65,
+"sha256": "f9642acf7d055c5900cd19c245d7b71f819f93d5e88a293db26f1e65badeeabd"
 },
 "strategies/vrp_term_structure/positions_sleeves.csv": {
-"bytes": 64,
-"sha256": "c7671761986c6b428c65f9e2a16cffca75f25c88e3e63aab579bbd2bb26214f7"
+"bytes": 110,
+"sha256": "0a477cea83ae9bb365c5230209c03ead9f1db4666b153ee599468db28e1573d8"
 },
 "strategies/vrp_term_structure/sleeve_pnl.csv": {
-"bytes": 54,
-"sha256": "bd4c987883ec07f48f7924ad4c797cc015993cb6ecdc9265f6ceca279ffbcf94"
+"bytes": 99,
+"sha256": "e6d74e9826308f670796dbb16d572002806ebb832cbe1c65bf27adf687a9bf93"
 },
 "strategies/vrp_term_structure/trades.csv": {
 "bytes": 67,
@@ -2220,20 +2220,20 @@
 "sha256": "c4107bef530a1f2588c0ae8f98e94da136f2361f23b5b4980f8f2648205a201b"
 },
 "strategies/yc_equity_timing/nav.csv": {
-"bytes": 226,
-"sha256": "00301dba0daa49eae9031e2f2d4f04179f3510c8571878244ee06e6a5904303e"
+"bytes": 332,
+"sha256": "3004257c2e8189b5fb7a7a5934db8f4fdd17186b216ccae61efd836df073ea73"
 },
 "strategies/yc_equity_timing/positions.csv": {
-"bytes": 47,
-"sha256": "dc999973d1ac4f18d9777cc603a9dfd14eb2808809f16a85f021bf40275065ea"
+"bytes": 75,
+"sha256": "47598b56b1a0a684fb0bca3dd433a87792badad426b8c85d1863c43e47109909"
 },
 "strategies/yc_equity_timing/positions_sleeves.csv": {
-"bytes": 71,
-"sha256": "fe42dc26228c6ae0fb68227a27776930f149b4e43c9f1e4cb2d6d3fa18c0082b"
+"bytes": 116,
+"sha256": "019450cde5cbade5e9eeb02e0179804458254a1c38950f89f047014ac986c538"
 },
 "strategies/yc_equity_timing/sleeve_pnl.csv": {
-"bytes": 61,
-"sha256": "42b4b007321dee8cb7b0e7f277e6a3bb25909bd7a099527ad3e011a12b2b93fb"
+"bytes": 104,
+"sha256": "37454163f743fed4203ca0ea62b7027c48d84bcb9be1c9bcb162516651edce22"
 },
 "strategies/yc_equity_timing/trades.csv": {
 "bytes": 85,
