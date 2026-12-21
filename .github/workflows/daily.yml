@@ -44,6 +44,8 @@ jobs:
       - name: Verify committed history is intact (append-only manifest)
         run: benchfolio verify
       - name: Fetch public data (retries with backoff)
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}     # optional: empty means the keyless CSV export
         run: benchfolio fetch
       - name: Daily step (skips when no new bar; fails on stale data or changed history)
         run: benchfolio daily

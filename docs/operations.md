@@ -85,3 +85,9 @@ then `benchfolio verify` (410 ledger files verified) and `benchfolio daily` agai
 ## Failures leave a trace
 If any step fails, the last step of the workflow appends a `FAIL` row to `track_record/run_log.csv` (when the daily step has not already logged its own),
 commits it with the bot identity and uploads the file as an artifact, so a red run is visible in the repository and not only in the Actions log.
+
+## When FRED refuses a download
+FRED's CDN sometimes answers 403 to automated requests (it did on 2026-12-19, which cost that day's run). The job then keeps the last
+downloaded copy of each series for at most 7 days (the data cache restores it), names the series in `run_log.csv`, and fails after that.
+The values are real but not the newest, so a day booked this way can differ marginally from a later recomputation (the cash rate and FX spot).
+The durable remedy is FRED's official API: add a repository secret `FRED_API_KEY` (free key from fred.stlouisfed.org) and the job uses it.

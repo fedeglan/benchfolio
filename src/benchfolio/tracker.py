@@ -7,12 +7,19 @@ from pathlib import Path
 import pandas as pd
 
 from benchfolio._engine import config as C
+from benchfolio._engine.data import stale_fred
 from benchfolio._engine.fund import obs_reporting as RP
 from benchfolio._engine.fund import observatory as OB
 from benchfolio._engine.fund.live_run import completed_asof as L_last_complete
 from benchfolio._engine.fund.market import Market, load_market
 
 from .registry import BUILTIN_STRATEGIES, list_combiners
+
+
+def last_bars(mkt: Market) -> dict[str, str]:
+    """Last date of each input that decides which day is complete (printed by the daily job to explain a provider lag)."""
+    cols = {t: mkt.adj[t] for t in ("SPY", *C.CRYPTO[:1]) if t in mkt.adj.columns}
+    return {k: str(v.dropna().index[-1].date()) for k, v in cols.items() if v.notna().any()}
 
 
 class Tracker:
@@ -44,6 +51,8 @@ class Tracker:
         try:
             ops.verify_history(self.root)
             mkt = market if market is not None else load_market()
+            if market is None:
+                print("last bar by input:", last_bars(mkt))
             last = L_last_complete(mkt, now)
             t = pd.Timestamp(asof) if asof else last
             lag = asof is None and ops.check_fresh(last, now) == "lag"      # two or more sessions missing raises StaleData
@@ -52,7 +61,11 @@ class Tracker:
             ops.verify_history(self.root)
             ops.write_manifest(self.root)
             status = "appended" if rows else "noop"
-            ops.log_run(self.root, t.date(), status, "provider lag: appended through the last complete bar" if lag else "", rows=rows)
+            notes = ["provider lag: appended through the last complete bar"] if lag else []
+            old = stale_fred() if market is None else []
+            if old:
+                notes.append(f"FRED unavailable: cached copy used for {' '.join(old)}")
+            ops.log_run(self.root, t.date(), status, "; ".join(notes), rows=rows)
             return {"status": status, "rows": rows, "ledgers": out, "lag": lag}
         except Exception as e:
             ops.log_run(self.root, asof or "", "FAIL", f"{type(e).__name__}: {e}")

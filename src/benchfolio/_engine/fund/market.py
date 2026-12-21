@@ -72,8 +72,8 @@ def fetch_aux(force: bool = True) -> None:
         D.drop_incomplete_bars(_cboe(n).to_frame(), started).iloc[:, 0].to_csv(C.data_dir() / f"cboe_{n}.csv", header=True)
         D.stamp_fetch(f"cboe_{n}.csv", when=started)
     for sid, _ in C.FRED_SPOT.values():
-        D._fred(sid).to_csv(C.data_dir() / f"fred_{sid}.csv", header=True)
-    D._fred(C.FRED_REAL10).to_csv(C.data_dir() / f"fred_{C.FRED_REAL10}.csv", header=True)
+        D.refresh_fred(sid)
+    D.refresh_fred(C.FRED_REAL10)
 
 
 def load_market() -> Market:

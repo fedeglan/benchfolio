@@ -2,6 +2,11 @@
 
 Format follows [Keep a Changelog](https://keepachangelog.com/). Dates are ISO.
 
+## [Unreleased]
+
+### Fixed
+- The daily run of 2026-12-19 failed because FRED answered 403. A refused download now reuses the last good copy for up to 7 days and says so in the run log; `FRED_API_KEY`, if set, switches to the official API. The daily step also prints the last bar of the inputs that decide which day is complete.
+
 ## [Round 5d] - 2026-12-16
 
 Third independent audit.
