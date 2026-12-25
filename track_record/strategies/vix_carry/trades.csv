@@ -1,2 +1,3 @@
 date,ticker,delta_weight,cost_bps,cost
 2026-12-22,SVXY,0.25,10,0.00025
+2026-12-23,SVXY,-0.001622072213,10,1.622072213e-06

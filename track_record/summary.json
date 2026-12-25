@@ -32,10 +32,10 @@
    },
    "live": {
     "inception_date": "2026-12-14",
-    "last_date": "2026-12-22",
-    "n_trading_days": 6,
-    "nav": 99.18417584,
-    "total_return": -0.008158241600000005,
+    "last_date": "2026-12-23",
+    "n_trading_days": 7,
+    "nav": 99.18807394,
+    "total_return": -0.008119260600000011,
     "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
@@ -58,10 +58,10 @@
    },
    "live": {
     "inception_date": "2026-12-14",
-    "last_date": "2026-12-22",
-    "n_trading_days": 6,
-    "nav": 101.2031624,
-    "total_return": 0.012031624000000019,
+    "last_date": "2026-12-23",
+    "n_trading_days": 7,
+    "nav": 101.3767684,
+    "total_return": 0.013767684000000058,
     "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
@@ -84,10 +84,10 @@
    },
    "live": {
     "inception_date": "2026-12-14",
-    "last_date": "2026-12-22",
-    "n_trading_days": 6,
-    "nav": 100.5079194,
-    "total_return": 0.00507919400000012,
+    "last_date": "2026-12-23",
+    "n_trading_days": 7,
+    "nav": 100.4813571,
+    "total_return": 0.0048135709999999055,
     "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
@@ -110,10 +110,10 @@
    },
    "live": {
     "inception_date": "2026-12-14",
-    "last_date": "2026-12-22",
-    "n_trading_days": 6,
-    "nav": 100.9228356,
-    "total_return": 0.009228355999999938,
+    "last_date": "2026-12-23",
+    "n_trading_days": 7,
+    "nav": 100.9153342,
+    "total_return": 0.009153342000000064,
     "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
@@ -136,10 +136,10 @@
    },
    "live": {
     "inception_date": "2026-12-14",
-    "last_date": "2026-12-22",
-    "n_trading_days": 6,
-    "nav": 102.5972924,
-    "total_return": 0.025972923999999953,
+    "last_date": "2026-12-23",
+    "n_trading_days": 7,
+    "nav": 101.8365312,
+    "total_return": 0.018365312000000023,
     "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
@@ -162,10 +162,10 @@
    },
    "live": {
     "inception_date": "2026-12-14",
-    "last_date": "2026-12-22",
-    "n_trading_days": 6,
-    "nav": 99.67060694,
-    "total_return": -0.00329393060000005,
+    "last_date": "2026-12-23",
+    "n_trading_days": 7,
+    "nav": 99.6383156,
+    "total_return": -0.0036168440000000635,
     "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
@@ -188,10 +188,10 @@
    },
    "live": {
     "inception_date": "2026-12-14",
-    "last_date": "2026-12-22",
-    "n_trading_days": 6,
-    "nav": 99.02169837,
-    "total_return": -0.009783016300000003,
+    "last_date": "2026-12-23",
+    "n_trading_days": 7,
+    "nav": 98.82159493,
+    "total_return": -0.011784050699999993,
     "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
@@ -214,10 +214,10 @@
    },
    "live": {
     "inception_date": "2026-12-14",
-    "last_date": "2026-12-22",
-    "n_trading_days": 6,
-    "nav": 101.3043732,
-    "total_return": 0.013043732000000086,
+    "last_date": "2026-12-23",
+    "n_trading_days": 7,
+    "nav": 101.4891617,
+    "total_return": 0.014891616999999968,
     "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
@@ -240,10 +240,10 @@
    },
    "live": {
     "inception_date": "2026-12-14",
-    "last_date": "2026-12-22",
-    "n_trading_days": 6,
-    "nav": 99.975,
-    "total_return": -0.0002500000000000835,
+    "last_date": "2026-12-23",
+    "n_trading_days": 7,
+    "nav": 100.191567,
+    "total_return": 0.001915670000000036,
     "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
@@ -266,10 +266,10 @@
    },
    "live": {
     "inception_date": "2026-12-14",
-    "last_date": "2026-12-22",
-    "n_trading_days": 6,
-    "nav": 98.16906015,
-    "total_return": -0.018309398499999907,
+    "last_date": "2026-12-23",
+    "n_trading_days": 7,
+    "nav": 97.98434426,
+    "total_return": -0.020156557399999997,
     "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
@@ -292,10 +292,10 @@
    },
    "live": {
     "inception_date": "2026-12-14",
-    "last_date": "2026-12-22",
-    "n_trading_days": 6,
-    "nav": 99.72405618,
-    "total_return": -0.0027594381999999085,
+    "last_date": "2026-12-23",
+    "n_trading_days": 7,
+    "nav": 99.92129478,
+    "total_return": -0.0007870522000000824,
     "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
@@ -318,10 +318,10 @@
    },
    "live": {
     "inception_date": "2026-12-14",
-    "last_date": "2026-12-22",
-    "n_trading_days": 6,
-    "nav": 101.9298543,
-    "total_return": 0.019298543000000112,
+    "last_date": "2026-12-23",
+    "n_trading_days": 7,
+    "nav": 102.3299075,
+    "total_return": 0.023299074999999947,
     "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
@@ -344,8 +344,8 @@
    },
    "live": {
     "inception_date": "2026-12-14",
-    "last_date": "2026-12-22",
-    "n_trading_days": 6,
+    "last_date": "2026-12-23",
+    "n_trading_days": 7,
     "nav": 100.0,
     "total_return": 0.0,
     "note": "fewer than 60 trading days: Sharpe not reported"
@@ -370,8 +370,8 @@
    },
    "live": {
     "inception_date": "2026-12-14",
-    "last_date": "2026-12-22",
-    "n_trading_days": 6,
+    "last_date": "2026-12-23",
+    "n_trading_days": 7,
     "nav": 100.0,
     "total_return": 0.0,
     "note": "fewer than 60 trading days: Sharpe not reported"
@@ -396,10 +396,10 @@
    },
    "live": {
     "inception_date": "2026-12-14",
-    "last_date": "2026-12-22",
-    "n_trading_days": 6,
-    "nav": 100.6867241,
-    "total_return": 0.006867241000000135,
+    "last_date": "2026-12-23",
+    "n_trading_days": 7,
+    "nav": 101.0338628,
+    "total_return": 0.01033862799999996,
     "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
@@ -422,10 +422,10 @@
    },
    "live": {
     "inception_date": "2026-12-14",
-    "last_date": "2026-12-22",
-    "n_trading_days": 6,
-    "nav": 101.6462777,
-    "total_return": 0.016462777000000095,
+    "last_date": "2026-12-23",
+    "n_trading_days": 7,
+    "nav": 101.9759709,
+    "total_return": 0.019759708999999903,
     "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
@@ -448,10 +448,10 @@
    },
    "live": {
     "inception_date": "2026-12-14",
-    "last_date": "2026-12-22",
-    "n_trading_days": 6,
-    "nav": 99.96555221,
-    "total_return": -0.00034447790000002865,
+    "last_date": "2026-12-23",
+    "n_trading_days": 7,
+    "nav": 99.87519139,
+    "total_return": -0.0012480861000000454,
     "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
@@ -474,10 +474,10 @@
    },
    "live": {
     "inception_date": "2026-12-14",
-    "last_date": "2026-12-22",
-    "n_trading_days": 6,
-    "nav": 99.71600175,
-    "total_return": -0.002839982499999949,
+    "last_date": "2026-12-23",
+    "n_trading_days": 7,
+    "nav": 99.70989526,
+    "total_return": -0.0029010474000000785,
     "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
@@ -500,8 +500,8 @@
    },
    "live": {
     "inception_date": "2026-12-14",
-    "last_date": "2026-12-22",
-    "n_trading_days": 6,
+    "last_date": "2026-12-23",
+    "n_trading_days": 7,
     "nav": 100.0,
     "total_return": 0.0,
     "note": "fewer than 60 trading days: Sharpe not reported"
@@ -526,10 +526,10 @@
    },
    "live": {
     "inception_date": "2026-12-14",
-    "last_date": "2026-12-22",
-    "n_trading_days": 6,
-    "nav": 99.49229691,
-    "total_return": -0.005077030900000112,
+    "last_date": "2026-12-23",
+    "n_trading_days": 7,
+    "nav": 99.47980396,
+    "total_return": -0.005201960399999983,
     "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
@@ -552,8 +552,8 @@
    },
    "live": {
     "inception_date": "2026-12-14",
-    "last_date": "2026-12-22",
-    "n_trading_days": 6,
+    "last_date": "2026-12-23",
+    "n_trading_days": 7,
     "nav": 100.0,
     "total_return": 0.0,
     "note": "fewer than 60 trading days: Sharpe not reported"
@@ -578,10 +578,10 @@
    },
    "live": {
     "inception_date": "2026-12-14",
-    "last_date": "2026-12-22",
-    "n_trading_days": 6,
-    "nav": 99.56174054,
-    "total_return": -0.0043825946000000116,
+    "last_date": "2026-12-23",
+    "n_trading_days": 7,
+    "nav": 99.6694967,
+    "total_return": -0.0033050330000000683,
     "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
@@ -604,10 +604,10 @@
    },
    "live": {
     "inception_date": "2026-12-14",
-    "last_date": "2026-12-22",
-    "n_trading_days": 6,
-    "nav": 102.391777,
-    "total_return": 0.02391776999999995,
+    "last_date": "2026-12-23",
+    "n_trading_days": 7,
+    "nav": 102.8421017,
+    "total_return": 0.028421017000000104,
     "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
@@ -630,10 +630,10 @@
    },
    "live": {
     "inception_date": "2026-12-14",
-    "last_date": "2026-12-22",
-    "n_trading_days": 6,
-    "nav": 100.7906517,
-    "total_return": 0.00790651699999989,
+    "last_date": "2026-12-23",
+    "n_trading_days": 7,
+    "nav": 100.9176841,
+    "total_return": 0.009176840999999936,
     "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
@@ -656,10 +656,10 @@
    },
    "live": {
     "inception_date": "2026-12-14",
-    "last_date": "2026-12-22",
-    "n_trading_days": 6,
-    "nav": 101.670301,
-    "total_return": 0.01670300999999985,
+    "last_date": "2026-12-23",
+    "n_trading_days": 7,
+    "nav": 101.9836398,
+    "total_return": 0.019836398000000033,
     "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
@@ -682,10 +682,10 @@
    },
    "live": {
     "inception_date": "2026-12-14",
-    "last_date": "2026-12-22",
-    "n_trading_days": 6,
-    "nav": 100.3022202,
-    "total_return": 0.0030222019999999183,
+    "last_date": "2026-12-23",
+    "n_trading_days": 7,
+    "nav": 100.2925618,
+    "total_return": 0.0029256179999999077,
     "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
@@ -708,10 +708,10 @@
    },
    "live": {
     "inception_date": "2026-12-14",
-    "last_date": "2026-12-22",
-    "n_trading_days": 6,
-    "nav": 101.197029,
-    "total_return": 0.01197029000000005,
+    "last_date": "2026-12-23",
+    "n_trading_days": 7,
+    "nav": 100.7918853,
+    "total_return": 0.007918853000000059,
     "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
@@ -734,10 +734,10 @@
    },
    "live": {
     "inception_date": "2026-12-14",
-    "last_date": "2026-12-22",
-    "n_trading_days": 6,
-    "nav": 99.70645872,
-    "total_return": -0.0029354127999999813,
+    "last_date": "2026-12-23",
+    "n_trading_days": 7,
+    "nav": 99.8576181,
+    "total_return": -0.0014238189999999928,
     "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
@@ -760,10 +760,10 @@
    },
    "live": {
     "inception_date": "2026-12-14",
-    "last_date": "2026-12-22",
-    "n_trading_days": 6,
-    "nav": 99.68754615,
-    "total_return": -0.0031245384999999404,
+    "last_date": "2026-12-23",
+    "n_trading_days": 7,
+    "nav": 99.5227231,
+    "total_return": -0.004772769000000121,
     "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
@@ -786,10 +786,10 @@
    },
    "live": {
     "inception_date": "2026-12-14",
-    "last_date": "2026-12-22",
-    "n_trading_days": 6,
-    "nav": 100.1600683,
-    "total_return": 0.0016006830000001582,
+    "last_date": "2026-12-23",
+    "n_trading_days": 7,
+    "nav": 100.1054208,
+    "total_return": 0.001054208000000001,
     "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
@@ -812,10 +812,10 @@
    },
    "live": {
     "inception_date": "2026-12-14",
-    "last_date": "2026-12-22",
-    "n_trading_days": 6,
-    "nav": 98.5852372,
-    "total_return": -0.014147628000000023,
+    "last_date": "2026-12-23",
+    "n_trading_days": 7,
+    "nav": 98.48674446,
+    "total_return": -0.015132555400000025,
     "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
@@ -838,10 +838,10 @@
    },
    "live": {
     "inception_date": "2026-12-14",
-    "last_date": "2026-12-22",
-    "n_trading_days": 6,
-    "nav": 100.6608912,
-    "total_return": 0.006608911999999911,
+    "last_date": "2026-12-23",
+    "n_trading_days": 7,
+    "nav": 100.5724449,
+    "total_return": 0.005724448999999909,
     "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
@@ -864,10 +864,10 @@
    },
    "live": {
     "inception_date": "2026-12-14",
-    "last_date": "2026-12-22",
-    "n_trading_days": 6,
-    "nav": 102.2315651,
-    "total_return": 0.022315650999999992,
+    "last_date": "2026-12-23",
+    "n_trading_days": 7,
+    "nav": 101.8192899,
+    "total_return": 0.018192898999999985,
     "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
@@ -890,10 +890,10 @@
    },
    "live": {
     "inception_date": "2026-12-14",
-    "last_date": "2026-12-22",
-    "n_trading_days": 6,
-    "nav": 98.25920359,
-    "total_return": -0.017407964100000006,
+    "last_date": "2026-12-23",
+    "n_trading_days": 7,
+    "nav": 97.93933237,
+    "total_return": -0.020606676300000015,
     "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
@@ -916,10 +916,10 @@
    },
    "live": {
     "inception_date": "2026-12-14",
-    "last_date": "2026-12-22",
-    "n_trading_days": 6,
-    "nav": 99.70163929,
-    "total_return": -0.0029836071000000075,
+    "last_date": "2026-12-23",
+    "n_trading_days": 7,
+    "nav": 99.68237246,
+    "total_return": -0.0031762753999999838,
     "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
@@ -942,10 +942,10 @@
    },
    "live": {
     "inception_date": "2026-12-14",
-    "last_date": "2026-12-22",
-    "n_trading_days": 6,
-    "nav": 102.5583537,
-    "total_return": 0.025583536999999934,
+    "last_date": "2026-12-23",
+    "n_trading_days": 7,
+    "nav": 102.7515886,
+    "total_return": 0.02751588599999999,
     "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
@@ -968,10 +968,10 @@
    },
    "live": {
     "inception_date": "2026-12-14",
-    "last_date": "2026-12-22",
-    "n_trading_days": 6,
-    "nav": 100.4285012,
-    "total_return": 0.004285011999999977,
+    "last_date": "2026-12-23",
+    "n_trading_days": 7,
+    "nav": 100.4640634,
+    "total_return": 0.004640634000000032,
     "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
@@ -994,10 +994,10 @@
    },
    "live": {
     "inception_date": "2026-12-14",
-    "last_date": "2026-12-22",
-    "n_trading_days": 6,
-    "nav": 99.84859905,
-    "total_return": -0.0015140094999999132,
+    "last_date": "2026-12-23",
+    "n_trading_days": 7,
+    "nav": 99.77008315,
+    "total_return": -0.002299168500000004,
     "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
@@ -1020,10 +1020,10 @@
    },
    "live": {
     "inception_date": "2026-12-14",
-    "last_date": "2026-12-22",
-    "n_trading_days": 6,
-    "nav": 100.5219334,
-    "total_return": 0.005219333999999964,
+    "last_date": "2026-12-23",
+    "n_trading_days": 7,
+    "nav": 100.7026617,
+    "total_return": 0.007026616999999957,
     "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
@@ -1046,10 +1046,10 @@
    },
    "live": {
     "inception_date": "2026-12-14",
-    "last_date": "2026-12-22",
-    "n_trading_days": 6,
-    "nav": 99.4538281,
-    "total_return": -0.0054617190000000315,
+    "last_date": "2026-12-23",
+    "n_trading_days": 7,
+    "nav": 99.23909295,
+    "total_return": -0.007609070500000037,
     "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
@@ -1072,10 +1072,10 @@
    },
    "live": {
     "inception_date": "2026-12-14",
-    "last_date": "2026-12-22",
-    "n_trading_days": 6,
-    "nav": 98.179288,
-    "total_return": -0.01820712000000002,
+    "last_date": "2026-12-23",
+    "n_trading_days": 7,
+    "nav": 98.06673287,
+    "total_return": -0.01933267130000005,
     "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
@@ -1098,10 +1098,10 @@
    },
    "live": {
     "inception_date": "2026-12-14",
-    "last_date": "2026-12-22",
-    "n_trading_days": 6,
-    "nav": 99.5442442,
-    "total_return": -0.004557558000000017,
+    "last_date": "2026-12-23",
+    "n_trading_days": 7,
+    "nav": 99.50808502,
+    "total_return": -0.004919149800000078,
     "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
@@ -1124,10 +1124,10 @@
    },
    "live": {
     "inception_date": "2026-12-14",
-    "last_date": "2026-12-22",
-    "n_trading_days": 6,
-    "nav": 100.1723946,
-    "total_return": 0.0017239460000000317,
+    "last_date": "2026-12-23",
+    "n_trading_days": 7,
+    "nav": 100.3982871,
+    "total_return": 0.0039828710000000545,
     "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
@@ -1150,10 +1150,10 @@
    },
    "live": {
     "inception_date": "2026-12-14",
-    "last_date": "2026-12-22",
-    "n_trading_days": 6,
-    "nav": 98.54731931,
-    "total_return": -0.014526806899999967,
+    "last_date": "2026-12-23",
+    "n_trading_days": 7,
+    "nav": 98.58590138,
+    "total_return": -0.014140986200000039,
     "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
@@ -1176,10 +1176,10 @@
    },
    "live": {
     "inception_date": "2026-12-14",
-    "last_date": "2026-12-22",
-    "n_trading_days": 6,
-    "nav": 101.0944292,
-    "total_return": 0.010944292000000022,
+    "last_date": "2026-12-23",
+    "n_trading_days": 7,
+    "nav": 101.2419236,
+    "total_return": 0.012419236000000167,
     "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
@@ -1202,10 +1202,10 @@
    },
    "live": {
     "inception_date": "2026-12-14",
-    "last_date": "2026-12-22",
-    "n_trading_days": 6,
-    "nav": 103.0364712,
-    "total_return": 0.030364711999999905,
+    "last_date": "2026-12-23",
+    "n_trading_days": 7,
+    "nav": 103.432394,
+    "total_return": 0.03432393999999994,
     "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
@@ -1228,10 +1228,10 @@
    },
    "live": {
     "inception_date": "2026-12-14",
-    "last_date": "2026-12-22",
-    "n_trading_days": 6,
-    "nav": 103.030329,
-    "total_return": 0.030303289999999983,
+    "last_date": "2026-12-23",
+    "n_trading_days": 7,
+    "nav": 103.4387224,
+    "total_return": 0.03438722400000005,
     "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
@@ -1254,10 +1254,10 @@
    },
    "live": {
     "inception_date": "2026-12-14",
-    "last_date": "2026-12-22",
-    "n_trading_days": 6,
-    "nav": 100.0,
-    "total_return": 0.0,
+    "last_date": "2026-12-23",
+    "n_trading_days": 7,
+    "nav": 99.99,
+    "total_return": -0.00010000000000010001,
     "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
@@ -1280,8 +1280,8 @@
    },
    "live": {
     "inception_date": "2026-12-14",
-    "last_date": "2026-12-22",
-    "n_trading_days": 6,
+    "last_date": "2026-12-23",
+    "n_trading_days": 7,
     "nav": 100.0,
     "total_return": 0.0,
     "note": "fewer than 60 trading days: Sharpe not reported"
@@ -1306,10 +1306,10 @@
    },
    "live": {
     "inception_date": "2026-12-14",
-    "last_date": "2026-12-22",
-    "n_trading_days": 6,
-    "nav": 101.5377968,
-    "total_return": 0.015377967999999909,
+    "last_date": "2026-12-23",
+    "n_trading_days": 7,
+    "nav": 101.7395351,
+    "total_return": 0.017395351000000003,
     "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
@@ -1332,10 +1332,10 @@
    },
    "live": {
     "inception_date": "2026-12-14",
-    "last_date": "2026-12-22",
-    "n_trading_days": 6,
-    "nav": 100.0,
-    "total_return": 0.0,
+    "last_date": "2026-12-23",
+    "n_trading_days": 7,
+    "nav": 99.99,
+    "total_return": -0.00010000000000010001,
     "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
@@ -1358,10 +1358,10 @@
    },
    "live": {
     "inception_date": "2026-12-14",
-    "last_date": "2026-12-22",
-    "n_trading_days": 6,
-    "nav": 99.36288464,
-    "total_return": -0.006371153599999957,
+    "last_date": "2026-12-23",
+    "n_trading_days": 7,
+    "nav": 99.34872633,
+    "total_return": -0.006512736699999966,
     "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
@@ -1384,10 +1384,10 @@
    },
    "live": {
     "inception_date": "2026-12-14",
-    "last_date": "2026-12-22",
-    "n_trading_days": 6,
-    "nav": 100.9038096,
-    "total_return": 0.009038096000000051,
+    "last_date": "2026-12-23",
+    "n_trading_days": 7,
+    "nav": 101.2796887,
+    "total_return": 0.012796886999999924,
     "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
@@ -1410,10 +1410,10 @@
    },
    "live": {
     "inception_date": "2026-12-14",
-    "last_date": "2026-12-22",
-    "n_trading_days": 6,
-    "nav": 99.84568757,
-    "total_return": -0.0015431243000000316,
+    "last_date": "2026-12-23",
+    "n_trading_days": 7,
+    "nav": 99.84303498,
+    "total_return": -0.0015696501999999946,
     "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
@@ -1436,10 +1436,10 @@
    },
    "live": {
     "inception_date": "2026-12-14",
-    "last_date": "2026-12-22",
-    "n_trading_days": 6,
-    "nav": 100.0246687,
-    "total_return": 0.0002466869999999677,
+    "last_date": "2026-12-23",
+    "n_trading_days": 7,
+    "nav": 100.301538,
+    "total_return": 0.003015379999999901,
     "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
@@ -1462,10 +1462,10 @@
    },
    "live": {
     "inception_date": "2026-12-14",
-    "last_date": "2026-12-22",
-    "n_trading_days": 6,
-    "nav": 100.4187477,
-    "total_return": 0.004187476999999884,
+    "last_date": "2026-12-23",
+    "n_trading_days": 7,
+    "nav": 100.6549938,
+    "total_return": 0.006549938000000033,
     "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
@@ -1488,10 +1488,10 @@
    },
    "live": {
     "inception_date": "2026-12-14",
-    "last_date": "2026-12-22",
-    "n_trading_days": 6,
-    "nav": 102.1360039,
-    "total_return": 0.021360039000000164,
+    "last_date": "2026-12-23",
+    "n_trading_days": 7,
+    "nav": 102.4650834,
+    "total_return": 0.02465083400000001,
     "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
@@ -1514,10 +1514,10 @@
    },
    "live": {
     "inception_date": "2026-12-14",
-    "last_date": "2026-12-22",
-    "n_trading_days": 6,
-    "nav": 99.91394704,
-    "total_return": -0.0008605296000000484,
+    "last_date": "2026-12-23",
+    "n_trading_days": 7,
+    "nav": 100.0691137,
+    "total_return": 0.0006911370000000083,
     "note": "fewer than 60 trading days: Sharpe not reported"
    }
   },
@@ -1540,10 +1540,10 @@
    },
    "live": {
     "inception_date": "2026-12-14",
-    "last_date": "2026-12-22",
-    "n_trading_days": 6,
-    "nav": 102.2199755,
-    "total_return": 0.022199754999999932,
+    "last_date": "2026-12-23",
+    "n_trading_days": 7,
+    "nav": 102.5191583,
+    "total_return": 0.025191583000000017,
     "note": "fewer than 60 trading days: Sharpe not reported"
    }
   }
@@ -1568,10 +1568,10 @@
    },
    "live": {
     "inception_date": "2026-12-14",
-    "last_date": "2026-12-22",
-    "n_trading_days": 6,
-    "nav": 101.8003104,
-    "total_return": 0.018003103999999936,
+    "last_date": "2026-12-23",
+    "n_trading_days": 7,
+    "nav": 102.0622706,
+    "total_return": 0.020622706000000157,
     "note": "fewer than 60 trading days: Sharpe not reported"
    },
    "flagship": false
@@ -1595,10 +1595,10 @@
    },
    "live": {
     "inception_date": "2026-12-14",
-    "last_date": "2026-12-22",
-    "n_trading_days": 6,
-    "nav": 101.809697,
-    "total_return": 0.01809696999999999,
+    "last_date": "2026-12-23",
+    "n_trading_days": 7,
+    "nav": 102.0787324,
+    "total_return": 0.02078732400000005,
     "note": "fewer than 60 trading days: Sharpe not reported"
    },
    "flagship": false
@@ -1622,10 +1622,10 @@
    },
    "live": {
     "inception_date": "2026-12-14",
-    "last_date": "2026-12-22",
-    "n_trading_days": 6,
-    "nav": 100.850011,
-    "total_return": 0.00850010999999995,
+    "last_date": "2026-12-23",
+    "n_trading_days": 7,
+    "nav": 101.0361634,
+    "total_return": 0.01036163400000012,
     "note": "fewer than 60 trading days: Sharpe not reported"
    },
    "flagship": true
@@ -1649,10 +1649,10 @@
    },
    "live": {
     "inception_date": "2026-12-14",
-    "last_date": "2026-12-22",
-    "n_trading_days": 6,
-    "nav": 99.88186625,
-    "total_return": -0.0011813374999999349,
+    "last_date": "2026-12-23",
+    "n_trading_days": 7,
+    "nav": 99.96744706,
+    "total_return": -0.00032552939999996866,
     "note": "fewer than 60 trading days: Sharpe not reported"
    },
    "flagship": false
@@ -1676,10 +1676,10 @@
    },
    "live": {
     "inception_date": "2026-12-14",
-    "last_date": "2026-12-22",
-    "n_trading_days": 6,
-    "nav": 101.7791874,
-    "total_return": 0.01779187400000004,
+    "last_date": "2026-12-23",
+    "n_trading_days": 7,
+    "nav": 102.0515726,
+    "total_return": 0.020515725999999956,
     "note": "fewer than 60 trading days: Sharpe not reported"
    },
    "flagship": false
@@ -1703,10 +1703,10 @@
    },
    "live": {
     "inception_date": "2026-12-14",
-    "last_date": "2026-12-22",
-    "n_trading_days": 6,
-    "nav": 102.3770958,
-    "total_return": 0.023770958000000064,
+    "last_date": "2026-12-23",
+    "n_trading_days": 7,
+    "nav": 102.6773207,
+    "total_return": 0.026773206999999966,
     "note": "fewer than 60 trading days: Sharpe not reported"
    },
    "flagship": false
@@ -1730,10 +1730,10 @@
    },
    "live": {
     "inception_date": "2026-12-14",
-    "last_date": "2026-12-22",
-    "n_trading_days": 6,
-    "nav": 100.8431796,
-    "total_return": 0.008431795999999991,
+    "last_date": "2026-12-23",
+    "n_trading_days": 7,
+    "nav": 100.7076058,
+    "total_return": 0.007076057999999996,
     "note": "fewer than 60 trading days: Sharpe not reported"
    },
    "flagship": false
@@ -1757,10 +1757,10 @@
    },
    "live": {
     "inception_date": "2026-12-14",
-    "last_date": "2026-12-22",
-    "n_trading_days": 6,
-    "nav": 99.811424,
-    "total_return": -0.0018857599999999586,
+    "last_date": "2026-12-23",
+    "n_trading_days": 7,
+    "nav": 99.7643769,
+    "total_return": -0.002356230999999931,
     "note": "fewer than 60 trading days: Sharpe not reported"
    },
    "flagship": false
@@ -1784,10 +1784,10 @@
    },
    "live": {
     "inception_date": "2026-12-14",
-    "last_date": "2026-12-22",
-    "n_trading_days": 6,
-    "nav": 99.70669586,
-    "total_return": -0.002933041400000058,
+    "last_date": "2026-12-23",
+    "n_trading_days": 7,
+    "nav": 99.76792927,
+    "total_return": -0.0023207073000000022,
     "note": "fewer than 60 trading days: Sharpe not reported"
    },
    "flagship": false
@@ -1811,10 +1811,10 @@
    },
    "live": {
     "inception_date": "2026-12-14",
-    "last_date": "2026-12-22",
-    "n_trading_days": 6,
-    "nav": 101.7402048,
-    "total_return": 0.017402048000000114,
+    "last_date": "2026-12-23",
+    "n_trading_days": 7,
+    "nav": 101.995103,
+    "total_return": 0.019951030000000092,
     "note": "fewer than 60 trading days: Sharpe not reported"
    },
    "flagship": false
@@ -1838,10 +1838,10 @@
    },
    "live": {
     "inception_date": "2026-12-14",
-    "last_date": "2026-12-22",
-    "n_trading_days": 6,
-    "nav": 101.1101652,
-    "total_return": 0.011101652000000017,
+    "last_date": "2026-12-23",
+    "n_trading_days": 7,
+    "nav": 101.400431,
+    "total_return": 0.01400431000000002,
     "note": "fewer than 60 trading days: Sharpe not reported"
    },
    "flagship": false
@@ -1865,10 +1865,10 @@
    },
    "live": {
     "inception_date": "2026-12-14",
-    "last_date": "2026-12-22",
-    "n_trading_days": 6,
-    "nav": 101.5069577,
-    "total_return": 0.015069577,
+    "last_date": "2026-12-23",
+    "n_trading_days": 7,
+    "nav": 101.8027847,
+    "total_return": 0.01802784699999993,
     "note": "fewer than 60 trading days: Sharpe not reported"
    },
    "flagship": false
@@ -1892,10 +1892,10 @@
    },
    "live": {
     "inception_date": "2026-12-14",
-    "last_date": "2026-12-22",
-    "n_trading_days": 6,
-    "nav": 101.3335199,
-    "total_return": 0.013335198999999909,
+    "last_date": "2026-12-23",
+    "n_trading_days": 7,
+    "nav": 101.5300141,
+    "total_return": 0.01530014099999999,
     "note": "fewer than 60 trading days: Sharpe not reported"
    },
    "flagship": false
@@ -1919,10 +1919,10 @@
    },
    "live": {
     "inception_date": "2026-12-14",
-    "last_date": "2026-12-22",
-    "n_trading_days": 6,
-    "nav": 102.5100191,
-    "total_return": 0.02510019099999994,
+    "last_date": "2026-12-23",
+    "n_trading_days": 7,
+    "nav": 102.855331,
+    "total_return": 0.028553310000000165,
     "note": "fewer than 60 trading days: Sharpe not reported"
    },
    "flagship": false
@@ -1946,10 +1946,10 @@
    },
    "live": {
     "inception_date": "2026-12-14",
-    "last_date": "2026-12-22",
-    "n_trading_days": 6,
-    "nav": 99.54821701,
-    "total_return": -0.004517829899999937,
+    "last_date": "2026-12-23",
+    "n_trading_days": 7,
+    "nav": 99.5904276,
+    "total_return": -0.004095724000000023,
     "note": "fewer than 60 trading days: Sharpe not reported"
    },
    "flagship": false
@@ -1973,10 +1973,10 @@
    },
    "live": {
     "inception_date": "2026-12-14",
-    "last_date": "2026-12-22",
-    "n_trading_days": 6,
-    "nav": 102.3426551,
-    "total_return": 0.023426551000000018,
+    "last_date": "2026-12-23",
+    "n_trading_days": 7,
+    "nav": 102.6343573,
+    "total_return": 0.02634357300000012,
     "note": "fewer than 60 trading days: Sharpe not reported"
    },
    "flagship": false
