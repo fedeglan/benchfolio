@@ -11,3 +11,4 @@ utc,asof,status,rows,detail
 2026-12-26T06:58:45Z,2026-12-24,appended,75,
 2026-12-29T08:11:16Z,2026-12-28,appended,75,
 2026-12-30T06:58:37Z,2026-12-28,noop,0,provider lag: appended through the last complete bar
+2026-12-31T08:11:27Z,2026-12-29,appended,75,provider lag: appended through the last complete bar
