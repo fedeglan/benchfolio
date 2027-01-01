@@ -61,3 +61,7 @@ decision_date,sleeve,ticker,weight
 2026-12-29,pairs_rev,EWC,-0.5
 2026-12-29,pairs_rev,EWG,0.5
 2026-12-29,pairs_rev,EWU,-0.5
+2026-12-30,pairs_rev,EWA,0.5
+2026-12-30,pairs_rev,EWC,-0.5
+2026-12-31,pairs_rev,EWA,0.5
+2026-12-31,pairs_rev,EWC,-0.5

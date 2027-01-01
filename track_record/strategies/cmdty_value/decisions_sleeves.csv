@@ -3,3 +3,7 @@ decision_date,sleeve,ticker,weight
 2026-12-14,cmdty_value,GDX,-0.1139474807
 2026-12-14,cmdty_value,GLD,-0.1139474807
 2026-12-14,cmdty_value,UNG,0.1139474807
+2026-12-31,cmdty_value,DBB,0.09008187861
+2026-12-31,cmdty_value,GDX,-0.09008187861
+2026-12-31,cmdty_value,SLV,-0.09008187861
+2026-12-31,cmdty_value,UNG,0.09008187861

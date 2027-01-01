@@ -1,0 +1,5 @@
+decision_date,ticker,weight
+2026-12-30,IWM,0.5
+2026-12-30,SPY,-0.5
+2026-12-31,IWM,0.5
+2026-12-31,SPY,-0.5
